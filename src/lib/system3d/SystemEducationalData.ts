@@ -71,11 +71,11 @@ export const SYSTEM_FORCE_CONCEPTS: SystemForceConcept[] = [
     learningOutcome:
       'Las personas aportan observación, criterio y capacidad de comunicar problemas.',
     actionBeats: [
-      'Observa la solicitud',
-      'Detecta una anomalía',
-      'Señala el problema',
-      'Comunica la situación',
-      'Activa relaciones operacionales',
+      'Detecta una dificultad',
+      'Comunica al equipo',
+      'Escucha y responde',
+      'Propone una acción',
+      'Acuerdan coordinarse',
     ],
   },
   {
@@ -101,10 +101,11 @@ export const SYSTEM_FORCE_CONCEPTS: SystemForceConcept[] = [
     learningOutcome:
       'Los procesos proporcionan estructura, coordinación y visibilidad del trabajo.',
     actionBeats: [
-      'Aparece la solicitud',
-      'Avanza entre actividades',
-      'Punto de revisión',
-      'Conecta tareas y responsables',
+      'Entra al flujo',
+      'Avanza a Actividad A',
+      'Bloqueo en Actividad B',
+      'Identifica la demora',
+      'Corrige y llega a Salida',
     ],
   },
   {
@@ -130,10 +131,12 @@ export const SYSTEM_FORCE_CONCEPTS: SystemForceConcept[] = [
     learningOutcome:
       'El liderazgo facilita condiciones para comprender y abordar obstáculos.',
     actionBeats: [
-      'El equipo comunica',
-      'El líder observa información',
-      'Revisan prioridades',
-      'Acuerdan seguimiento',
+      'Observa el indicador',
+      'Señala la desviación',
+      'Explica la causa',
+      'Comunica prioridad',
+      'El equipo responde',
+      'Asigna seguimiento',
     ],
   },
   {
@@ -158,11 +161,12 @@ export const SYSTEM_FORCE_CONCEPTS: SystemForceConcept[] = [
       'Se examina la desviación, se formula una hipótesis y se propone un ajuste pendiente de comprobación. No se afirma un resultado ya probado.',
     learningOutcome: 'Mejorar implica observar, experimentar y comprobar resultados.',
     actionBeats: [
-      'Aparece la desviación',
-      'Examinan evidencia',
-      'Formulan hipótesis',
-      'Proponen ajuste',
-      'Pendiente de verificación',
+      'Antes: 8 retrasos',
+      'Identifica la causa',
+      'Acción de mejora',
+      'Durante: 5 retrasos',
+      'Después: 2 retrasos',
+      'Compara el resultado',
     ],
   },
 ];

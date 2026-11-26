@@ -98,9 +98,33 @@
   white-space: nowrap;
   writing-mode: horizontal-tb;
   text-orientation: mixed;
+  font-family: inherit;
+  line-height: 1.2;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
+button.system3d-label {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+button.system3d-label:hover,
+button.system3d-label:focus-visible {
+  background: color-mix(in oklab, var(--accent) 18%, var(--card-bg));
+  border-color: color-mix(in oklab, var(--accent) 65%, var(--line));
+  outline: none;
+}
+
+button.system3d-label:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+
+.system3d-label--hub,
 .system3d-label[data-id='sistema'] {
+  pointer-events: none;
   color: var(--accent);
   border-color: color-mix(in oklab, var(--accent) 70%, var(--border));
   font-size: clamp(10px, min(1vw, 1.35dvh), 12px);
@@ -111,6 +135,171 @@
 .system3d-label.is-active {
   background: color-mix(in oklab, var(--accent) 22%, var(--card-bg));
   box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 45%, transparent);
+}
+
+/* Overlays pedagógicos del visor 3D */
+.system3d-pedagogy {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  font-family: inherit;
+}
+
+.sys3d-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 0.55rem;
+  transform: translateX(-50%);
+  max-width: min(92%, 34rem);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: clamp(11px, 2.2vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--text-primary);
+  background: color-mix(in oklab, var(--card-bg) 88%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent) 35%, var(--line));
+  backdrop-filter: blur(8px);
+  line-height: 1.25;
+}
+
+.sys3d-bubble {
+  position: absolute;
+  max-width: 7.5rem;
+  padding: 0.28rem 0.5rem;
+  border-radius: 0.65rem;
+  font-size: clamp(10px, 1.9vw, 12px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+  background: color-mix(in oklab, var(--card-bg) 90%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent) 45%, var(--line));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.sys3d-bubble--a { left: 12%; top: 18%; }
+.sys3d-bubble--b { left: 42%; top: 12%; }
+.sys3d-bubble--c { right: 10%; top: 20%; left: auto; }
+
+.sys3d-flow {
+  position: absolute;
+  left: 50%;
+  top: 0.45rem;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.28rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 96%;
+}
+
+.sys3d-flow span {
+  padding: 0.18rem 0.42rem;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-secondary, #94a3b8);
+  background: color-mix(in oklab, var(--card-bg) 75%, transparent);
+  border: 1px solid color-mix(in oklab, var(--line) 80%, transparent);
+  opacity: 0.55;
+}
+
+.sys3d-flow span.is-on {
+  opacity: 1;
+  color: var(--text-primary);
+  border-color: color-mix(in oklab, var(--accent) 55%, var(--line));
+  background: color-mix(in oklab, var(--accent) 18%, var(--card-bg));
+}
+
+.sys3d-flow span.is-block {
+  opacity: 1;
+  color: #fecaca;
+  border-color: #ef4444;
+  background: color-mix(in oklab, #7f1d1d 55%, var(--card-bg));
+}
+
+.sys3d-mejora-panel {
+  position: absolute;
+  right: 0.45rem;
+  top: 0.45rem;
+  width: min(42%, 11.5rem);
+  padding: 0.45rem 0.5rem 0.4rem;
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--card-bg) 90%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--line));
+  backdrop-filter: blur(8px);
+}
+
+.sys3d-mejora-title,
+.sys3d-mejora-note {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--text-secondary, #94a3b8);
+}
+
+.sys3d-mejora-title {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.sys3d-mejora-note { margin-top: 0.3rem; }
+
+.sys3d-mejora-bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.28rem;
+  align-items: end;
+  min-height: 4.2rem;
+}
+
+.sys3d-mej-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  opacity: 0.28;
+  transition: opacity 0.25s ease;
+}
+
+.sys3d-mej-bar.is-on { opacity: 1; }
+
+.sys3d-mej-bar i {
+  display: block;
+  width: 100%;
+  max-width: 1.6rem;
+  height: calc(3.2rem * var(--h, 50%) / 100%);
+  border-radius: 0.25rem 0.25rem 0.1rem 0.1rem;
+  background: #64748b;
+}
+
+.sys3d-mej-bar[data-mej='before'] i { background: linear-gradient(180deg, #f87171, #b91c1c); }
+.sys3d-mej-bar[data-mej='during'] i { background: linear-gradient(180deg, #fbbf24, #d97706); }
+.sys3d-mej-bar[data-mej='after'] i { background: linear-gradient(180deg, #4ade80, #15803d); }
+
+.sys3d-mej-bar span {
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+@media (max-width: 700px) {
+  .sys3d-mejora-panel {
+    width: min(48%, 9.5rem);
+    right: 0.3rem;
+    top: 0.3rem;
+    padding: 0.35rem;
+  }
+  .sys3d-bubble--a { left: 6%; top: 22%; }
+  .sys3d-bubble--c { right: 6%; }
+  .sys3d-caption { bottom: 0.35rem; font-size: 11px; }
 }
 
 .system3d-controls {

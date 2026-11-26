@@ -88,12 +88,34 @@ const sharedCase = SHARED_OPERATIONAL_CASE;
   <div class="system-stage-viewport" id="system-stage-viewport">
     <div class="system3d-stage" id="system3d-stage" aria-label="Escenario tridimensional del sistema operacional">
       <canvas class="system3d-canvas" id="system3d-canvas" aria-label="Escena 3D interactiva de las cuatro fuerzas"></canvas>
-      <div class="system3d-labels" id="system3d-labels" aria-hidden="true">
-        <span class="system3d-label" data-id="sistema">SISTEMA OPERACIONAL</span>
-        <span class="system3d-label" data-id="personas">PERSONAS</span>
-        <span class="system3d-label" data-id="procesos">PROCESOS</span>
-        <span class="system3d-label" data-id="liderazgo">LIDERAZGO</span>
-        <span class="system3d-label" data-id="mejora">MEJORA</span>
+      <div class="system3d-labels" id="system3d-labels">
+        <span class="system3d-label system3d-label--hub" data-id="sistema" aria-hidden="true">SISTEMA OPERACIONAL</span>
+        <button type="button" class="system3d-label" data-id="personas" aria-pressed="false">PERSONAS</button>
+        <button type="button" class="system3d-label" data-id="procesos" aria-pressed="false">PROCESOS</button>
+        <button type="button" class="system3d-label" data-id="liderazgo" aria-pressed="false">LIDERAZGO</button>
+        <button type="button" class="system3d-label" data-id="mejora" aria-pressed="false">MEJORA</button>
+      </div>
+      <!-- Overlays pedagógicos internos al visor 3D (no paneles editoriales). -->
+      <div class="system3d-pedagogy" id="system3d-pedagogy" hidden aria-live="polite">
+        <div class="sys3d-caption" id="sys3d-caption"></div>
+        <div class="sys3d-bubble sys3d-bubble--a" data-bubble="a" hidden></div>
+        <div class="sys3d-bubble sys3d-bubble--b" data-bubble="b" hidden></div>
+        <div class="sys3d-bubble sys3d-bubble--c" data-bubble="c" hidden></div>
+        <div class="sys3d-flow" id="sys3d-flow" hidden>
+          <span data-stage="entrada">Entrada</span>
+          <span data-stage="a">Act. A</span>
+          <span data-stage="b">Act. B</span>
+          <span data-stage="salida">Salida</span>
+        </div>
+        <div class="sys3d-mejora-panel" id="sys3d-mejora-panel" hidden>
+          <p class="sys3d-mejora-title">Retrasos (caso didáctico)</p>
+          <div class="sys3d-mejora-bars" aria-hidden="true">
+            <div class="sys3d-mej-bar" data-mej="before"><i style="--h:100%"></i><span>Antes<br />8</span></div>
+            <div class="sys3d-mej-bar" data-mej="during"><i style="--h:62%"></i><span>Durante<br />5</span></div>
+            <div class="sys3d-mej-bar" data-mej="after"><i style="--h:25%"></i><span>Después<br />2</span></div>
+          </div>
+          <p class="sys3d-mejora-note">Barra menor = menos retrasos = mejor resultado</p>
+        </div>
       </div>
     </div>
 
@@ -295,6 +317,97 @@ const sharedCase = SHARED_OPERATIONAL_CASE;
     const tourBar = document.getElementById('system-tour-bar');
     const tourChips = Array.from(shell.querySelectorAll<HTMLButtonElement>('[data-tour-step]'));
     const labelEls = Array.from(shell.querySelectorAll<HTMLElement>('.system3d-label'));
+    const pedagogyRoot = document.getElementById('system3d-pedagogy');
+    const pedagogyCaption = document.getElementById('sys3d-caption');
+    const pedagogyBubbles = Array.from(
+      shell.querySelectorAll<HTMLElement>('.sys3d-bubble[data-bubble]')
+    );
+    const pedagogyFlow = document.getElementById('sys3d-flow');
+    const pedagogyMejora = document.getElementById('sys3d-mejora-panel');
+
+    type PedagogyCue = {
+      forceId: ForceId;
+      beatIndex: number;
+      caption: string;
+      bubbles?: Partial<Record<'a' | 'b' | 'c', string | null>>;
+      mejoraPhase?: 'idle' | 'before' | 'cause' | 'action' | 'during' | 'after' | 'compare';
+      procesoStage?: 'entrada' | 'a' | 'b' | 'salida' | 'block' | 'fixed' | null;
+    };
+
+    function clearPedagogyOverlay() {
+      if (pedagogyRoot) pedagogyRoot.hidden = true;
+      if (pedagogyCaption) pedagogyCaption.textContent = '';
+      pedagogyBubbles.forEach((el) => {
+        el.hidden = true;
+        el.textContent = '';
+      });
+      if (pedagogyFlow) {
+        pedagogyFlow.hidden = true;
+        pedagogyFlow.querySelectorAll('span').forEach((s) => s.classList.remove('is-on', 'is-block'));
+      }
+      if (pedagogyMejora) {
+        pedagogyMejora.hidden = true;
+        pedagogyMejora.querySelectorAll('.sys3d-mej-bar').forEach((b) => b.classList.remove('is-on'));
+      }
+    }
+
+    function applyPedagogyCue(cue: PedagogyCue | null) {
+      if (!cue) {
+        clearPedagogyOverlay();
+        return;
+      }
+      if (pedagogyRoot) pedagogyRoot.hidden = false;
+      if (pedagogyCaption) pedagogyCaption.textContent = cue.caption;
+
+      pedagogyBubbles.forEach((el) => {
+        const slot = el.getAttribute('data-bubble') as 'a' | 'b' | 'c' | null;
+        const text = slot ? cue.bubbles?.[slot] : null;
+        if (text) {
+          el.hidden = false;
+          el.textContent = text;
+        } else {
+          el.hidden = true;
+          el.textContent = '';
+        }
+      });
+
+      if (pedagogyFlow) {
+        const showFlow = cue.forceId === 'procesos';
+        pedagogyFlow.hidden = !showFlow;
+        if (showFlow) {
+          const stage = cue.procesoStage;
+          pedagogyFlow.querySelectorAll('span').forEach((s) => {
+            const id = s.getAttribute('data-stage');
+            s.classList.remove('is-on', 'is-block');
+            if (!stage || stage === 'fixed') {
+              if (stage === 'fixed') s.classList.add('is-on');
+              return;
+            }
+            if (stage === 'block' && id === 'b') s.classList.add('is-block');
+            else if (id === stage) s.classList.add('is-on');
+            else if (stage === 'a' && id === 'entrada') s.classList.add('is-on');
+            else if (stage === 'b' && (id === 'entrada' || id === 'a')) s.classList.add('is-on');
+            else if (stage === 'salida') s.classList.add('is-on');
+          });
+        }
+      }
+
+      if (pedagogyMejora) {
+        const showMejora = cue.forceId === 'mejora';
+        pedagogyMejora.hidden = !showMejora;
+        if (showMejora) {
+          const phase = cue.mejoraPhase ?? 'idle';
+          pedagogyMejora.querySelectorAll('.sys3d-mej-bar').forEach((bar) => {
+            const id = bar.getAttribute('data-mej');
+            let on = false;
+            if (phase === 'before' || phase === 'cause' || phase === 'action') on = id === 'before';
+            else if (phase === 'during') on = id === 'before' || id === 'during';
+            else if (phase === 'after' || phase === 'compare') on = true;
+            bar.classList.toggle('is-on', on);
+          });
+        }
+      }
+    }
 
     const dragCtrl = panel
       ? makeCardDraggable({ cardEl: panel, handleEl: dragHandle, boundaryEl: shell })
@@ -454,7 +567,12 @@ const sharedCase = SHARED_OPERATIONAL_CASE;
       });
 
       labelEls.forEach((label) => {
-        label.classList.toggle('is-active', label.getAttribute('data-id') === forceId);
+        const id = label.getAttribute('data-id');
+        const active = id === forceId;
+        label.classList.toggle('is-active', active);
+        if (label instanceof HTMLButtonElement) {
+          label.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
       });
 
       const activeSvgLines: SVGElement[] = [];
@@ -548,6 +666,15 @@ const sharedCase = SHARED_OPERATIONAL_CASE;
 
     function selectForce(forceId: ForceId, fromTour = false, keepCard = false) {
       appState.selectForce(forceId, { keepTour: fromTour, keepCard });
+      // Refuerzo UI de etiquetas 3D (misma selección que plataforma/pill).
+      document.querySelectorAll<HTMLElement>('.system3d-label').forEach((label) => {
+        const id = label.getAttribute('data-id');
+        const active = id === forceId;
+        label.classList.toggle('is-active', active);
+        if (label instanceof HTMLButtonElement) {
+          label.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+      });
       if (stageHint) {
         const concept = concepts.find((c) => c.id === forceId);
         stageHint.textContent = concept
@@ -582,6 +709,7 @@ const sharedCase = SHARED_OPERATIONAL_CASE;
         if (snap.activeForce) {
           syncFallbackSelection(snap.activeForce, snap.cardOpen);
         } else {
+          clearPedagogyOverlay();
           buttons.forEach((button) => {
             button.classList.remove('active', 'is-connected', 'is-dimmed');
             button.setAttribute('aria-pressed', 'false');
@@ -592,7 +720,10 @@ const sharedCase = SHARED_OPERATIONAL_CASE;
             pill.setAttribute('aria-selected', 'false');
           });
           synthesisCols.forEach((column) => column.classList.remove('is-active'));
-          labelEls.forEach((label) => label.classList.remove('is-active'));
+          labelEls.forEach((label) => {
+            label.classList.remove('is-active');
+            if (label instanceof HTMLButtonElement) label.setAttribute('aria-pressed', 'false');
+          });
           svgLines.forEach((line) => line.classList.remove('active'));
           if (nexusKicker) nexusKicker.textContent = 'NEXO VIVO · 00';
           if (stageHint) stageHint.textContent =
@@ -637,6 +768,17 @@ const sharedCase = SHARED_OPERATIONAL_CASE;
         const id = pill.getAttribute('data-force-pill') as ForceId | null;
         if (id) selectForce(id, false);
       });
+    });
+
+    // Selección directa por etiqueta 3D (mismo estado que plataforma / pill).
+    document.getElementById('system3d-labels')?.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement | null)?.closest?.('button.system3d-label');
+      if (!btn) return;
+      e.stopPropagation();
+      const id = btn.getAttribute('data-id') as ForceId | null;
+      if (id === 'personas' || id === 'procesos' || id === 'liderazgo' || id === 'mejora') {
+        selectForce(id, false);
+      }
     });
 
     synthesisCols.forEach((col) => {
@@ -769,6 +911,7 @@ const sharedCase = SHARED_OPERATIONAL_CASE;
               });
             },
             onLabelsProjected: (labels) => {
+              const active = appState.getSnapshot().activeForce;
               labels.forEach((item) => {
                 const el = labelEls.find((n) => n.getAttribute('data-id') === item.id);
                 if (!el) return;
@@ -777,12 +920,18 @@ const sharedCase = SHARED_OPERATIONAL_CASE;
                   item.xPercent <= 105 &&
                   item.yPercent >= -5 &&
                   item.yPercent <= 105;
+                // En focal, solo la fuerza activa (sin hub ni etiquetas fantasma).
+                const relevant = !active || item.id === active;
                 el.style.left = `${item.xPercent}%`;
                 el.style.top = `${item.yPercent}%`;
-                el.style.opacity = onScreen ? '1' : '0';
+                el.style.opacity = onScreen && relevant ? '1' : '0';
+                el.style.pointerEvents =
+                  relevant && item.id !== 'sistema' && onScreen ? 'auto' : 'none';
               });
             },
+            onPedagogyCue: (cue) => applyPedagogyCue(cue),
             onWebGLFallback: () => {
+              clearPedagogyOverlay();
               shell.setAttribute('data-system3d-mode', 'fallback-2d');
             },
           });

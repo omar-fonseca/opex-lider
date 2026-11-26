@@ -28,6 +28,7 @@ import {
   unionBoxes,
 } from './SystemCameraFraming.ts';
 import {
+  FORCE_PLATFORM_POSITIONS,
   OVERVIEW_CAMERA_POSE,
   clampOrbitOffsets,
   computeForceHighlightMap,
@@ -50,6 +51,7 @@ export interface SystemScene3DOptions {
   onHoverForce?: (forceId: ForceId | null) => void;
   onLabelsProjected?: (labels: ProjectedForceLabel[]) => void;
   onStoryBeat?: (forceId: ForceId, beatIndex: number, label: string) => void;
+  onPedagogyCue?: (cue: import('./SystemForceStories.ts').PedagogyCue | null) => void;
   onMotionStateChange?: (isRunning: boolean, isUserPaused: boolean) => void;
   onWebGLFallback?: (reason: string) => void;
 }
@@ -169,7 +171,7 @@ export class SystemScene3DController {
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.18;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -186,8 +188,9 @@ export class SystemScene3DController {
     this.world = built.world;
     scene.add(built.world.root);
     this.storyDirector = new SystemForceStoryDirector(built.world);
+    this.applyRepresentationMode(null);
 
-    this.ambientLight = new THREE.AmbientLight(palette.ambientLightHex, 1.25);
+    this.ambientLight = new THREE.AmbientLight(palette.ambientLightHex, 1.35);
     scene.add(this.ambientLight);
     this.keyLight = new THREE.DirectionalLight(palette.keyLightHex, 2.15);
     this.keyLight.position.set(5.2, 9.5, 4.2);
@@ -250,6 +253,7 @@ export class SystemScene3DController {
       this.applyHighlights(computeForceHighlightMap(
         snapshot.activeForce, this.hoveredForce, connected, snapshot.relationsVisible
       ));
+      this.applyRepresentationMode(snapshot.activeForce);
     }
     if (selectionChanged) {
       this.inspectEnabled = Boolean(snapshot.activeForce);
@@ -264,10 +268,15 @@ export class SystemScene3DController {
             this.options.appState.setBeatLabel(label);
             this.options.onStoryBeat?.(id, index, label);
           },
+          onCue: (cue) => {
+            if (this.disposed || this.activeForce !== cue.forceId) return;
+            this.options.onPedagogyCue?.(cue);
+          },
           onComplete: () => this.notifyMotion(),
         });
       } else {
         this.storyDirector.cancel();
+        this.options.onPedagogyCue?.(null);
         this.tweenCamera(this.currentOverviewPose());
         this.pulseAllConnections(snapshot.relationsVisible);
       }
@@ -405,9 +414,15 @@ export class SystemScene3DController {
     if (palette.theme === 'light') {
       this.materials.platformBody.color.setHex(0xdbe4f0);
       this.materials.propDark.color.setHex(0x475569);
+      this.materials.clothingLeader.color.setHex(0x2563eb);
+      this.materials.skin.color.setHex(0xd4a07a);
+      this.materials.platformGlow.emissiveIntensity = 0.28;
     } else {
       this.materials.platformBody.color.setHex(0x1c2433);
       this.materials.propDark.color.setHex(0x0f172a);
+      this.materials.clothingLeader.color.setHex(0x2f6fd6);
+      this.materials.skin.color.setHex(0xf0c09a);
+      this.materials.platformGlow.emissiveIntensity = 0.32;
     }
 
     if (this.ambientLight) this.ambientLight.color.setHex(palette.ambientLightHex);
@@ -416,8 +431,10 @@ export class SystemScene3DController {
     if (this.rimLight) this.rimLight.color.setHex(palette.coolRimLightHex);
 
     if (this.world) {
+      // Luz de personaje cálida (legibilidad de piel/ropa); el acento queda en anillos/conexiones.
+      const characterFill = palette.theme === 'light' ? 0xfff4e8 : 0xffe2c4;
       (Object.values(this.world.forces) as typeof this.world.forces[ForceId][]).forEach((bundle) => {
-        bundle.underLight.color.setHex(palette.accentBrightHex);
+        bundle.underLight.color.setHex(characterFill);
       });
       this.world.center.underLight.color.setHex(palette.accentBrightHex);
     }
@@ -463,12 +480,23 @@ export class SystemScene3DController {
     bundle: SystemGeometryWorld['center'] | SystemGeometryWorld['forces'][ForceId],
     state: ForceVisualState
   ): void {
-    const scale =
-      state === 'active' ? 1.06 : state === 'hovered' ? 1.03 : state === 'dimmed' ? 0.96 : 1;
-    const glow = state === 'active' || state === 'hovered' ? 0.95 : state === 'connected' ? 0.6 : 0.28;
+    const focal = Boolean(this.activeForce);
+    // En vista focal el nodo activo crece; en overview las plataformas quedan parejas.
+    const scale = focal
+      ? state === 'active'
+        ? 1.12
+        : state === 'dimmed'
+          ? 0.82
+          : 0.9
+      : state === 'hovered'
+        ? 1.04
+        : 1;
+    const glow = state === 'active' || state === 'hovered' ? 0.78 : state === 'connected' ? 0.42 : focal ? 0.12 : 0.28;
     const mat = bundle.glowRing.material as THREE.MeshStandardMaterial;
     const veilMat = bundle.veil.material as THREE.MeshBasicMaterial;
-    bundle.underLight.intensity = state === 'dimmed' ? 0.25 : state === 'active' ? 2.4 : 1.15;
+    // Solo la fuerza activa recibe luz de personaje fuerte; el resto se atenúa.
+    bundle.underLight.intensity = state === 'dimmed' ? 0.12 : state === 'active' ? 4.2 : state === 'hovered' ? 1.8 : focal ? 0.35 : 1.05;
+    bundle.underLight.distance = state === 'active' ? 6.8 : 4.2;
     if (prefersReducedMotion()) {
       gsap.killTweensOf(bundle.root.scale);
       gsap.killTweensOf(mat);
@@ -476,12 +504,35 @@ export class SystemScene3DController {
       bundle.root.scale.setScalar(scale);
       mat.emissiveIntensity = glow;
       mat.opacity = Math.min(0.8, glow);
-      veilMat.opacity = state === 'dimmed' ? 0.62 : 0;
+      veilMat.opacity = state === 'dimmed' ? 0.82 : 0;
     } else {
       gsap.to(bundle.root.scale, { x: scale, y: scale, z: scale, duration: 0.35, overwrite: true });
-      gsap.to(mat, { emissiveIntensity: glow, opacity: Math.min(0.8, glow), duration: 0.35, overwrite: true });
-      gsap.to(veilMat, { opacity: state === 'dimmed' ? 0.62 : 0, duration: 0.35, overwrite: true });
+      gsap.to(mat, { emissiveIntensity: glow, opacity: Math.min(0.7, glow + 0.15), duration: 0.35, overwrite: true });
+      gsap.to(veilMat, { opacity: state === 'dimmed' ? 0.82 : 0, duration: 0.35, overwrite: true });
     }
+  }
+
+  /**
+   * Doble representación:
+   * - overview: plataformas + nexo + relaciones (sin microescenas densas)
+   * - focal: solo la fuerza activa muestra actores/props animados
+   */
+  private applyRepresentationMode(activeForce: ForceId | null): void {
+    if (!this.world) return;
+    const focal = Boolean(activeForce);
+    (Object.keys(this.world.forces) as ForceId[]).forEach((id) => {
+      const bundle = this.world!.forces[id];
+      // Overview: solo plataformas/anillo. Focal: detalle solo de la fuerza activa.
+      const showDetail = focal && id === activeForce;
+      bundle.actors.visible = showDetail;
+      bundle.props.visible = showDetail;
+      bundle.platform.visible = true;
+      bundle.glowRing.visible = true;
+    });
+    // Nexo: visible en overview; en focal se atenúa el hub animado.
+    this.world.center.actors.visible = !focal;
+    this.world.center.props.visible = true;
+    this.world.connections.visible = true;
   }
 
   private pulseAllConnections(strong: boolean): void {
@@ -795,25 +846,44 @@ export class SystemScene3DController {
     if (!this.world) return { ...OVERVIEW_CAMERA_POSE };
     const aspect = this.camera?.aspect ?? 1.4;
     const bundle = this.world.forces[forceId];
-    expandBoxFromObject(bundle.root, this.scratchBox);
-    // Incluye un poco del nexo para contexto espacial sin perder al protagonista.
-    const centerBox = expandBoxFromObject(this.world.center.root, new THREE.Box3());
-    const blended = this.scratchBox.clone();
-    blended.expandByPoint(centerBox.getCenter(new THREE.Vector3()));
-    blended.expandByScalar(0.35);
+
+    const focus = new THREE.Box3();
+
+    // Liderazgo: 3/4 elevado desde +X/+Z — figura completa, tablero y equipo en cuadro.
+    if (forceId === 'liderazgo') {
+      const base = FORCE_PLATFORM_POSITIONS.liderazgo;
+      return {
+        positionX: base.x + (aspect < 1 ? 5.8 : 5.2),
+        positionY: this.presentationMode ? 3.55 : 3.2,
+        positionZ: base.z + (aspect < 1 ? 4.4 : 3.9),
+        lookAtX: base.x + 0.08,
+        lookAtY: 1.05,
+        lookAtZ: base.z - 0.05,
+        fov: this.presentationMode ? 33 : 31,
+      };
+    }
+
+    // Vista focal genérica: actores + props clave.
+    expandBoxFromObject(bundle.actors, focus);
+    expandBoxFromObject(bundle.props, focus);
+    expandBoxFromObject(bundle.platform, this.scratchBox);
+    focus.expandByPoint(this.scratchBox.getCenter(new THREE.Vector3()));
+    if (focus.isEmpty()) expandBoxFromObject(bundle.root, focus);
+    focus.expandByScalar(0.18);
+    focus.max.y += 0.4;
 
     const views: Record<ForceId, THREE.Vector3> = {
-      personas: new THREE.Vector3(0.35, 0.55, 0.76),
-      procesos: new THREE.Vector3(-0.72, 0.52, 0.45),
-      liderazgo: new THREE.Vector3(0.4, 0.55, -0.72),
-      mejora: new THREE.Vector3(0.72, 0.52, 0.42),
+      personas: new THREE.Vector3(0.28, 0.34, 0.9),
+      procesos: new THREE.Vector3(-0.82, 0.34, 0.42),
+      liderazgo: new THREE.Vector3(0.52, 0.3, -0.78),
+      mejora: new THREE.Vector3(0.82, 0.34, 0.4),
     };
-    return computePoseForBox3(blended, aspect, {
-      padding: this.presentationMode ? 0.1 : 0.08,
-      fovDeg: this.presentationMode ? 34 : 32,
+    return computePoseForBox3(focus, aspect, {
+      padding: this.presentationMode ? 0.11 : 0.08,
+      fovDeg: this.presentationMode ? 30 : 28,
       viewDirection: views[forceId],
-      minDistance: 3.8,
-      maxDistance: 16,
+      minDistance: 2.5,
+      maxDistance: 8.5,
     });
   }
 
@@ -844,7 +914,9 @@ export class SystemScene3DController {
     ];
     const labels: ProjectedForceLabel[] = ids.map((id) => {
       const obj = id === 'sistema' ? this.world!.center.root : this.world!.forces[id].root;
-      const worldPos = new THREE.Vector3(0, 1.35, 0);
+      // En focal de liderazgo, etiqueta sobre la escena sin salir del encuadre.
+      const labelY = id === 'liderazgo' && this.activeForce === 'liderazgo' ? 1.95 : 1.35;
+      const worldPos = new THREE.Vector3(0, labelY, 0);
       obj.localToWorld(worldPos);
       worldPos.project(this.camera!);
       return {
@@ -923,6 +995,7 @@ export class SystemScene3DController {
     }
     const dome = this.world.center.storyNodes.dome;
     if (dome) dome.rotation.y -= dt * 0.12;
+    // R4: sin idle en fuerzas inactivas — solo la fuerza activa se anima (timeline GSAP).
   }
 
   private renderSingleFrame(_dt: number): void {
