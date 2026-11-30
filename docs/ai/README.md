@@ -12,7 +12,7 @@ Los agentes **no** comparten memoria automática. Deben leer estos archivos cuan
 | Documento | Rol |
 | --- | --- |
 | `docs/PRODUCT_VISION.md` | Visión y alcance de producto |
-| `docs/TECH_ARCHITECTURE.md` | Arquitectura histórica / propuesta inicial |
+| `docs/TECH_ARCHITECTURE.md` | Arquitectura vigente; stack verificado en `3c4a595` |
 | `docs/PROJECT_STATE.md` | Estado canónico de desarrollo, producción y continuidad |
 | `docs/UX_PRESENTATION_STANDARD.md` | Responsive, zoom 100 %, presentación, DoD |
 
@@ -21,7 +21,7 @@ Los agentes **no** comparten memoria automática. Deben leer estos archivos cuan
 | --- | --- |
 | `ARCHITECTURE_BOUNDARIES.md` | Límites reales entre componentes y motores |
 | `adr/README.md` | Registro de decisiones arquitectónicas |
-| `PAGE_STATUS_00_19.md` | Estado de páginas 00–19 |
+| `PAGE_STATUS_00_19.md` | Fuente única del estado de cada página (00–09 y bloque 10–19) |
 | `APPROVAL_AND_FREEZE_POLICY.md` | Aprobación y congelación |
 | `EDUCATIONAL_INTERACTION_GUIDE.md` | Guías de interacción educativa |
 | `GOVERNANCE_BRANCH_MAP.md` | Mapa de ramas (corrige ambigüedad GOV-01) |
@@ -32,6 +32,6 @@ Los agentes **no** comparten memoria automática. Deben leer estos archivos cuan
 
 ## Retomar desde cualquier IDE
 
-Abrir `E:\opexLider`, verificar Git y leer `AGENTS.md` junto con el estado canónico. Las Skills portables viven en `.agents/skills/`; `.cursor/skills/` contiene adaptadores mínimos. Los cinco contratos existentes siguen en `.cursor/agents/` y pueden leerse como documentación desde otro IDE, sin afirmar que ese IDE los ejecuta como subagentes.
+Abrir `E:\opexLider`, verificar Git y leer `AGENTS.md` junto con el estado canónico. Las skills viven en `.agents/skills/` (`opex-architecture-review` y `opex-3d-flow-production`). Los cinco contratos viven en `.agents/agents/`. No se documenta otro árbol de adaptadores. Otro IDE puede leer esos markdown como documentación; eso no afirma que los ejecute como subagentes.
 
-No crear nuevos agentes ni duplicar el contexto. Las referencias a rutas antiguas en informes/ADR describen la evidencia de su fecha, no el workspace actual.
+No crear nuevos agentes ni duplicar el contexto. Las referencias históricas del informe de delegación del 14 nov 2026 describen lo inspeccionado ese día, no el árbol vigente. El freeze se lee solo en `PAGE_STATUS_00_19.md`.

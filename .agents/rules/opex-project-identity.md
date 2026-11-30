@@ -7,7 +7,7 @@ trigger: always_on
 ## Product
 OPEX LÍDER is a Spanish-language interactive web book about leadership and operational excellence for leaders, supervisors, coordinators, and process owners across industries.
 
-It is an educational, editorial, visual experience with approximately 50–100 pages, subject to content needs.
+Edition 01 is an educational, editorial, visual experience of ten pages, numbered 00–09. Pages 10–19 are planned outside this edition and stay BLOCKED until a per-page instruction. The earlier range of 50–100 pages is a historical aspiration, not the official count. Freeze for every page is only the table in `docs/ai/PAGE_STATUS_00_19.md`.
 
 ## Product Boundaries
 - It is NOT a SaaS, LMS, ERP, analytics dashboard, or traditional corporate website.
@@ -23,7 +23,8 @@ It is an educational, editorial, visual experience with approximately 50–100 p
 - Never reproduce proprietary corporate documents, branding, or templates verbatim.
 
 ## Engineering Principles
-- Preserve the existing Astro and TypeScript foundation.
+- Preserve the existing Astro and TypeScript foundation. React, Tailwind CSS, and Motion are not pending technologies.
+- Interactive flows and 3D illustrations from page 04 onward follow `.agents/skills/opex-3d-flow-production/SKILL.md`: Lane A by default on pages 03–09; Lane B only with an ADR, reusing `gears3d` and `system3d`. Do not add a third 3D engine.
 - Favor simplicity, modularity, readability, performance, and accessibility.
 - Propose significant architecture or dependency changes before implementing them.
 - Never claim that code, tests, or builds succeeded without executing and verifying them.

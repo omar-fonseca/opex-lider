@@ -1,16 +1,21 @@
 # Límites de arquitectura real (OPEX LÍDER)
 
-**Fecha:** 2026-11-14  
-**Estado:** verificado en `chore/opex-ai-agents-v1` @ base `f88ddc2`  
-**Motivo:** `docs/TECH_ARCHITECTURE.md` describe una propuesta temprana; este documento refleja el código presente.  
+**Fecha:** 2026-11-14; nota de carriles 2026-11-30 en `3c4a595a82a4d8c9f5f931c3ef1bb4f3ce2e364c`
+**Estado:** contratos de capa vigentes. El stack detallado está en `docs/TECH_ARCHITECTURE.md`, verificado en ese SHA.
+**Motivo:** fijar límites entre contenido, motores e infraestructura. El stack ya no es una propuesta con React, Tailwind CSS o Motion.
 **Evidencia:** `package.json`, `src/lib/**`, `src/components/**`  
 **Alcance:** contratos entre capas; no autoriza refactors.  
 **Commit relacionado:** pendiente en rama `chore/opex-ai-agents-v1`
 
 ## Stack verificado
-- Astro (estático) + TypeScript
-- Three.js `0.187.0` + GSAP `3.15.1` + `@types/three` (dev)
-- Playwright + `node:test` según suite del repo
+- Astro `7.4.2` (`defineConfig({})`, sitio estático) + TypeScript, HTML, CSS y SVG
+- Three.js `0.187.0` + GSAP `3.15.1` + `@types/three` `0.187.0`
+- Playwright `1.65.0` + `node --test`
+- Node `>=22.23.4`
+
+## Carriles (2026-11-30)
+
+Carril A es el estándar de ilustración estática en P03–P09. Carril B (Three.js + GSAP) solo con ADR, reutilizando `gears3d` o `system3d`. No hay un tercer motor. Procedimiento: `.agents/skills/opex-3d-flow-production/SKILL.md`.
 
 ## Capas y contratos
 
@@ -34,6 +39,7 @@
 - `GearScene3D` es dominio separado (página 00); no fusionar con `system3d` sin ADR.
 
 ## Extensión a páginas 10–19
+Hoy ese bloque está BLOQUEADO en `PAGE_STATUS_00_19.md`. Solo una instrucción por página lo abre. Si se abre:
 - Nueva experiencia compleja: `src/components/diagrams/` + `src/lib/<feature>/` + `src/styles/page-XX-*.css`.
 - Reutilizar `presentationEngine` y tokens de paleta/tema.
 - Registrar ADR si se introduce loader GLB compartido o un runtime 3D común.

@@ -1,7 +1,7 @@
 # OPEX LÍDER — Visión del producto
 
 **Versión:** 1.0
-**Estado:** Visión inicial del proyecto
+**Estado:** Visión vigente. Enmienda 2026-11-30: la Edición 01 son las páginas 00–09. El stack verificado está en `docs/TECH_ARCHITECTURE.md`.
 
 ## 1. Propósito
 
@@ -20,7 +20,7 @@ El contenido debe ser útil en diferentes industrias, como manufactura, logísti
 El usuario podrá:
 
 - Leer capítulos organizados como un libro.
-- Navegar entre aproximadamente 50 y 100 páginas.
+- Recorrer la Edición 01, diez páginas numeradas 00–09. Las páginas 10–19 están planificadas fuera de esta edición y permanecen BLOQUEADAS hasta una instrucción por página. La cifra de 50 a 100 páginas queda como aspiración histórica, no como número oficial.
 - Buscar conceptos específicos.
 - Explorar tableros, indicadores y procesos visuales.
 - Activar diagramas y pequeñas simulaciones.
@@ -70,7 +70,7 @@ No copiar literalmente documentos, formatos ni identidad de empresas.
 
 Aplicación web predominantemente estática.
 
-Tecnología inicial: Astro y TypeScript.
+Tecnología vigente: Astro, TypeScript, HTML, CSS, SVG, Three.js y GSAP, según `docs/TECH_ARCHITECTURE.md`. React, Tailwind CSS y Motion no forman parte del stack.
 
 Las interacciones se ejecutarán principalmente en el navegador.
 
@@ -90,8 +90,7 @@ No implementar autenticación, pagos, base de datos ni backend empresarial sin u
 
 Definir y validar:
 
-- Índice editorial definitivo.
-- Cantidad final de páginas.
+- Índice editorial fino dentro de las diez páginas ya decididas de la Edición 01. La cantidad de esa edición no está pendiente: es 00–09. Las páginas 10–19 siguen BLOQUEADAS.
 - Sistema de diseño completo.
 - Experiencias interactivas prioritarias.
 - Componentes reutilizables.

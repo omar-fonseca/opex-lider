@@ -41,6 +41,9 @@ No asumas dependencias instaladas ni ramas canónicas sin verificar Git.
 ## Equivalente existente
 Existe `.agents/skills/opex-architecture-review/` (Antigravity). No duplicar ese skill; este subagente es el contrato Cursor. Si ambos existen, alinear criterios y citar evidencia del repo.
 
+## Véase también
+`.agents/skills/opex-3d-flow-production/SKILL.md` describe el Carril A y el Carril B. Este subagente sigue en solo lectura y no implementa ninguno de los dos.
+
 ## Formato de salida (obligatorio)
 1. **Requisitos** — problema y alcance autorizado
 2. **Arquitectura existente** — hechos verificados con rutas

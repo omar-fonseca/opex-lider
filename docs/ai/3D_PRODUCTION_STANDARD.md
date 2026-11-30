@@ -34,3 +34,7 @@
 
 ## Roles
 - Pedagogy + Art Director diseñan; Engineer implementa tras OK; Quality audita.
+
+## Véase también
+
+`.agents/skills/opex-3d-flow-production/SKILL.md`: Carril A por defecto en P03–P09 y Carril B solo con ADR. Esta nota no sustituye el pipeline de arriba.

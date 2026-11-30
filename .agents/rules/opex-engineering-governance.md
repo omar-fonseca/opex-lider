@@ -16,7 +16,8 @@ trigger: always_on
 - No crear otros repositorios/worktrees ni seguir rutas históricas de informes como instrucciones operativas. Si el IDE abre otra carpeta, ejecutar las tareas autorizadas apuntando explícitamente a la carpeta oficial.
 - No descartar WIP, ejecutar reset destructivo ni clean forzado, cambiar de rama, reescribir historia, fusionar ni desplegar sin autorización explícita del usuario. Un bloqueo de publicación no impide continuar correcciones locales independientes y reversibles dentro del alcance.
 - Retirar worktrees/ramas/backups solo tras verificar referencias remotas recuperables y ausencia de archivos únicos o uso activo.
-- **Alcance autorizado y páginas congeladas:** trabajar estrictamente dentro del alcance autorizado por el usuario. Consultar y respetar la política de congelación en `docs/ai/PAGE_STATUS_00_19.md` y `docs/ai/APPROVAL_AND_FREEZE_POLICY.md`; prohibido modificar páginas 00–19 o escenas 3D salvo autorización explícita por página.
+- **Alcance autorizado y freeze:** trabajar estrictamente dentro del alcance autorizado por el usuario. El estado de freeze de cada página es el que figura en `docs/ai/PAGE_STATUS_00_19.md`. Una página CONGELADA o BLOQUEADA no se edita (ni se crea) sin autorización explícita por página. Una página EXPERIMENTAL o INTEGRADA solo se edita dentro del alcance autorizado por el usuario. Nunca se declara aprobada, congelada o publicada una página que `PAGE_STATUS` no marque así. Los cambios de CSP/Cloudflare siguen exigiendo autorización aparte. El proceso está en `docs/ai/APPROVAL_AND_FREEZE_POLICY.md`.
+- **Producción 3D:** de la Página 04 en adelante, seguir `.agents/skills/opex-3d-flow-production/SKILL.md`. Carril A por defecto en P03–P09; Carril B solo con ADR; sin un tercer motor. La Edición 01 son las páginas 00–09.
 
 ---
 

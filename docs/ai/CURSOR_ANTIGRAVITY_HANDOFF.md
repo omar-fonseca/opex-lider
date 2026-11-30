@@ -17,14 +17,15 @@
 2. Listar archivos dirty; no dejar WIP sin documentar.
 3. Actualizar o citar `docs/ai/PAGE_STATUS_00_19.md` / informe en `docs/ai/reports/`.
 4. En destino: abrir la misma carpeta oficial, comprobar rama/HEAD y cambios pendientes; consultar remotos sin cambiar de rama automáticamente.
-5. Releer `AGENTS.md`, `.agents/rules/*` y la Skill portable pertinente en `.agents/skills/`; usar adaptadores mínimos del IDE.
-6. Confirmar páginas 00/01 congeladas y página 02 experimental. Su WIP histórico ya está en la consolidación; conservar referencias de recuperación pendientes de respaldo.
+5. Releer `AGENTS.md`, `.agents/rules/*` y las skills en `.agents/skills/` (`opex-architecture-review`, `opex-3d-flow-production`).
+6. Confirmar el estado de cada página en `docs/ai/PAGE_STATUS_00_19.md`. El freeze no se confirma con una regla fija «00/01 congeladas, 02 experimental».
 
 ## Mapa de agentes
-| Cursor (`.cursor/agents/`) | Antigravity |
+| Cursor (`.agents/agents/`) | Antigravity |
 | --- | --- |
 | `opex-architect` | Skill `opex-architecture-review` (equivalente; no duplicar lógica divergente) |
-| `opex-pedagogy` / art / engineer / quality | Sin subagentes homónimos al 2026-11-14; usar reglas `.agents/rules` |
+| `opex-pedagogy` / art / engineer / quality | Contratos en `.agents/agents/`. Arte, ingeniería y calidad operan bajo `opex-3d-flow-production` |
+| `opex-3d-flow-production` | Skill en `.agents/skills/opex-3d-flow-production/`. Carril A por defecto; Carril B solo con ADR |
 | Director | Chat principal + GOV-01 |
 
 ## Prohibido en handoff

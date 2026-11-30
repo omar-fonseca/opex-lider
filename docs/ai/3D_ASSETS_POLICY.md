@@ -25,6 +25,10 @@ Registrar en informe o ADR:
 - Sustituir personajes profesionales por muñecos geométricos **como solución final** sin aprobación (placeholder temporal debe etiquetarse como tal).
 - Instalar paquetes de loaders extra si el stack actual basta (`three` GLTFLoader).
 
+## Véase también
+
+`.agents/skills/opex-3d-flow-production/SKILL.md` fija la integridad de assets del Carril A (`SHA256SUMS.txt` fuera del repo; no commitear `.zip`, ese manifiesto ni `-card.avif` sin uso) y reserva el Carril B a un ADR. Esta nota no sustituye las prohibiciones de arriba.
+
 ## Optimización
 - Un GLB por personaje reutilizable o pack justificado.
 - Draco/meshopt solo con ADR y aprobación (impacto en CSP/bundle).

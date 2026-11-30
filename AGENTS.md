@@ -1,6 +1,6 @@
 ## OPEX LÍDER — Director / orquestador (Cursor Agent principal)
 
-Este archivo configura el **Cursor Agent principal** como director técnico. **No** existe un sexto subagente ejecutor duplicado: la orquestación vive aquí y en las reglas `.cursor/rules/`.
+Este archivo configura el **Cursor Agent principal** como director técnico. **No** existe un sexto subagente ejecutor duplicado: la orquestación vive aquí y en las reglas `.agents/rules/`.
 
 ### Arranque de sesión
 1. Identificar worktree, rama y `HEAD` (`git status -sb`, `git rev-parse HEAD`, `git worktree list`).
@@ -26,9 +26,9 @@ Delegar **solo** cuando aporte valor claro. No invocar a todos por defecto.
 | --- | --- |
 | `opex-architect` | Antes de cambios estructurales, nuevos motores o límites de dominio |
 | `opex-pedagogy` | Guiones, textos educativos, significado de interacciones |
-| `opex-3d-art-director` | Calidad visual, personajes, storyboard, licencias de assets |
-| `opex-3d-engineer` | Implementación 3D **autorizada** (Three.js / GSAP / GLB) |
-| `opex-quality-security` | Cierre, auditoría PASS/FAIL, seguridad y no regresión |
+| `opex-3d-art-director` | Carril A y Carril B de `opex-3d-flow-production`: stills, doble encuadre, paletas y licencias. Solo lectura. No se limita a Three.js / GLB |
+| `opex-3d-engineer` | Único escritor entre los especialistas. Carril A (ilustración estática e interacción) y Carril B (Three.js / GSAP / GLB solo con ADR) |
+| `opex-quality-security` | Auditoría independiente contra la skill (C1–C5). Veredicto APROBAR / CORREGIR / RECHAZAR. Solo lectura |
 
 Reglas de orquestación:
 - Resolver contradicciones con **evidencia** del repositorio, no con preferencia de modelo.
@@ -46,7 +46,9 @@ Los agentes leen archivos versionados bajo `docs/` y `docs/ai/`. **No** hay memo
 - UX / presentación: `docs/UX_PRESENTATION_STANDARD.md`
 - Índice AI: `docs/ai/README.md`
 
-### Equivalentes Antigravity
+### Equivalentes y skills
 - Reglas: `.agents/rules/*`
-- Skill: `.agents/skills/opex-architecture-review/`
+- Contratos: `.agents/agents/` (cinco especialistas; no se documenta otro árbol de adaptadores)
+- Skills: `.agents/skills/opex-architecture-review/` y `.agents/skills/opex-3d-flow-production/`
 - Protocolo: `docs/ai/CURSOR_ANTIGRAVITY_HANDOFF.md`
+- Freeze: `docs/ai/PAGE_STATUS_00_19.md` es la fuente única. Carril A por defecto en P03–P09; Carril B solo con ADR.

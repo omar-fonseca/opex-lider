@@ -12,7 +12,7 @@ Concepción y diseño digital por **Omar Yesid Fonseca**.
 Combina lectura editorial concisa, diagramas interactivos 2.5D/2.8D, escenas tridimensionales en tiempo real, simuladores operacionales y un modo de presentación inmersivo para facilitar tanto el estudio individual como la facilitación de sesiones en terreno (*Gemba*).
 
 ### Límites del producto
-- Es una **aplicación web estática interactiva** (`output: "static"`).
+- Es una **aplicación web estática interactiva**. `astro.config.mjs` exporta `defineConfig({})`; Astro emite la salida estática por defecto, sin adaptador.
 - **No** es un SaaS, LMS, ERP, dashboard corporativo ni plataforma con backend, autenticación o base de datos.
 
 ---
@@ -21,11 +21,13 @@ Combina lectura editorial concisa, diagramas interactivos 2.5D/2.8D, escenas tri
 
 | Capa | Tecnología verificada (`package.json`) |
 | :--- | :--- |
-| **Generador / Framework** | Astro `^7.4.2` (compilación estática en `dist/`) |
+| **Generador / Framework** | Astro `7.4.2` (rango `^7.4.2`; compilación estática en `dist/`) |
 | **Lenguaje** | TypeScript (módulos ES, tipado explícito) |
 | **Renderizado 3D y Animación** | Three.js `0.187.0` (`@types/three` `0.187.0`), GSAP `3.15.1`, Web Animations API (transiciones FLIP), HTML5, CSS y SVG nativo |
 | **Pruebas Automatizadas** | Node.js Test Runner (`node --test`) y Playwright `1.65.0` (`@playwright/test`) |
 | **Entorno de Ejecución** | Node.js `>=22.23.4` (Node `24` en CI) |
+
+React, Tailwind CSS y Motion no están en `package.json` y no son tecnologías pendientes. La Edición 01 son las páginas 00–09.
 
 ---
 
@@ -34,9 +36,9 @@ Combina lectura editorial concisa, diagramas interactivos 2.5D/2.8D, escenas tri
 ```text
 E:\opexLider\
 ├── .agents/
-│   ├── agents/                 # 5 subagentes especializados de Antigravity
+│   ├── agents/                 # Cinco contratos (.agents/agents/)
 │   ├── rules/                  # 4 reglas normativas (2 always_on + 2 glob)
-│   └── skills/                 # Skill canónica opex-architecture-review
+│   └── skills/                 # opex-architecture-review y opex-3d-flow-production
 ├── .github/workflows/
 │   └── ci.yml                  # Gate de calidad, seguridad, build y Playwright
 ├── docs/
@@ -78,18 +80,18 @@ E:\opexLider\
 
 | Pág. | Ruta | Archivo de página | Componente principal | Estado |
 | :---: | :--- | :--- | :--- | :--- |
-| **00** | `/` | `src/pages/index.astro` | `Constellation.astro` | **Congelada** (Aprobada) |
-| **01** | `/introduccion` | `src/pages/introduccion.astro` | `IntroOperationalCards3D.astro` | **Congelada** (Aprobada) |
-| **02** | `/sistema` | `src/pages/sistema.astro` | `InteractiveSystem.astro` | **Experimental** (3D en evolución) |
-| **03** | `/lider-proceso` | `src/pages/lider-proceso.astro` | `LeaderProcessMap.astro` | Activa (`EXP-01 v2.0`) |
-| **04** | `/anatomia-proceso` | `src/pages/anatomia-proceso.astro` | `ProcessAnatomyFlow.astro` | Activa |
-| **05** | `/gestion-visual` | `src/pages/gestion-visual.astro` | `VisualManagementBoard.astro` | Activa |
-| **06** | `/kanban-concepto` | `src/pages/kanban-concepto.astro` | `KanbanPullSystem.astro` | Activa |
-| **07** | `/kanban-flujo` | `src/pages/kanban-flujo.astro` | `KanbanWipSimulator.astro` | Activa (`EDU-UX-02`) |
-| **08** | `/kpi-concepto` | `src/pages/kpi-concepto.astro` | `KpiAlignmentTree.astro` | Activa (`KPI-UX-01.1`) |
-| **09** | `/kpi-gestion-diaria` | `src/pages/kpi-gestion-diaria.astro` | `DailyKpiRoutineFlow.astro` | Activa |
+| **00** | `/` | `src/pages/index.astro` | `Constellation.astro` | **CONGELADA** |
+| **01** | `/introduccion` | `src/pages/introduccion.astro` | `IntroOperationalCards3D.astro` | **CONGELADA** |
+| **02** | `/sistema` | `src/pages/sistema.astro` | `InteractiveSystem.astro` | **EXPERIMENTAL** |
+| **03** | `/lider-proceso` | `src/pages/lider-proceso.astro` | `LeaderProcessMap.astro` | **INTEGRADA** (no congelada) |
+| **04** | `/anatomia-proceso` | `src/pages/anatomia-proceso.astro` | `ProcessAnatomyFlow.astro` | **INTEGRADA** |
+| **05** | `/gestion-visual` | `src/pages/gestion-visual.astro` | `VisualManagementBoard.astro` | **INTEGRADA** |
+| **06** | `/kanban-concepto` | `src/pages/kanban-concepto.astro` | `KanbanPullSystem.astro` | **INTEGRADA** |
+| **07** | `/kanban-flujo` | `src/pages/kanban-flujo.astro` | `KanbanWipSimulator.astro` | **INTEGRADA** |
+| **08** | `/kpi-concepto` | `src/pages/kpi-concepto.astro` | `KpiAlignmentTree.astro` | **INTEGRADA** |
+| **09** | `/kpi-gestion-diaria` | `src/pages/kpi-gestion-diaria.astro` | `DailyKpiRoutineFlow.astro` | **INTEGRADA** |
 
-Consulta el detalle de madurez y restricciones por capítulo en [`docs/ai/PAGE_STATUS_00_19.md`](docs/ai/PAGE_STATUS_00_19.md).
+Las páginas 10–19 están fuera de la Edición 01 y **BLOQUEADAS**. La fuente única de freeze es [`docs/ai/PAGE_STATUS_00_19.md`](docs/ai/PAGE_STATUS_00_19.md). Esta tabla no declara una página aprobada, congelada o publicada si esa fuente no lo hace. La cifra «50–100» no es el número oficial.
 
 ---
 
@@ -111,7 +113,7 @@ npm ci
 | `npm run astro -- dev --background` | Inicia el servidor de desarrollo en segundo plano (`status`, `logs`, `stop`). |
 | `npm run build` | Compila la edición estática completa en `./dist/`. |
 | `npm run preview` | Sirve localmente la compilación de `./dist/`. |
-| `npm test` | Ejecuta las 8 suites de verificación (`node --test tests/release-verification.test.mjs`). |
+| `npm test` | Ejecuta `node --test tests/release-verification.test.mjs`. |
 | `npx playwright test` | Ejecuta la batería de regresión visual e interactiva en Chromium con servidor gestionado. |
 | `npm audit --audit-level=high` | Verifica ausencia de vulnerabilidades altas o críticas en dependencias. |
 | `git diff --check` | Verifica formato y ausencia de espacios en blanco defectuosos. |
@@ -132,14 +134,14 @@ La arquitectura separa estrictamente contenido editorial, lógica de dominio, mo
 
 ## 7. Ecosistema de Agentes, Reglas y Skill (`.agents/`)
 
-La orquestación del proyecto está regida por [`AGENTS.md`](AGENTS.md) y estructurada para Google Antigravity bajo el principio de mínimo privilegio:
+La orquestación vive en [`AGENTS.md`](AGENTS.md) y en `.agents/` (reglas, contratos y skills), compartida por Cursor y Antigravity. No se documenta otro árbol de adaptadores.
 
 ### Subagentes especializados (`.agents/agents/`)
 - **`opex-architect`** ([`.agents/agents/opex-architect.md`](.agents/agents/opex-architect.md)): Revisión de arquitectura, modularidad y límites de dominio *(solo lectura)*.
 - **`opex-pedagogy`** ([`.agents/agents/opex-pedagogy.md`](.agents/agents/opex-pedagogy.md)): Validación pedagógica, rigor conceptual y guiones de interacción *(solo lectura)*.
-- **`opex-3d-art-director`** ([`.agents/agents/opex-3d-art-director.md`](.agents/agents/opex-3d-art-director.md)): Dirección de arte 3D, storyboard, presupuesto geométrico y licencias *(solo lectura)*.
-- **`opex-3d-engineer`** ([`.agents/agents/opex-3d-engineer.md`](.agents/agents/opex-3d-engineer.md)): Implementación autorizada de escenas Three.js, GSAP y GLB (`commandExecutionPolicy: sandbox`).
-- **`opex-quality-security`** ([`.agents/agents/opex-quality-security.md`](.agents/agents/opex-quality-security.md)): Auditoría independiente PASS/FAIL de requisitos, lógica, CSP, pruebas y accesibilidad *(solo lectura)*.
+- **`opex-3d-art-director`** ([`.agents/agents/opex-3d-art-director.md`](.agents/agents/opex-3d-art-director.md)): Carril A y Carril B (stills, doble encuadre, paletas y licencias). No se limita a Three.js / GLB *(solo lectura)*.
+- **`opex-3d-engineer`** ([`.agents/agents/opex-3d-engineer.md`](.agents/agents/opex-3d-engineer.md)): Único escritor entre los especialistas. Carril A y Carril B solo con ADR (`commandExecutionPolicy: sandbox`).
+- **`opex-quality-security`** ([`.agents/agents/opex-quality-security.md`](.agents/agents/opex-quality-security.md)): Auditoría independiente C1–C5. Veredicto APROBAR / CORREGIR / RECHAZAR *(solo lectura)*.
 
 ### Reglas normativas (`.agents/rules/`)
 - **Globales (`trigger: always_on`):**
@@ -147,10 +149,11 @@ La orquestación del proyecto está regida por [`AGENTS.md`](AGENTS.md) y estruc
   - [`opex-project-identity.md`](.agents/rules/opex-project-identity.md) (Identidad y límites del producto).
 - **Contextuales (`trigger: glob`):**
   - [`opex-editorial-typography.md`](.agents/rules/opex-editorial-typography.md) (Activada en archivos `.astro` y `.css`).
-  - [`opex-3d-production.md`](.agents/rules/opex-3d-production.md) (Activada en motores, componentes, estilos y assets 3D).
+  - [`opex-3d-production.md`](.agents/rules/opex-3d-production.md) (Activada en `gears3d`, `system3d`, `diagrams/**`, imágenes `page-*`, estilos 3D y GLB/GLTF/BIN).
 
-### Skill canónica (`.agents/skills/`)
+### Skills (`.agents/skills/`)
 - **`opex-architecture-review`** ([`.agents/skills/opex-architecture-review/SKILL.md`](.agents/skills/opex-architecture-review/SKILL.md)): Procedimiento estructurado en 7 pasos para evaluar propuestas arquitectónicas bajo demanda.
+- **`opex-3d-flow-production`** ([`.agents/skills/opex-3d-flow-production/SKILL.md`](.agents/skills/opex-3d-flow-production/SKILL.md)): Carril A por defecto en P03–P09, Carril B solo con ADR, integridad de assets y checklist C1–C5.
 
 ---
 
@@ -160,7 +163,7 @@ La orquestación del proyecto está regida por [`AGENTS.md`](AGENTS.md) y estruc
 - **Directorio oficial único:** `E:\opexLider` (sin crear worktrees paralelos para desarrollo habitual).
 - **Rama de desarrollo activa:** `feature/opex-dev-unified`.
 - **Rama de producción estable:** `main` (protegida; prohibido hacer push directo o merge sin autorización explícita del usuario).
-- **Protección de páginas congeladas:** Las páginas aprobadas (`00`, `01`) y las escenas 3D no se modifican salvo autorización explícita por página ([`docs/ai/APPROVAL_AND_FREEZE_POLICY.md`](docs/ai/APPROVAL_AND_FREEZE_POLICY.md)).
+- **Freeze:** el estado de cada página es el de [`docs/ai/PAGE_STATUS_00_19.md`](docs/ai/PAGE_STATUS_00_19.md). Una página CONGELADA o BLOQUEADA no se edita (ni se crea) sin autorización explícita por página. Una página EXPERIMENTAL o INTEGRADA solo se edita dentro del alcance autorizado. Nunca se declara aprobada, congelada o publicada una página que esa tabla no marque así. Los cambios de CSP/Cloudflare siguen exigiendo autorización aparte ([`docs/ai/APPROVAL_AND_FREEZE_POLICY.md`](docs/ai/APPROVAL_AND_FREEZE_POLICY.md)).
 - **Secuencia obligatoria de entrega:** `Requisitos → Diseño → Implementación → Pruebas → Revisión → Limpieza → Commit → Push` (con aprobación explícita del usuario para commit, push, merge o deploy).
 
 ### Integración Continua (`.github/workflows/ci.yml`)

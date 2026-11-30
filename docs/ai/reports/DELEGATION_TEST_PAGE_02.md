@@ -25,6 +25,8 @@
 - `.cursor/agents/opex-3d-engineer.md`
 - `.cursor/agents/opex-quality-security.md`
 
+**Nota 2026-11-30 (OPEX-GOV-3D-STUDIO-UPGRADE-01).** Tras `5a6eca94b4d309aefee4213fe7cf8a953ebf9e62` (17 nov 2026) esos contratos viven en `.agents/agents/`. La lista anterior documenta lo inspeccionado el 14 nov 2026. Este informe no se reescribió y la prueba no se reejecutó.
+
 ## Condiciones observadas
 1. En esta sesión de Agent Router, `Task.subagent_type` **solo** admite subagentes built-in; **no** enumera los custom de `.cursor/agents/`.
 2. Por instrucción de misión: **no** se simularon informes ni se usó `generalPurpose` disfrazado de especialista.
