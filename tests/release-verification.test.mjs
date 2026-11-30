@@ -560,3 +560,76 @@ describe('8. Estado funcional único de la página 02', () => {
     assert.equal(seen.length, before);
   });
 });
+
+describe('9. Ilustraciones estáticas de la página 03 (OPEX-P03-ART-INTEGRATION-03)', () => {
+  const PAGE03_DIR = 'images/page-03';
+  const PAGE03_COMMIT = [
+    ['lp-actividades-card.webp', '0b36dacbfd3a112814ffbc0e4b0aa9b7ce83b91133d675a5fcdaec22fff0dade', 22132],
+    ['lp-actividades.avif', '7fcf215a4bab2845d542d016c08c1f397b2b50fa2c0f5c34073682ab2e8818e8', 71024],
+    ['lp-actividades.webp', 'c394d5096df4efe2ccdb14747d47e975e42fb91693aaf5b074fcbd55d1cc29a2', 80500],
+    ['lp-decisiones-card.webp', 'c76d221182e8fe998f31281fb0d57a687d21b83b49d8c6b782fa66c920b0d271', 20044],
+    ['lp-decisiones.avif', '3688df48ee5657e0fe48eb3ff804bcf2c1d0ef11f9c7d90467fd2f156f3019e9', 63542],
+    ['lp-decisiones.webp', 'b7d3e6ebcc5339827e58500872e6602f5d2ca905e9bd06d7a95c178793b56dfd', 67524],
+    ['lp-lider-card.webp', '43c10595511332273f4fc7f2e9f6951e6f665807f0a6a06b21a057604f31e4af', 12684],
+    ['lp-lider.avif', 'ea4261b0f9629b4a9bf1ebf200ffdbb2ce54f21cd5900388b4ea9d71b6ad343d', 60641],
+    ['lp-lider.webp', '7572c105e4de5cdd21209f9cf63cb0536c04df18772e70e98160838cc495ab6b', 62046],
+    ['lp-personas-card.webp', '2998f5790ab15c13c65fa7633c3e278fde3f900aa4b62d7184ba031a0886c7d8', 18840],
+    ['lp-personas.avif', '91c08d0e5eda129298c4664da5c011c12fe6c9e7655639078a570315bef2f4a6', 56287],
+    ['lp-personas.webp', '4911f740356eb7ee497547877cb495b7e16181184b88e6a913e0d3701196e04e', 66084],
+    ['lp-resultados-card.webp', 'f073691da8172baa5f0bbd0908ac04a9c8195f1c41f3a3d63e0132e0e91d4a5e', 19634],
+    ['lp-resultados.avif', '63635b52876134e605ae2c1aa819f7207881351440c192c21929d803db80cb91', 66907],
+    ['lp-resultados.webp', 'e0d7c63f3176a18c88e74b777b0a23113cc1a8a0a95dfd1ca1234fb13f1a04b6', 73676],
+  ];
+
+  function listFiles(dir) {
+    assert.ok(fs.existsSync(dir), `Falta el directorio ${dir}`);
+    return fs.readdirSync(dir).filter((name) => fs.statSync(path.join(dir, name)).isFile()).sort();
+  }
+
+  function assertPage03Tree(dir) {
+    const names = listFiles(dir);
+    const expected = PAGE03_COMMIT.map(([name]) => name).sort();
+    assert.deepEqual(names, expected, `${dir} debe contener exactamente los 15 archivos Commit`);
+    for (const name of names) {
+      assert.equal(name.endsWith('-card.avif'), false, `No debe publicarse ${name}`);
+    }
+    for (const [name, sha, bytes] of PAGE03_COMMIT) {
+      const filePath = path.join(dir, name);
+      const buf = fs.readFileSync(filePath);
+      assert.equal(buf.length, bytes, `Tamaño inesperado de ${name}`);
+      const digest = crypto.createHash('sha256').update(buf).digest('hex');
+      assert.equal(digest, sha, `SHA-256 inesperado de ${name}`);
+    }
+  }
+
+  test('public/images/page-03 contiene exactamente los 15 archivos Commit, con SHA y tamaño', () => {
+    assertPage03Tree(path.join(ROOT_DIR, 'public', PAGE03_DIR));
+  });
+
+  test('dist/images/page-03 repite esos 15 archivos y no publica *-card.avif', () => {
+    assert.ok(fs.existsSync(DIST_DIR), 'El directorio dist/ debe existir (ejecutar npm run build antes)');
+    assertPage03Tree(path.join(DIST_DIR, PAGE03_DIR));
+  });
+
+  test('El mapa usa *-card.webp y el inspector declara picture AVIF + WebP 960×720', () => {
+    const src = fs.readFileSync(
+      path.join(ROOT_DIR, 'src/components/diagrams/LeaderProcessMap.astro'),
+      'utf8'
+    );
+    for (const node of ['lider', 'personas', 'actividades', 'decisiones', 'resultados']) {
+      assert.match(src, new RegExp(`href="/images/page-03/lp-${node}-card\\.webp"`));
+      assert.match(src, new RegExp(`lp-\\$\\{key\\}\\.avif`));
+      assert.match(src, new RegExp(`lp-\\$\\{key\\}\\.webp`));
+    }
+    assert.match(src, /<picture>/);
+    assert.match(src, /type="image\/avif"/);
+    assert.match(src, /width="960"/);
+    assert.match(src, /height="720"/);
+    assert.match(src, /id="lp-hero-source"/);
+    assert.match(src, /id="lp-hero-img"/);
+    assert.doesNotMatch(src, /-card\.avif/);
+    assert.doesNotMatch(src, /loading="lazy"/);
+    assert.doesNotMatch(src, /is:inline/);
+    assert.doesNotMatch(src, /data-viz-node="personas"\] \.lp-hero-art-panel/);
+  });
+});

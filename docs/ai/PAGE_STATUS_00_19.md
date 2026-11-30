@@ -17,3 +17,7 @@
 
 ## Regla
 Toda tarea que toque una página **bloqueada** o **experimental** requiere autorización explícita del usuario en el mensaje de alcance.
+
+## Nota OPEX-P03-ART-INTEGRATION-03 (2026-11-30)
+
+La página 03 (`/lider-proceso`) incorpora en el mapa cinco ilustraciones isométricas estáticas (`lp-*-card.webp`, 420×274) y, en el inspector, la composición completa con `<picture>` AVIF + WebP (960×720). Procedencia: stills aprobados por Omar el 30 nov 2026, sin GLB. Esta nota no congela la página 03 ni la declara publicada.

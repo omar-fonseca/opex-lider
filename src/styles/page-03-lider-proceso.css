@@ -480,36 +480,72 @@ html[data-theme="light"] #leader-process-workbench .svg-node-group.is-active .no
 }
 
 /* ==========================================================================
-   OPEX-P03 piloto ilustración fotoreal/3D estática — solo Personas
+   OPEX-P03-ART-INTEGRATION-03 — ilustraciones estáticas + halo de paleta
+   Las fotos no se animan ni se recolorean. El halo usa --accent-glow / --accent-subtle.
    ========================================================================== */
 
 #leader-process-workbench .lp-card-art-image {
   pointer-events: none;
+  filter: none;
+}
+
+#leader-process-workbench .lp-card-art--photo .lp-card-art-well {
+  fill: url(#lpArtHalo);
+  opacity: 0.92;
+}
+
+#leader-process-workbench .svg-node-group.is-active .lp-card-art--photo .lp-card-art-well {
+  fill: url(#lpArtHalo);
+  opacity: 1;
+}
+
+html[data-theme="light"] #leader-process-workbench .lp-card-art--photo .lp-card-art-well {
+  fill: url(#lpArtHalo);
+  opacity: 1;
+}
+
+/* Títulos de tarjeta: en claro el fondo pasa a blanco y el fill claro del SVG deja de leerse. */
+html[data-theme="light"] #leader-process-workbench .lp-card-front text {
+  fill: var(--text-primary);
 }
 
 #leader-process-workbench .lp-hero-art-panel {
-  display: none;
+  display: block;
   margin: 8px 0 4px;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--accent-border);
-  background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(30, 58, 110, 0.35));
+  background: radial-gradient(
+    ellipse at 50% 62%,
+    var(--accent-glow) 0%,
+    var(--accent-subtle) 46%,
+    transparent 74%
+  );
+  aspect-ratio: 960 / 720;
+  max-height: 260px;
 }
 
-#leader-process-workbench[data-viz-node="personas"] .lp-hero-art-panel {
+#leader-process-workbench .lp-hero-art-panel picture {
   display: block;
+  height: 100%;
 }
 
 #leader-process-workbench .lp-hero-art-panel img {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 180px;
+  height: 100%;
+  max-height: 260px;
+  aspect-ratio: 960 / 720;
   object-fit: contain;
-  object-position: center bottom;
+  object-position: center;
   background: transparent;
 }
 
-html[data-theme="light"] #leader-process-workbench .lp-hero-art-panel {
-  background: linear-gradient(160deg, #f8fafc, #e2e8f0);
+@media (prefers-reduced-motion: reduce) {
+  #leader-process-workbench .lp-card-art-image,
+  #leader-process-workbench .lp-hero-art-panel,
+  #leader-process-workbench .lp-hero-art-panel img {
+    transition: none !important;
+    animation: none !important;
+  }
 }

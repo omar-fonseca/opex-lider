@@ -97,31 +97,12 @@
           <filter id="lpGlow" x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="var(--accent)" flood-opacity="0.34" />
           </filter>
-          <!-- OPEX-P03-VISUAL-STATIC-ILLUSTRATION-02: materiales de mini-escenas estáticas -->
-          <linearGradient id="lpArtSkin" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#f0c9a8" />
-            <stop offset="100%" stop-color="#d4a574" />
-          </linearGradient>
-          <linearGradient id="lpArtVest" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fbbf24" />
-            <stop offset="100%" stop-color="#d97706" />
-          </linearGradient>
-          <linearGradient id="lpArtHardhat" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#f8fafc" />
-            <stop offset="100%" stop-color="#cbd5e1" />
-          </linearGradient>
-          <linearGradient id="lpArtPanel" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#1e3a5f" />
-            <stop offset="100%" stop-color="#0f172a" />
-          </linearGradient>
-          <linearGradient id="lpArtBox" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#d6a46a" />
-            <stop offset="100%" stop-color="#a16207" />
-          </linearGradient>
-          <linearGradient id="lpArtBelt" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#475569" />
-            <stop offset="100%" stop-color="#1e293b" />
-          </linearGradient>
+          <!-- OPEX-P03-ART-INTEGRATION-03: halo de paleta tras el recorte. No recolorea la foto. -->
+          <radialGradient id="lpArtHalo" cx="50%" cy="62%" r="58%">
+            <stop offset="0%" stop-color="var(--accent-glow)" />
+            <stop offset="46%" stop-color="var(--accent-subtle)" />
+            <stop offset="100%" stop-color="var(--accent-subtle)" stop-opacity="0" />
+          </radialGradient>
           <clipPath id="lpClipPersonas"><rect x="65" y="62" width="180" height="76" rx="12" /></clipPath>
           <clipPath id="lpClipActividades"><rect x="65" y="238" width="180" height="76" rx="12" /></clipPath>
           <clipPath id="lpClipDecisiones"><rect x="575" y="62" width="180" height="76" rx="12" /></clipPath>
@@ -167,10 +148,10 @@
               <rect class="node-card-bg" x="65" y="62" width="180" height="76" rx="12" fill="url(#lpCardFace)" stroke="rgba(148, 163, 184, 0.42)" stroke-width="1.8" filter="url(#lpCardContactShadow)" />
               <!-- Piloto OPEX-P03: ilustración 3D estática local (sin primitivas humanas) -->
               <g class="lp-card-art lp-card-art--photo" clip-path="url(#lpClipPersonas)" pointer-events="none" aria-hidden="true">
-                <rect class="lp-card-art-well" x="70" y="68" width="108" height="64" rx="10" fill="url(#lpArtPanel)" opacity="0.55" />
+                <rect class="lp-card-art-well" x="70" y="68" width="108" height="64" rx="10" fill="url(#lpArtHalo)" />
                 <image
                   class="lp-card-art-image"
-                  href="/images/page-03/lp-personas.webp"
+                  href="/images/page-03/lp-personas-card.webp"
                   x="72"
                   y="66"
                   width="104"
@@ -198,33 +179,24 @@
             </g>
             <g class="lp-card-front">
               <rect class="node-card-bg" x="65" y="238" width="180" height="76" rx="12" fill="url(#lpCardFace)" stroke="rgba(148, 163, 184, 0.42)" stroke-width="1.8" filter="url(#lpCardContactShadow)" />
-              <g class="lp-card-art" clip-path="url(#lpClipActividades)" pointer-events="none" aria-hidden="true">
-                <rect class="lp-card-art-well" x="72" y="246" width="62" height="60" rx="10" fill="url(#lpArtPanel)" opacity="0.88" />
-                <!-- Cinta + cajas + checklist estáticos -->
-                <g transform="translate(78, 252)">
-                  <rect x="2" y="36" width="54" height="10" rx="2" fill="url(#lpArtBelt)" />
-                  <rect x="2" y="34" width="54" height="3" fill="#64748b" />
-                  <circle cx="10" cy="46" r="2.2" fill="#94a3b8" />
-                  <circle cx="28" cy="46" r="2.2" fill="#94a3b8" />
-                  <circle cx="46" cy="46" r="2.2" fill="#94a3b8" />
-                  <rect x="8" y="22" width="14" height="12" rx="1.5" fill="url(#lpArtBox)" />
-                  <path d="M8 25 H22" stroke="#fde68a" stroke-width="0.8" />
-                  <rect x="28" y="18" width="16" height="16" rx="1.5" fill="url(#lpArtBox)" />
-                  <path d="M28 22 H44 M36 18 V34" stroke="#fde68a" stroke-width="0.8" />
-                  <rect x="38" y="4" width="16" height="20" rx="2" fill="#e2e8f0" />
-                  <rect x="40" y="6" width="12" height="3" rx="1" fill="#94a3b8" />
-                  <path d="M41 13 H49 M41 17 H47" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" />
-                  <path d="M41 13 L43 15 L47 11" stroke="#16a34a" stroke-width="1.1" fill="none" />
-                  <circle cx="12" cy="12" r="7" fill="none" stroke="#60a5fa" stroke-width="1.4" />
-                  <path d="M12 7.5 V12 L15 14" stroke="#93c5fd" stroke-width="1.2" stroke-linecap="round" fill="none" />
-                </g>
+              <g class="lp-card-art lp-card-art--photo" clip-path="url(#lpClipActividades)" pointer-events="none" aria-hidden="true">
+                <rect class="lp-card-art-well" x="70" y="244" width="108" height="64" rx="10" fill="url(#lpArtHalo)" />
+                <image
+                  class="lp-card-art-image"
+                  href="/images/page-03/lp-actividades-card.webp"
+                  x="72"
+                  y="242"
+                  width="104"
+                  height="68"
+                  preserveAspectRatio="xMidYMid meet"
+                />
               </g>
               <rect class="lp-card-sheen" x="65" y="238" width="180" height="34" rx="12" fill="url(#lpCardSheen)" />
               <path class="lp-card-rim-top" d="M77 240.5 H233" stroke="rgba(226, 232, 240, 0.28)" stroke-width="1.2" stroke-linecap="round" fill="none" />
-              <text x="142" y="260" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">03 · EJECUCIÓN</text>
-              <text x="230" y="260" text-anchor="end" fill="#60a5fa" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
-              <text x="142" y="280" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="13" font-weight="700">Actividades</text>
-              <text x="142" y="296" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11">y secuencia</text>
+              <text x="230" y="250" text-anchor="end" fill="#60a5fa" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
+              <text x="184" y="266" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="700" letter-spacing="0.15">03 · EJECUCIÓN</text>
+              <text x="184" y="282" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="10.5" font-weight="700">Actividades</text>
+              <text x="184" y="296" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="10">y secuencia</text>
             </g>
           </g>
 
@@ -239,28 +211,24 @@
             </g>
             <g class="lp-card-front">
               <rect class="node-card-bg" x="575" y="62" width="180" height="76" rx="12" fill="url(#lpCardFace)" stroke="rgba(148, 163, 184, 0.42)" stroke-width="1.8" filter="url(#lpCardContactShadow)" />
-              <g class="lp-card-art" clip-path="url(#lpClipDecisiones)" pointer-events="none" aria-hidden="true">
-                <rect class="lp-card-art-well" x="582" y="70" width="62" height="60" rx="10" fill="url(#lpArtPanel)" opacity="0.88" />
-                <!-- Clipboard + diana estáticos -->
-                <g transform="translate(588, 76)">
-                  <rect x="2" y="8" width="24" height="32" rx="2.5" fill="#e2e8f0" />
-                  <rect x="8" y="4" width="12" height="6" rx="2" fill="#94a3b8" />
-                  <path d="M7 16 H21 M7 21 H18 M7 26 H20" stroke="#64748b" stroke-width="1.1" stroke-linecap="round" />
-                  <path d="M7 31 L10 34 L16 28" stroke="#22c55e" stroke-width="1.4" fill="none" stroke-linecap="round" />
-                  <circle cx="42" cy="28" r="14" fill="#0f172a" stroke="#f8fafc" stroke-width="1.2" />
-                  <circle cx="42" cy="28" r="10" fill="none" stroke="#ef4444" stroke-width="1.5" />
-                  <circle cx="42" cy="28" r="6" fill="none" stroke="#f8fafc" stroke-width="1.2" />
-                  <circle cx="42" cy="28" r="2.4" fill="#ef4444" />
-                  <path d="M30 18 L38 24" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" />
-                  <path d="M52 14 L46 22" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" />
-                </g>
+              <g class="lp-card-art lp-card-art--photo" clip-path="url(#lpClipDecisiones)" pointer-events="none" aria-hidden="true">
+                <rect class="lp-card-art-well" x="580" y="68" width="108" height="64" rx="10" fill="url(#lpArtHalo)" />
+                <image
+                  class="lp-card-art-image"
+                  href="/images/page-03/lp-decisiones-card.webp"
+                  x="582"
+                  y="66"
+                  width="104"
+                  height="68"
+                  preserveAspectRatio="xMidYMid meet"
+                />
               </g>
               <rect class="lp-card-sheen" x="575" y="62" width="180" height="34" rx="12" fill="url(#lpCardSheen)" />
               <path class="lp-card-rim-top" d="M587 64.5 H743" stroke="rgba(226, 232, 240, 0.28)" stroke-width="1.2" stroke-linecap="round" fill="none" />
-              <text x="652" y="84" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">04 · CRITERIO</text>
-              <text x="740" y="84" text-anchor="end" fill="#60a5fa" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
-              <text x="652" y="104" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="13" font-weight="700">Decisiones</text>
-              <text x="652" y="120" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11">y priorización</text>
+              <text x="740" y="74" text-anchor="end" fill="#60a5fa" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
+              <text x="694" y="90" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="700" letter-spacing="0.15">04 · CRITERIO</text>
+              <text x="694" y="106" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="10.5" font-weight="700">Decisiones</text>
+              <text x="694" y="120" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="9">y priorización</text>
             </g>
           </g>
 
@@ -275,29 +243,24 @@
             </g>
             <g class="lp-card-front">
               <rect class="node-card-bg" x="575" y="238" width="180" height="76" rx="12" fill="url(#lpCardFace)" stroke="rgba(52, 211, 153, 0.45)" stroke-width="1.8" filter="url(#lpCardContactShadow)" />
-              <g class="lp-card-art" clip-path="url(#lpClipResultados)" pointer-events="none" aria-hidden="true">
-                <rect class="lp-card-art-well" x="582" y="246" width="62" height="60" rx="10" fill="url(#lpArtPanel)" opacity="0.88" />
-                <!-- Barras 2.5D + check de validación (estático) -->
-                <g transform="translate(588, 252)">
-                  <rect x="6" y="34" width="10" height="16" rx="1.5" fill="#fbbf24" />
-                  <path d="M6 34 L9 30 L16 30 L13 34 Z" fill="#fde68a" />
-                  <path d="M16 30 L16 46 L13 50 L13 34 Z" fill="#d97706" />
-                  <rect x="20" y="26" width="10" height="24" rx="1.5" fill="#fb923c" />
-                  <path d="M20 26 L23 22 L30 22 L27 26 Z" fill="#fdba74" />
-                  <path d="M30 22 L30 46 L27 50 L27 26 Z" fill="#c2410c" />
-                  <rect x="34" y="16" width="10" height="34" rx="1.5" fill="#34d399" />
-                  <path d="M34 16 L37 12 L44 12 L41 16 Z" fill="#6ee7b7" />
-                  <path d="M44 12 L44 46 L41 50 L41 16 Z" fill="#059669" />
-                  <circle cx="48" cy="14" r="9" fill="#10b981" stroke="#ecfdf5" stroke-width="1.4" />
-                  <path d="M43.5 14 L46.5 17 L53 10.5" stroke="#ecfdf5" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-                </g>
+              <g class="lp-card-art lp-card-art--photo" clip-path="url(#lpClipResultados)" pointer-events="none" aria-hidden="true">
+                <rect class="lp-card-art-well" x="580" y="244" width="108" height="64" rx="10" fill="url(#lpArtHalo)" />
+                <image
+                  class="lp-card-art-image"
+                  href="/images/page-03/lp-resultados-card.webp"
+                  x="582"
+                  y="242"
+                  width="104"
+                  height="68"
+                  preserveAspectRatio="xMidYMid meet"
+                />
               </g>
               <rect class="lp-card-sheen" x="575" y="238" width="180" height="34" rx="12" fill="url(#lpCardSheen)" />
               <path class="lp-card-rim-top" d="M587 240.5 H743" stroke="rgba(167, 243, 208, 0.28)" stroke-width="1.2" stroke-linecap="round" fill="none" />
-              <text x="652" y="260" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">05 · IMPACTO</text>
-              <text x="740" y="260" text-anchor="end" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
-              <text x="652" y="280" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="13" font-weight="700">Resultados</text>
-              <text x="652" y="296" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11">del proceso</text>
+              <text x="740" y="250" text-anchor="end" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
+              <text x="694" y="266" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="700" letter-spacing="0.15">05 · IMPACTO</text>
+              <text x="694" y="282" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="10.5" font-weight="700">Resultados</text>
+              <text x="694" y="296" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="10">del proceso</text>
             </g>
           </g>
 
@@ -312,25 +275,17 @@
             </g>
             <g class="lp-card-front">
               <rect class="node-card-bg" x="306" y="132" width="208" height="108" rx="16" fill="url(#lpCardFaceHero)" stroke="var(--accent-strong)" stroke-width="2.2" filter="url(#lpCardContactShadow)" />
-              <g class="lp-card-art" clip-path="url(#lpClipLider)" pointer-events="none" aria-hidden="true">
-                <!-- Líder estático + tablero/dashboard -->
-                <g transform="translate(318, 138)">
-                  <ellipse cx="36" cy="58" rx="22" ry="5" fill="#020617" opacity="0.4" />
-                  <path d="M20 58 C20 42, 52 42, 52 58 Z" fill="#1e3a8a" />
-                  <path d="M22 48 H50 V58 H22 Z" fill="url(#lpArtVest)" />
-                  <circle cx="36" cy="36" r="9" fill="url(#lpArtSkin)" />
-                  <path d="M26 34 C26 26, 46 26, 46 34 L44 39 H28 Z" fill="url(#lpArtHardhat)" />
-                  <rect x="30" y="30" width="12" height="2.2" rx="1" fill="#94a3b8" />
-                  <!-- tablet / panel -->
-                  <rect x="58" y="28" width="48" height="36" rx="4" fill="#0b1220" stroke="#60a5fa" stroke-width="1.4" />
-                  <rect x="62" y="32" width="18" height="12" rx="2" fill="#14532d" />
-                  <path d="M66 38 L70 42 L78 34" stroke="#4ade80" stroke-width="1.6" fill="none" stroke-linecap="round" />
-                  <rect x="84" y="34" width="6" height="16" rx="1" fill="#34d399" />
-                  <rect x="92" y="38" width="6" height="12" rx="1" fill="#60a5fa" />
-                  <rect x="100" y="42" width="4" height="8" rx="1" fill="#fbbf24" />
-                  <circle cx="70" cy="52" r="3.5" fill="#22c55e" />
-                  <path d="M68 52 L69.5 53.5 L72.5 50.5" stroke="#ecfdf5" stroke-width="1.1" fill="none" />
-                </g>
+              <g class="lp-card-art lp-card-art--photo" clip-path="url(#lpClipLider)" pointer-events="none" aria-hidden="true">
+                <ellipse class="lp-card-art-well" cx="410" cy="166" rx="58" ry="32" fill="url(#lpArtHalo)" />
+                <image
+                  class="lp-card-art-image"
+                  href="/images/page-03/lp-lider-card.webp"
+                  x="364"
+                  y="136"
+                  width="92"
+                  height="60"
+                  preserveAspectRatio="xMidYMid meet"
+                />
               </g>
               <rect class="lp-card-sheen" x="306" y="132" width="208" height="44" rx="16" fill="url(#lpCardSheen)" />
               <path class="lp-card-rim-top" d="M322 134.8 H498" stroke="rgba(226, 232, 240, 0.34)" stroke-width="1.35" stroke-linecap="round" fill="none" />
@@ -547,16 +502,18 @@
           <span>MECANISMO DE ARTICULACIÓN EN EL GEMBA</span>
           <span id="lp-micro-caption">Conexión directa: Líder ↔ Personas · Actividades · Decisiones · Resultados</span>
         </div>
-        <!-- Piloto: vista ampliada estática de Personas (solo visible con data-viz-node=personas) -->
-        <figure class="lp-hero-art-panel" aria-label="Ilustración estática del equipo operacional">
-          <img
-            src="/images/page-03/lp-personas.webp"
-            width="720"
-            height="540"
-            alt="Tres colaboradores industriales conversando: cascos amarillos y chalecos de seguridad"
-            loading="lazy"
-            decoding="async"
-          />
+        <figure class="lp-hero-art-panel" id="lp-hero-art" aria-label="Operario con overol azul marino, casco blanco y tableta, de pie sobre una plataforma isométrica de dos niveles con borde LED.">
+          <picture>
+            <source id="lp-hero-source" type="image/avif" srcset="/images/page-03/lp-lider.avif" />
+            <img
+              id="lp-hero-img"
+              src="/images/page-03/lp-lider.webp"
+              width="960"
+              height="720"
+              alt="Operario con overol azul marino, casco blanco y tableta, de pie sobre una plataforma isométrica de dos niveles con borde LED."
+              decoding="async"
+            />
+          </picture>
         </figure>
         <div class="lp-micro-diagram-row">
           <svg class="lp-micro-svg" id="lp-micro-svg" viewBox="0 0 560 78" aria-hidden="true">
@@ -968,6 +925,48 @@
       edge.classList.add(cls);
     }
 
+    const HERO_ALT: Record<string, string> = {
+      lider:
+        'Operario con overol azul marino, casco blanco y tableta, de pie sobre una plataforma isométrica de dos niveles con borde LED.',
+      personas:
+        'Tres colaboradores industriales con overoles azul marino y cascos blancos sobre una plataforma isométrica, con fichas de estado laterales.',
+      actividades:
+        'Colaboradores junto a una máquina de trabajo sobre una plataforma isométrica, con fichas de estado.',
+      decisiones: 'Colaborador ante un panel de decisión sobre una plataforma isométrica.',
+      resultados: 'Colaborador junto a un tablero de resultados sobre una plataforma isométrica.',
+    };
+    let heroPreloaded = false;
+
+    function preloadHeroArt() {
+      if (heroPreloaded) return;
+      heroPreloaded = true;
+      for (const key of keys) {
+        const webp = new Image();
+        webp.decoding = 'async';
+        webp.src = `/images/page-03/lp-${key}.webp`;
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.type = 'image/avif';
+        link.href = `/images/page-03/lp-${key}.avif`;
+        document.head.appendChild(link);
+      }
+    }
+
+    function syncHeroArt(key: string) {
+      const alt = HERO_ALT[key];
+      if (!alt) return;
+      const source = document.getElementById('lp-hero-source') as HTMLSourceElement | null;
+      const img = document.getElementById('lp-hero-img') as HTMLImageElement | null;
+      const figure = document.getElementById('lp-hero-art');
+      if (source) source.srcset = `/images/page-03/lp-${key}.avif`;
+      if (img) {
+        img.src = `/images/page-03/lp-${key}.webp`;
+        img.alt = alt;
+      }
+      if (figure) figure.setAttribute('aria-label', alt);
+    }
+
     /**
      * Capa visual pedagógica contextual (OPEX-P03-VISUAL-01).
      * Reutiliza la selección vigente; no introduce otra máquina de estados de nodos.
@@ -975,6 +974,7 @@
     function playPedagogyViz(key: string) {
       stopPedagogyViz();
       root.setAttribute('data-viz-node', key);
+      syncHeroArt(key);
       const token = pedagogyToken;
 
       if (prefersReducedMotion()) {
@@ -1145,6 +1145,7 @@
 
     function openNode(key: string, originEl?: Element | null, focusClose = true) {
       if (!inspector || !root) return;
+      preloadHeroArt();
       isClosing = false;
       const resolvedOrigin = (originEl || getSvgNode(key)) as HTMLElement | SVGElement | null;
       activeOriginEl = resolvedOrigin;
@@ -1418,6 +1419,7 @@
     });
 
     // Estado inicial pedagógico alineado al nodo activo por defecto (Líder).
+    preloadHeroArt();
     playPedagogyViz(keys[currentIndex]);
   }
 
