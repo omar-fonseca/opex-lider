@@ -97,6 +97,7 @@ Controles de la página 03, ejecutados en el navegador contra el dev server: sec
 
 - Rama: `cursor/opex-p03-art-integration-03`
 - Base: `b08ee08eed74c890e6c70ac60295ba5f8f93f983` (`origin/feature/opex-dev-unified` coincide).
+- Commit de la integración: `f04b71d59d238b6d78c81e246103bd834326f5c3`
 - Push solo de esa rama. Sin PR, sin merge, sin force push.
 - El zip, `SHA256SUMS.txt` y los `*-card.avif` no entran al árbol.
 
