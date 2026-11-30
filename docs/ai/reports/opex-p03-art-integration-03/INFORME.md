@@ -106,3 +106,11 @@ Controles de la página 03, ejecutados en el navegador contra el dev server: sec
 La integración de la página 03 está lista para la revisión visual de Omar.
 
 No se marca el pliego completo como aprobado: `npx playwright test` terminó 24/25 por una causa preexistente y ajena, y la condición de parada impide corregirla aquí. Dictamen de este cambio: listo para revisión visual. La palabra única del pliego, con esa salvedad, es **CORREGIR** solo si el orquestador exige el suite Playwright en verde; el arte de la 03 no requiere corrección por ese fallo.
+
+## Corrección menor (tarjetas)
+
+Personas: el icono ⤢ pasa a `x=238 y=74` (text-anchor end), encima del rótulo. «02 · EQUIPO» queda en `x=180 y=90` (termina en x=226.26). «Personas y» en `x=180 y=106`, font 11, termina en x=239.34. El borde derecho de la tarjeta es x=245. getBBox no reporta solape con el icono ni con la foto, ni desborde. «capacidades» termina en x=240.24.
+
+Las otras tres satélites ya separan el icono del rótulo. Medidas: Actividades icono acaba en y=252.7 y «03 · EJECUCIÓN» empieza en y=258.81; Decisiones y Resultados igual, sin intersección.
+
+Líder: el primer título empieza en y=197.01 y el último acaba en y=239.6, con el borde inferior de la tarjeta en y=240. No hay margen para bajar los títulos. El pozo máximo que no los tapa es y=132, alto 64, ancho 98 (proporción 420:274), borde inferior y=196, un píxel por encima del título. 120×78 acabaría en y=210 y cubriría el rótulo. Se deja 98×64, desde el tope de la tarjeta hasta ese límite. Los binarios no se modificaron.
