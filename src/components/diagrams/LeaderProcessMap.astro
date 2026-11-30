@@ -67,9 +67,66 @@
             <stop offset="0%" stop-color="rgba(30, 58, 110, 0.32)" />
             <stop offset="100%" stop-color="rgba(10, 22, 44, 0.14)" />
           </linearGradient>
+          <!-- OPEX-P03-CARD-DEPTH-02: iluminación direccional de módulos 2.5D -->
+          <linearGradient id="lpCardFace" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="rgba(36, 58, 98, 0.98)" />
+            <stop offset="42%" stop-color="rgba(18, 34, 64, 0.96)" />
+            <stop offset="100%" stop-color="rgba(10, 20, 40, 0.94)" />
+          </linearGradient>
+          <linearGradient id="lpCardFaceHero" x1="0%" y1="0%" x2="12%" y2="100%">
+            <stop offset="0%" stop-color="rgba(48, 78, 132, 0.98)" />
+            <stop offset="45%" stop-color="rgba(24, 48, 92, 0.97)" />
+            <stop offset="100%" stop-color="rgba(14, 28, 56, 0.96)" />
+          </linearGradient>
+          <linearGradient id="lpCardSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255, 255, 255, 0.16)" />
+            <stop offset="55%" stop-color="rgba(255, 255, 255, 0.04)" />
+            <stop offset="100%" stop-color="rgba(255, 255, 255, 0)" />
+          </linearGradient>
+          <linearGradient id="lpCardBaseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(22, 36, 64, 0.98)" />
+            <stop offset="100%" stop-color="rgba(8, 14, 28, 0.98)" />
+          </linearGradient>
+          <linearGradient id="lpCardSideGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="rgba(56, 84, 132, 0.95)" />
+            <stop offset="100%" stop-color="rgba(18, 30, 54, 0.98)" />
+          </linearGradient>
+          <filter id="lpCardContactShadow" x="-35%" y="-35%" width="170%" height="180%">
+            <feDropShadow dx="1" dy="6" stdDeviation="5.5" flood-color="#020617" flood-opacity="0.55" />
+          </filter>
           <filter id="lpGlow" x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="var(--accent)" flood-opacity="0.34" />
           </filter>
+          <!-- OPEX-P03-VISUAL-STATIC-ILLUSTRATION-02: materiales de mini-escenas estáticas -->
+          <linearGradient id="lpArtSkin" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f0c9a8" />
+            <stop offset="100%" stop-color="#d4a574" />
+          </linearGradient>
+          <linearGradient id="lpArtVest" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fbbf24" />
+            <stop offset="100%" stop-color="#d97706" />
+          </linearGradient>
+          <linearGradient id="lpArtHardhat" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f8fafc" />
+            <stop offset="100%" stop-color="#cbd5e1" />
+          </linearGradient>
+          <linearGradient id="lpArtPanel" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#1e3a5f" />
+            <stop offset="100%" stop-color="#0f172a" />
+          </linearGradient>
+          <linearGradient id="lpArtBox" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#d6a46a" />
+            <stop offset="100%" stop-color="#a16207" />
+          </linearGradient>
+          <linearGradient id="lpArtBelt" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#475569" />
+            <stop offset="100%" stop-color="#1e293b" />
+          </linearGradient>
+          <clipPath id="lpClipPersonas"><rect x="65" y="62" width="180" height="76" rx="12" /></clipPath>
+          <clipPath id="lpClipActividades"><rect x="65" y="238" width="180" height="76" rx="12" /></clipPath>
+          <clipPath id="lpClipDecisiones"><rect x="575" y="62" width="180" height="76" rx="12" /></clipPath>
+          <clipPath id="lpClipResultados"><rect x="575" y="238" width="180" height="76" rx="12" /></clipPath>
+          <clipPath id="lpClipLider"><rect x="306" y="132" width="208" height="108" rx="16" /></clipPath>
           <marker id="lpArrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
             <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--accent-strong)" />
           </marker>
@@ -99,60 +156,320 @@
 
           <!-- NODO 02: PERSONAS Y EQUIPO (Arriba Izquierda) -->
           <g class="svg-node-group" data-node-target="personas" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Ampliar Personas y equipo">
-            <rect class="node-card-bg" x="65" y="62" width="180" height="76" rx="12" fill="rgba(13, 25, 48, 0.92)" stroke="rgba(148, 163, 184, 0.38)" stroke-width="1.6" />
-            <circle cx="97" cy="94" r="14" fill="rgba(59, 130, 246, 0.2)" stroke="#60a5fa" stroke-width="1.5" />
-            <circle cx="97" cy="90" r="4.5" fill="#93c5fd" />
-            <path d="M88 103 C88 97, 106 97, 106 103" stroke="#93c5fd" stroke-width="1.6" fill="none" />
-            <text x="122" y="86" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">02 · EQUIPO</text>
-            <text x="230" y="86" text-anchor="end" fill="#60a5fa" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
-            <text x="122" y="106" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="13.5" font-weight="700">Personas y</text>
-            <text x="122" y="122" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11.5">capacidades</text>
+            <circle class="lp-node-pulse-ring" cx="155" cy="100" r="48" />
+            <g class="lp-card-volume" pointer-events="none" aria-hidden="true">
+              <ellipse class="lp-card-shadow" cx="160" cy="148" rx="88" ry="11" fill="#020617" opacity="0.48" />
+              <path class="lp-card-thickness-bottom" d="M65 138 L72 148 L252 148 L245 138 Z" fill="url(#lpCardBaseGrad)" stroke="rgba(96, 165, 250, 0.18)" stroke-width="0.6" />
+              <path class="lp-card-thickness-right" d="M245 62 L253 72 L253 148 L245 138 Z" fill="url(#lpCardSideGrad)" stroke="rgba(148, 163, 184, 0.2)" stroke-width="0.6" />
+              <rect class="lp-card-base" x="71" y="68" width="180" height="76" rx="12" fill="url(#lpCardBaseGrad)" opacity="0.62" />
+            </g>
+            <g class="lp-card-front">
+              <rect class="node-card-bg" x="65" y="62" width="180" height="76" rx="12" fill="url(#lpCardFace)" stroke="rgba(148, 163, 184, 0.42)" stroke-width="1.8" filter="url(#lpCardContactShadow)" />
+              <!-- Piloto OPEX-P03: ilustración 3D estática local (sin primitivas humanas) -->
+              <g class="lp-card-art lp-card-art--photo" clip-path="url(#lpClipPersonas)" pointer-events="none" aria-hidden="true">
+                <rect class="lp-card-art-well" x="70" y="68" width="108" height="64" rx="10" fill="url(#lpArtPanel)" opacity="0.55" />
+                <image
+                  class="lp-card-art-image"
+                  href="/images/page-03/lp-personas.webp"
+                  x="72"
+                  y="66"
+                  width="104"
+                  height="68"
+                  preserveAspectRatio="xMidYMid meet"
+                />
+              </g>
+              <rect class="lp-card-sheen" x="65" y="62" width="180" height="34" rx="12" fill="url(#lpCardSheen)" />
+              <path class="lp-card-rim-top" d="M77 64.5 H233" stroke="rgba(226, 232, 240, 0.28)" stroke-width="1.2" stroke-linecap="round" fill="none" />
+              <text x="184" y="84" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.9">02 · EQUIPO</text>
+              <text x="230" y="84" text-anchor="end" fill="#60a5fa" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
+              <text x="184" y="104" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="12" font-weight="700">Personas y</text>
+              <text x="184" y="120" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="10.5">capacidades</text>
+            </g>
           </g>
 
           <!-- NODO 03: ACTIVIDADES Y ESTÁNDAR (Abajo Izquierda) -->
           <g class="svg-node-group" data-node-target="actividades" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Ampliar Actividades y estándar">
-            <rect class="node-card-bg" x="65" y="238" width="180" height="76" rx="12" fill="rgba(13, 25, 48, 0.92)" stroke="rgba(148, 163, 184, 0.38)" stroke-width="1.6" />
-            <rect x="83" y="260" width="28" height="28" rx="6" fill="rgba(59, 130, 246, 0.2)" stroke="#60a5fa" stroke-width="1.5" />
-            <path d="M89 270 H105 M89 276 H101 M89 282 H105" stroke="#93c5fd" stroke-width="1.6" stroke-linecap="round" />
-            <text x="122" y="262" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">03 · EJECUCIÓN</text>
-            <text x="230" y="262" text-anchor="end" fill="#60a5fa" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
-            <text x="122" y="282" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="13.5" font-weight="700">Actividades</text>
-            <text x="122" y="298" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11.5">y secuencia</text>
+            <circle class="lp-node-pulse-ring" cx="155" cy="276" r="48" />
+            <g class="lp-card-volume" pointer-events="none" aria-hidden="true">
+              <ellipse class="lp-card-shadow" cx="160" cy="324" rx="88" ry="11" fill="#020617" opacity="0.48" />
+              <path class="lp-card-thickness-bottom" d="M65 314 L72 324 L252 324 L245 314 Z" fill="url(#lpCardBaseGrad)" stroke="rgba(96, 165, 250, 0.18)" stroke-width="0.6" />
+              <path class="lp-card-thickness-right" d="M245 238 L253 248 L253 324 L245 314 Z" fill="url(#lpCardSideGrad)" stroke="rgba(148, 163, 184, 0.2)" stroke-width="0.6" />
+              <rect class="lp-card-base" x="71" y="244" width="180" height="76" rx="12" fill="url(#lpCardBaseGrad)" opacity="0.62" />
+            </g>
+            <g class="lp-card-front">
+              <rect class="node-card-bg" x="65" y="238" width="180" height="76" rx="12" fill="url(#lpCardFace)" stroke="rgba(148, 163, 184, 0.42)" stroke-width="1.8" filter="url(#lpCardContactShadow)" />
+              <g class="lp-card-art" clip-path="url(#lpClipActividades)" pointer-events="none" aria-hidden="true">
+                <rect class="lp-card-art-well" x="72" y="246" width="62" height="60" rx="10" fill="url(#lpArtPanel)" opacity="0.88" />
+                <!-- Cinta + cajas + checklist estáticos -->
+                <g transform="translate(78, 252)">
+                  <rect x="2" y="36" width="54" height="10" rx="2" fill="url(#lpArtBelt)" />
+                  <rect x="2" y="34" width="54" height="3" fill="#64748b" />
+                  <circle cx="10" cy="46" r="2.2" fill="#94a3b8" />
+                  <circle cx="28" cy="46" r="2.2" fill="#94a3b8" />
+                  <circle cx="46" cy="46" r="2.2" fill="#94a3b8" />
+                  <rect x="8" y="22" width="14" height="12" rx="1.5" fill="url(#lpArtBox)" />
+                  <path d="M8 25 H22" stroke="#fde68a" stroke-width="0.8" />
+                  <rect x="28" y="18" width="16" height="16" rx="1.5" fill="url(#lpArtBox)" />
+                  <path d="M28 22 H44 M36 18 V34" stroke="#fde68a" stroke-width="0.8" />
+                  <rect x="38" y="4" width="16" height="20" rx="2" fill="#e2e8f0" />
+                  <rect x="40" y="6" width="12" height="3" rx="1" fill="#94a3b8" />
+                  <path d="M41 13 H49 M41 17 H47" stroke="#22c55e" stroke-width="1.2" stroke-linecap="round" />
+                  <path d="M41 13 L43 15 L47 11" stroke="#16a34a" stroke-width="1.1" fill="none" />
+                  <circle cx="12" cy="12" r="7" fill="none" stroke="#60a5fa" stroke-width="1.4" />
+                  <path d="M12 7.5 V12 L15 14" stroke="#93c5fd" stroke-width="1.2" stroke-linecap="round" fill="none" />
+                </g>
+              </g>
+              <rect class="lp-card-sheen" x="65" y="238" width="180" height="34" rx="12" fill="url(#lpCardSheen)" />
+              <path class="lp-card-rim-top" d="M77 240.5 H233" stroke="rgba(226, 232, 240, 0.28)" stroke-width="1.2" stroke-linecap="round" fill="none" />
+              <text x="142" y="260" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">03 · EJECUCIÓN</text>
+              <text x="230" y="260" text-anchor="end" fill="#60a5fa" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
+              <text x="142" y="280" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="13" font-weight="700">Actividades</text>
+              <text x="142" y="296" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11">y secuencia</text>
+            </g>
           </g>
 
           <!-- NODO 04: DECISIONES EN TERRENO (Arriba Derecha) -->
           <g class="svg-node-group" data-node-target="decisiones" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Ampliar Decisiones en terreno">
-            <rect class="node-card-bg" x="575" y="62" width="180" height="76" rx="12" fill="rgba(13, 25, 48, 0.92)" stroke="rgba(148, 163, 184, 0.38)" stroke-width="1.6" />
-            <polygon points="607,78 621,94 607,110 593,94" fill="rgba(59, 130, 246, 0.22)" stroke="#60a5fa" stroke-width="1.5" />
-            <text x="632" y="86" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">04 · CRITERIO</text>
-            <text x="740" y="86" text-anchor="end" fill="#60a5fa" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
-            <text x="632" y="106" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="13.5" font-weight="700">Decisiones</text>
-            <text x="632" y="122" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11.5">y priorización</text>
+            <circle class="lp-node-pulse-ring" cx="665" cy="100" r="48" />
+            <g class="lp-card-volume" pointer-events="none" aria-hidden="true">
+              <ellipse class="lp-card-shadow" cx="670" cy="148" rx="88" ry="11" fill="#020617" opacity="0.48" />
+              <path class="lp-card-thickness-bottom" d="M575 138 L582 148 L762 148 L755 138 Z" fill="url(#lpCardBaseGrad)" stroke="rgba(96, 165, 250, 0.18)" stroke-width="0.6" />
+              <path class="lp-card-thickness-right" d="M755 62 L763 72 L763 148 L755 138 Z" fill="url(#lpCardSideGrad)" stroke="rgba(148, 163, 184, 0.2)" stroke-width="0.6" />
+              <rect class="lp-card-base" x="581" y="68" width="180" height="76" rx="12" fill="url(#lpCardBaseGrad)" opacity="0.62" />
+            </g>
+            <g class="lp-card-front">
+              <rect class="node-card-bg" x="575" y="62" width="180" height="76" rx="12" fill="url(#lpCardFace)" stroke="rgba(148, 163, 184, 0.42)" stroke-width="1.8" filter="url(#lpCardContactShadow)" />
+              <g class="lp-card-art" clip-path="url(#lpClipDecisiones)" pointer-events="none" aria-hidden="true">
+                <rect class="lp-card-art-well" x="582" y="70" width="62" height="60" rx="10" fill="url(#lpArtPanel)" opacity="0.88" />
+                <!-- Clipboard + diana estáticos -->
+                <g transform="translate(588, 76)">
+                  <rect x="2" y="8" width="24" height="32" rx="2.5" fill="#e2e8f0" />
+                  <rect x="8" y="4" width="12" height="6" rx="2" fill="#94a3b8" />
+                  <path d="M7 16 H21 M7 21 H18 M7 26 H20" stroke="#64748b" stroke-width="1.1" stroke-linecap="round" />
+                  <path d="M7 31 L10 34 L16 28" stroke="#22c55e" stroke-width="1.4" fill="none" stroke-linecap="round" />
+                  <circle cx="42" cy="28" r="14" fill="#0f172a" stroke="#f8fafc" stroke-width="1.2" />
+                  <circle cx="42" cy="28" r="10" fill="none" stroke="#ef4444" stroke-width="1.5" />
+                  <circle cx="42" cy="28" r="6" fill="none" stroke="#f8fafc" stroke-width="1.2" />
+                  <circle cx="42" cy="28" r="2.4" fill="#ef4444" />
+                  <path d="M30 18 L38 24" stroke="#60a5fa" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M52 14 L46 22" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" />
+                </g>
+              </g>
+              <rect class="lp-card-sheen" x="575" y="62" width="180" height="34" rx="12" fill="url(#lpCardSheen)" />
+              <path class="lp-card-rim-top" d="M587 64.5 H743" stroke="rgba(226, 232, 240, 0.28)" stroke-width="1.2" stroke-linecap="round" fill="none" />
+              <text x="652" y="84" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">04 · CRITERIO</text>
+              <text x="740" y="84" text-anchor="end" fill="#60a5fa" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
+              <text x="652" y="104" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="13" font-weight="700">Decisiones</text>
+              <text x="652" y="120" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11">y priorización</text>
+            </g>
           </g>
 
           <!-- NODO 05: RESULTADOS SOSTENIBLES (Abajo Derecha) -->
           <g class="svg-node-group" data-node-target="resultados" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Ampliar Resultados del proceso">
-            <rect class="node-card-bg" x="575" y="238" width="180" height="76" rx="12" fill="rgba(13, 25, 48, 0.92)" stroke="rgba(148, 163, 184, 0.38)" stroke-width="1.6" />
-            <circle cx="607" cy="275" r="14" fill="rgba(16, 185, 129, 0.18)" stroke="#34d399" stroke-width="1.5" />
-            <path d="M601 275 L605 280 L614 269" stroke="#34d399" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-            <text x="632" y="262" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">05 · IMPACTO</text>
-            <text x="740" y="262" text-anchor="end" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
-            <text x="632" y="282" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="13.5" font-weight="700">Resultados</text>
-            <text x="632" y="298" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11.5">del proceso</text>
+            <circle class="lp-node-pulse-ring" cx="665" cy="276" r="48" />
+            <g class="lp-card-volume" pointer-events="none" aria-hidden="true">
+              <ellipse class="lp-card-shadow" cx="670" cy="324" rx="88" ry="11" fill="#020617" opacity="0.48" />
+              <path class="lp-card-thickness-bottom" d="M575 314 L582 324 L762 324 L755 314 Z" fill="url(#lpCardBaseGrad)" stroke="rgba(52, 211, 153, 0.2)" stroke-width="0.6" />
+              <path class="lp-card-thickness-right" d="M755 238 L763 248 L763 324 L755 314 Z" fill="url(#lpCardSideGrad)" stroke="rgba(148, 163, 184, 0.2)" stroke-width="0.6" />
+              <rect class="lp-card-base" x="581" y="244" width="180" height="76" rx="12" fill="url(#lpCardBaseGrad)" opacity="0.62" />
+            </g>
+            <g class="lp-card-front">
+              <rect class="node-card-bg" x="575" y="238" width="180" height="76" rx="12" fill="url(#lpCardFace)" stroke="rgba(52, 211, 153, 0.45)" stroke-width="1.8" filter="url(#lpCardContactShadow)" />
+              <g class="lp-card-art" clip-path="url(#lpClipResultados)" pointer-events="none" aria-hidden="true">
+                <rect class="lp-card-art-well" x="582" y="246" width="62" height="60" rx="10" fill="url(#lpArtPanel)" opacity="0.88" />
+                <!-- Barras 2.5D + check de validación (estático) -->
+                <g transform="translate(588, 252)">
+                  <rect x="6" y="34" width="10" height="16" rx="1.5" fill="#fbbf24" />
+                  <path d="M6 34 L9 30 L16 30 L13 34 Z" fill="#fde68a" />
+                  <path d="M16 30 L16 46 L13 50 L13 34 Z" fill="#d97706" />
+                  <rect x="20" y="26" width="10" height="24" rx="1.5" fill="#fb923c" />
+                  <path d="M20 26 L23 22 L30 22 L27 26 Z" fill="#fdba74" />
+                  <path d="M30 22 L30 46 L27 50 L27 26 Z" fill="#c2410c" />
+                  <rect x="34" y="16" width="10" height="34" rx="1.5" fill="#34d399" />
+                  <path d="M34 16 L37 12 L44 12 L41 16 Z" fill="#6ee7b7" />
+                  <path d="M44 12 L44 46 L41 50 L41 16 Z" fill="#059669" />
+                  <circle cx="48" cy="14" r="9" fill="#10b981" stroke="#ecfdf5" stroke-width="1.4" />
+                  <path d="M43.5 14 L46.5 17 L53 10.5" stroke="#ecfdf5" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+              </g>
+              <rect class="lp-card-sheen" x="575" y="238" width="180" height="34" rx="12" fill="url(#lpCardSheen)" />
+              <path class="lp-card-rim-top" d="M587 240.5 H743" stroke="rgba(167, 243, 208, 0.28)" stroke-width="1.2" stroke-linecap="round" fill="none" />
+              <text x="652" y="260" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">05 · IMPACTO</text>
+              <text x="740" y="260" text-anchor="end" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">⤢</text>
+              <text x="652" y="280" fill="#f8fafc" font-family="Manrope, sans-serif" font-size="13" font-weight="700">Resultados</text>
+              <text x="652" y="296" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11">del proceso</text>
+            </g>
           </g>
 
           <!-- NODO CENTRAL 01: EL LÍDER DENTRO DEL PROCESO -->
-          <g class="svg-node-group is-active" data-node-target="lider" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Ampliar rol del Líder articulador" filter="url(#lpGlow)">
-            <rect class="node-card-bg" x="306" y="132" width="208" height="108" rx="16" fill="rgba(23, 49, 97, 0.95)" stroke="#60a5fa" stroke-width="2.2" />
-            <circle cx="410" cy="162" r="15" fill="rgba(59, 130, 246, 0.28)" stroke="#93c5fd" stroke-width="1.6" />
-            <path d="M404 162 L410 156 L416 162 M410 156 V169" stroke="#eff6ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-            <text x="410" y="192" text-anchor="middle" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5">01 · NODO ARTICULADOR ⤢</text>
-            <text x="410" y="212" text-anchor="middle" fill="#ffffff" font-family="Playfair Display, Georgia, serif" font-size="17" font-weight="700">El Líder en Terreno</text>
-            <text x="410" y="229" text-anchor="middle" fill="#dbeafe" font-family="DM Sans, sans-serif" font-size="11">Orienta · Coordina · Desarrolla</text>
+          <g class="svg-node-group is-active" data-node-target="lider" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Ampliar rol del Líder articulador">
+            <circle class="lp-node-pulse-ring" cx="410" cy="186" r="62" />
+            <g class="lp-card-volume" pointer-events="none" aria-hidden="true">
+              <ellipse class="lp-card-shadow" cx="416" cy="252" rx="108" ry="14" fill="#020617" opacity="0.5" />
+              <path class="lp-card-thickness-bottom" d="M306 240 L314 252 L522 252 L514 240 Z" fill="url(#lpCardBaseGrad)" stroke="rgba(96, 165, 250, 0.22)" stroke-width="0.7" />
+              <path class="lp-card-thickness-right" d="M514 132 L523 144 L523 252 L514 240 Z" fill="url(#lpCardSideGrad)" stroke="rgba(148, 163, 184, 0.22)" stroke-width="0.7" />
+              <rect class="lp-card-base" x="313" y="139" width="208" height="108" rx="16" fill="url(#lpCardBaseGrad)" opacity="0.62" />
+            </g>
+            <g class="lp-card-front">
+              <rect class="node-card-bg" x="306" y="132" width="208" height="108" rx="16" fill="url(#lpCardFaceHero)" stroke="var(--accent-strong)" stroke-width="2.2" filter="url(#lpCardContactShadow)" />
+              <g class="lp-card-art" clip-path="url(#lpClipLider)" pointer-events="none" aria-hidden="true">
+                <!-- Líder estático + tablero/dashboard -->
+                <g transform="translate(318, 138)">
+                  <ellipse cx="36" cy="58" rx="22" ry="5" fill="#020617" opacity="0.4" />
+                  <path d="M20 58 C20 42, 52 42, 52 58 Z" fill="#1e3a8a" />
+                  <path d="M22 48 H50 V58 H22 Z" fill="url(#lpArtVest)" />
+                  <circle cx="36" cy="36" r="9" fill="url(#lpArtSkin)" />
+                  <path d="M26 34 C26 26, 46 26, 46 34 L44 39 H28 Z" fill="url(#lpArtHardhat)" />
+                  <rect x="30" y="30" width="12" height="2.2" rx="1" fill="#94a3b8" />
+                  <!-- tablet / panel -->
+                  <rect x="58" y="28" width="48" height="36" rx="4" fill="#0b1220" stroke="#60a5fa" stroke-width="1.4" />
+                  <rect x="62" y="32" width="18" height="12" rx="2" fill="#14532d" />
+                  <path d="M66 38 L70 42 L78 34" stroke="#4ade80" stroke-width="1.6" fill="none" stroke-linecap="round" />
+                  <rect x="84" y="34" width="6" height="16" rx="1" fill="#34d399" />
+                  <rect x="92" y="38" width="6" height="12" rx="1" fill="#60a5fa" />
+                  <rect x="100" y="42" width="4" height="8" rx="1" fill="#fbbf24" />
+                  <circle cx="70" cy="52" r="3.5" fill="#22c55e" />
+                  <path d="M68 52 L69.5 53.5 L72.5 50.5" stroke="#ecfdf5" stroke-width="1.1" fill="none" />
+                </g>
+              </g>
+              <rect class="lp-card-sheen" x="306" y="132" width="208" height="44" rx="16" fill="url(#lpCardSheen)" />
+              <path class="lp-card-rim-top" d="M322 134.8 H498" stroke="rgba(226, 232, 240, 0.34)" stroke-width="1.35" stroke-linecap="round" fill="none" />
+              <text x="410" y="206" text-anchor="middle" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.4">01 · NODO ARTICULADOR ⤢</text>
+              <text x="410" y="222" text-anchor="middle" fill="#ffffff" font-family="Playfair Display, Georgia, serif" font-size="15.5" font-weight="700">El Líder en Terreno</text>
+              <text x="410" y="236" text-anchor="middle" fill="#dbeafe" font-family="DM Sans, sans-serif" font-size="10.5">Orienta · Coordina · Desarrolla</text>
+            </g>
           </g>
 
           <!-- Pulso viajero animado para el recorrido visual secuencial -->
           <circle id="lp-traveler-dot" cx="410" cy="186" r="7" fill="#60a5fa" stroke="#ffffff" stroke-width="2" opacity="0" pointer-events="none" />
+
+          <!-- OPEX-P03-VISUAL-01: capa pedagógica contextual (caso cambio de turno) -->
+          <g id="lp-viz-layer" pointer-events="none" aria-hidden="true">
+            <!-- R1 · Líder articulador: detección → coordinación por conexiones -->
+            <g class="lp-viz-scene" data-viz-for="lider">
+              <g class="lp-viz-chip lp-viz-phase-1" transform="translate(352, 108)">
+                <rect class="lp-viz-panel-bg" x="0" y="0" width="116" height="22" rx="6" fill="rgba(15, 23, 42, 0.9)" stroke="#f59e0b" stroke-width="1.2" />
+                <circle cx="12" cy="11" r="3.5" fill="#f59e0b" />
+                <text class="lp-viz-label" x="22" y="15" fill="#fde68a" font-family="DM Sans, sans-serif" font-size="9" font-weight="700">Dificultad detectada</text>
+              </g>
+              <g class="lp-viz-signal lp-viz-phase-2" transform="translate(258, 142)">
+                <rect class="lp-viz-panel-bg" x="0" y="0" width="92" height="20" rx="5" fill="rgba(15, 23, 42, 0.9)" stroke="#60a5fa" stroke-width="1.1" />
+                <text class="lp-viz-label-accent" x="46" y="14" text-anchor="middle" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="700">Necesidad de apoyo</text>
+              </g>
+              <g class="lp-viz-signal lp-viz-phase-3" transform="translate(252, 228)">
+                <rect class="lp-viz-panel-bg" x="0" y="0" width="104" height="20" rx="5" fill="rgba(15, 23, 42, 0.9)" stroke="#60a5fa" stroke-width="1.1" />
+                <text class="lp-viz-label-accent" x="52" y="14" text-anchor="middle" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="700">Condiciones de ejecución</text>
+              </g>
+              <g class="lp-viz-signal lp-viz-phase-4" transform="translate(470, 142)">
+                <rect class="lp-viz-panel-bg" x="0" y="0" width="88" height="20" rx="5" fill="rgba(15, 23, 42, 0.9)" stroke="#60a5fa" stroke-width="1.1" />
+                <text class="lp-viz-label-accent" x="44" y="14" text-anchor="middle" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="700">Criterio de actuación</text>
+              </g>
+              <g class="lp-viz-signal lp-viz-phase-5" transform="translate(470, 228)">
+                <rect class="lp-viz-panel-bg" x="0" y="0" width="88" height="20" rx="5" fill="rgba(15, 23, 42, 0.9)" stroke="#34d399" stroke-width="1.1" />
+                <text class="lp-viz-label" x="44" y="14" text-anchor="middle" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="700">Verificar resultado</text>
+              </g>
+              <g class="lp-viz-chip lp-viz-phase-6 lp-viz-optional-desktop" transform="translate(318, 248)">
+                <rect class="lp-viz-panel-bg" x="0" y="0" width="184" height="18" rx="5" fill="rgba(15, 23, 42, 0.88)" stroke="var(--accent-border)" stroke-width="1" />
+                <text class="lp-viz-label-muted" x="92" y="13" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="8" font-weight="600">Coordina causa → intervención → consecuencia</text>
+              </g>
+            </g>
+
+            <!-- R2 · Personas: Problema → Comunicación → Apoyo -->
+            <g class="lp-viz-scene" data-viz-for="personas" transform="translate(68, 144)">
+              <rect class="lp-viz-panel-bg" x="0" y="0" width="174" height="42" rx="8" fill="rgba(11, 22, 42, 0.92)" stroke="rgba(96, 165, 250, 0.35)" stroke-width="1.1" />
+              <g class="lp-viz-step lp-viz-phase-1">
+                <rect x="8" y="8" width="48" height="26" rx="5" fill="rgba(245, 158, 11, 0.16)" stroke="#f59e0b" stroke-width="1" />
+                <text class="lp-viz-label" x="32" y="18" text-anchor="middle" fill="#fde68a" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="700">Problema</text>
+                <text class="lp-viz-label-muted" x="32" y="28" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="6.5">Duda / faltante</text>
+              </g>
+              <path class="lp-viz-phase-2" d="M58 21 H66" stroke="#60a5fa" stroke-width="1.4" marker-end="url(#lpArrowBlue)" />
+              <g class="lp-viz-step lp-viz-phase-2">
+                <rect x="66" y="8" width="48" height="26" rx="5" fill="rgba(59, 130, 246, 0.16)" stroke="#60a5fa" stroke-width="1" />
+                <text class="lp-viz-label" x="90" y="18" text-anchor="middle" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="700">Comunica</text>
+                <text class="lp-viz-label-muted" x="90" y="28" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="6.5">Aclara info</text>
+              </g>
+              <path class="lp-viz-phase-3" d="M116 21 H124" stroke="#34d399" stroke-width="1.4" marker-end="url(#lpArrowGreen)" />
+              <g class="lp-viz-step lp-viz-phase-3">
+                <rect x="124" y="8" width="42" height="26" rx="5" fill="rgba(16, 185, 129, 0.14)" stroke="#34d399" stroke-width="1" />
+                <text class="lp-viz-label" x="145" y="18" text-anchor="middle" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="700">Apoyo</text>
+                <text class="lp-viz-label-muted" x="145" y="28" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="6.5">Habilitado</text>
+              </g>
+            </g>
+
+            <!-- R3 · Actividades: Orden → Verificación (bloqueo) → Ejecución -->
+            <g class="lp-viz-scene" data-viz-for="actividades" transform="translate(68, 196)">
+              <rect class="lp-viz-panel-bg" x="0" y="0" width="174" height="42" rx="8" fill="rgba(11, 22, 42, 0.92)" stroke="rgba(96, 165, 250, 0.35)" stroke-width="1.1" />
+              <g class="lp-viz-step lp-viz-phase-1">
+                <rect x="8" y="8" width="44" height="26" rx="5" fill="rgba(59, 130, 246, 0.14)" stroke="#60a5fa" stroke-width="1" />
+                <text class="lp-viz-label" x="30" y="18" text-anchor="middle" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="700">1 · Orden</text>
+                <text class="lp-viz-label-muted" x="30" y="28" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="6.5">Entrada</text>
+              </g>
+              <path d="M54 21 H60" stroke="#64748b" stroke-width="1.3" />
+              <g class="lp-viz-step lp-viz-phase-2">
+                <rect x="60" y="8" width="58" height="26" rx="5" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" stroke-width="1" />
+                <text class="lp-viz-label" x="89" y="18" text-anchor="middle" fill="#fde68a" font-family="DM Sans, sans-serif" font-size="7" font-weight="700">2 · Verificar</text>
+                <text class="lp-viz-label-muted" x="89" y="28" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="6">Info + repuesto</text>
+                <g class="lp-viz-block-mark" transform="translate(106, 4)">
+                  <circle cx="0" cy="0" r="5" fill="#f59e0b" />
+                  <text x="0" y="3" text-anchor="middle" fill="#0f172a" font-family="DM Sans, sans-serif" font-size="7" font-weight="800">!</text>
+                </g>
+                <g class="lp-viz-clear-mark" transform="translate(106, 4)">
+                  <circle cx="0" cy="0" r="5" fill="#34d399" />
+                  <path d="M-2.2 0 L-0.5 2 L2.5 -2" stroke="#0f172a" stroke-width="1.3" fill="none" stroke-linecap="round" />
+                </g>
+              </g>
+              <path class="lp-viz-phase-4" d="M120 21 H128" stroke="#34d399" stroke-width="1.4" />
+              <g class="lp-viz-step lp-viz-phase-4">
+                <rect x="128" y="8" width="38" height="26" rx="5" fill="rgba(16, 185, 129, 0.14)" stroke="#34d399" stroke-width="1" />
+                <text class="lp-viz-label" x="147" y="18" text-anchor="middle" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="700">3 · Ejecuta</text>
+                <text class="lp-viz-label-muted" x="147" y="28" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="6.5">Continúa</text>
+              </g>
+            </g>
+
+            <!-- R4 · Decisiones: Situación → Respuesta → habilita resultados -->
+            <g class="lp-viz-scene" data-viz-for="decisiones" transform="translate(578, 144)">
+              <rect class="lp-viz-panel-bg" x="0" y="0" width="174" height="42" rx="8" fill="rgba(11, 22, 42, 0.92)" stroke="rgba(96, 165, 250, 0.35)" stroke-width="1.1" />
+              <g class="lp-viz-state lp-viz-phase-1">
+                <rect x="8" y="8" width="72" height="26" rx="5" fill="rgba(245, 158, 11, 0.14)" stroke="#f59e0b" stroke-width="1" />
+                <text class="lp-viz-label" x="44" y="18" text-anchor="middle" fill="#fde68a" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="700">Situación</text>
+                <text class="lp-viz-label-muted" x="44" y="28" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="6.5">Bloqueo visto</text>
+              </g>
+              <path class="lp-viz-phase-2" d="M84 21 H94" stroke="#60a5fa" stroke-width="1.4" />
+              <g class="lp-viz-state lp-viz-phase-2">
+                <rect x="94" y="8" width="72" height="26" rx="5" fill="rgba(59, 130, 246, 0.14)" stroke="#60a5fa" stroke-width="1" />
+                <text class="lp-viz-label" x="130" y="18" text-anchor="middle" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="7.5" font-weight="700">Respuesta</text>
+                <text class="lp-viz-label-muted" x="130" y="28" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="6.5">Coordinar / escalar</text>
+              </g>
+              <g class="lp-viz-signal lp-viz-phase-3" transform="translate(40, -16)">
+                <rect class="lp-viz-panel-bg" x="0" y="0" width="94" height="14" rx="4" fill="rgba(16, 48, 56, 0.9)" stroke="#34d399" stroke-width="1" />
+                <text class="lp-viz-label" x="47" y="10" text-anchor="middle" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="7" font-weight="700">Habilita → Resultados</text>
+              </g>
+            </g>
+
+            <!-- R5 · Resultados: riesgo → seguimiento → estado + feedback al líder -->
+            <g class="lp-viz-scene" data-viz-for="resultados" transform="translate(578, 186)">
+              <rect class="lp-viz-panel-bg" x="0" y="0" width="174" height="42" rx="8" fill="rgba(11, 22, 42, 0.92)" stroke="rgba(52, 211, 153, 0.35)" stroke-width="1.1" />
+              <g class="lp-viz-state lp-viz-phase-1">
+                <rect x="6" y="8" width="48" height="26" rx="5" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" stroke-width="1" />
+                <text class="lp-viz-label" x="30" y="18" text-anchor="middle" fill="#fde68a" font-family="DM Sans, sans-serif" font-size="7" font-weight="700">En riesgo</text>
+                <text class="lp-viz-label-muted" x="30" y="28" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="6">Orden crítica</text>
+              </g>
+              <g class="lp-viz-state lp-viz-phase-2">
+                <rect x="60" y="8" width="52" height="26" rx="5" fill="rgba(59, 130, 246, 0.12)" stroke="#60a5fa" stroke-width="1" />
+                <text class="lp-viz-label" x="86" y="18" text-anchor="middle" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="7" font-weight="700">Seguimiento</text>
+                <text class="lp-viz-label-muted" x="86" y="28" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="6">Acción asignada</text>
+              </g>
+              <g class="lp-viz-state lp-viz-phase-3">
+                <rect x="118" y="8" width="50" height="26" rx="5" fill="rgba(16, 185, 129, 0.12)" stroke="#34d399" stroke-width="1" />
+                <text class="lp-viz-label" x="143" y="18" text-anchor="middle" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="7" font-weight="700">Actualizado</text>
+                <text class="lp-viz-label-muted" x="143" y="28" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="6">Se verifica</text>
+              </g>
+              <g class="lp-viz-signal lp-viz-phase-4" transform="translate(18, -16)">
+                <rect class="lp-viz-panel-bg" x="0" y="0" width="138" height="14" rx="4" fill="rgba(16, 48, 56, 0.9)" stroke="#34d399" stroke-width="1" />
+                <text class="lp-viz-label" x="69" y="10" text-anchor="middle" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="7" font-weight="700">Retroalimenta al líder / proceso</text>
+              </g>
+            </g>
+          </g>
         </g>
 
         <!-- Barra inferior integrada en el lienzo: estado vivo del recorrido secuencial -->
@@ -230,16 +547,90 @@
           <span>MECANISMO DE ARTICULACIÓN EN EL GEMBA</span>
           <span id="lp-micro-caption">Conexión directa: Líder ↔ Personas · Actividades · Decisiones · Resultados</span>
         </div>
+        <!-- Piloto: vista ampliada estática de Personas (solo visible con data-viz-node=personas) -->
+        <figure class="lp-hero-art-panel" aria-label="Ilustración estática del equipo operacional">
+          <img
+            src="/images/page-03/lp-personas.webp"
+            width="720"
+            height="540"
+            alt="Tres colaboradores industriales conversando: cascos amarillos y chalecos de seguridad"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
         <div class="lp-micro-diagram-row">
-          <svg class="lp-micro-svg" id="lp-micro-svg" viewBox="0 0 560 66" aria-hidden="true">
-            <rect x="8" y="11" width="118" height="44" rx="8" fill="rgba(30, 58, 110, 0.55)" stroke="#60a5fa" stroke-width="1.6" />
-            <text id="lp-svg-box1" x="67" y="37" text-anchor="middle" fill="#ffffff" font-family="Manrope, sans-serif" font-size="11" font-weight="700">01 · Líder en Gemba</text>
-            <line x1="126" y1="33" x2="178" y2="33" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4 3" />
-            <rect x="178" y="11" width="184" height="44" rx="8" fill="rgba(16, 33, 64, 0.85)" stroke="#93c5fd" stroke-width="1.8" />
-            <text id="lp-svg-box2" x="270" y="37" text-anchor="middle" fill="#93c5fd" font-family="Manrope, sans-serif" font-size="11" font-weight="700">Observa · Coordina · Elimina barreras</text>
-            <line x1="362" y1="33" x2="414" y2="33" stroke="#34d399" stroke-width="2" />
-            <rect x="414" y="11" width="138" height="44" rx="8" fill="rgba(16, 48, 56, 0.72)" stroke="#34d399" stroke-width="1.6" />
-            <text id="lp-svg-box3" x="483" y="37" text-anchor="middle" fill="#6ee7b7" font-family="Manrope, sans-serif" font-size="11" font-weight="700">Flujo estable</text>
+          <svg class="lp-micro-svg" id="lp-micro-svg" viewBox="0 0 560 78" aria-hidden="true">
+            <!-- Escenas pedagógicas del inspector (sincronizadas con data-viz-node) -->
+            <g class="lp-micro-scene" data-micro-for="lider">
+              <rect class="lp-micro-step-box lp-micro-emphasize-1" x="8" y="14" width="96" height="50" rx="8" fill="rgba(30, 58, 110, 0.55)" stroke="#60a5fa" stroke-width="1.6" />
+              <text id="lp-svg-box1" x="56" y="36" text-anchor="middle" fill="#ffffff" font-family="Manrope, sans-serif" font-size="10" font-weight="700">Detecta</text>
+              <text x="56" y="50" text-anchor="middle" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="8.5">dificultad</text>
+              <path class="lp-micro-flow-arrow" d="M108 39 H128" />
+              <rect class="lp-micro-step-box lp-micro-emphasize-2" x="128" y="14" width="110" height="50" rx="8" fill="rgba(16, 33, 64, 0.85)" stroke="#93c5fd" stroke-width="1.6" />
+              <text id="lp-svg-box2" x="183" y="36" text-anchor="middle" fill="#93c5fd" font-family="Manrope, sans-serif" font-size="10" font-weight="700">Coordina nodos</text>
+              <text x="183" y="50" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="8.5">Personas → Actividades</text>
+              <path class="lp-micro-flow-arrow" d="M242 39 H262" />
+              <rect class="lp-micro-step-box lp-micro-emphasize-3" x="262" y="14" width="110" height="50" rx="8" fill="rgba(16, 33, 64, 0.85)" stroke="#93c5fd" stroke-width="1.6" />
+              <text x="317" y="36" text-anchor="middle" fill="#93c5fd" font-family="Manrope, sans-serif" font-size="10" font-weight="700">Orienta decisión</text>
+              <text x="317" y="50" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="8.5">criterio en terreno</text>
+              <path class="lp-micro-flow-arrow" d="M376 39 H396" stroke="#34d399" />
+              <rect class="lp-micro-step-box lp-micro-emphasize-4" x="396" y="14" width="148" height="50" rx="8" fill="rgba(16, 48, 56, 0.72)" stroke="#34d399" stroke-width="1.6" />
+              <text id="lp-svg-box3" x="470" y="36" text-anchor="middle" fill="#6ee7b7" font-family="Manrope, sans-serif" font-size="10" font-weight="700">Verifica resultado</text>
+              <text x="470" y="50" text-anchor="middle" fill="#a7f3d0" font-family="DM Sans, sans-serif" font-size="8.5">y realimenta el sistema</text>
+            </g>
+
+            <g class="lp-micro-scene" data-micro-for="personas">
+              <rect class="lp-micro-step-box lp-micro-emphasize-1" x="20" y="14" width="140" height="50" rx="8" fill="rgba(69, 26, 3, 0.35)" stroke="#f59e0b" stroke-width="1.6" />
+              <text x="90" y="36" text-anchor="middle" fill="#fde68a" font-family="Manrope, sans-serif" font-size="11" font-weight="700">Problema</text>
+              <text x="90" y="52" text-anchor="middle" fill="#fcd34d" font-family="DM Sans, sans-serif" font-size="9">falta info / capacidad</text>
+              <path class="lp-micro-flow-arrow" d="M166 39 H196" />
+              <rect class="lp-micro-step-box lp-micro-emphasize-2" x="196" y="14" width="140" height="50" rx="8" fill="rgba(16, 33, 64, 0.85)" stroke="#60a5fa" stroke-width="1.6" />
+              <text x="266" y="36" text-anchor="middle" fill="#93c5fd" font-family="Manrope, sans-serif" font-size="11" font-weight="700">Comunicación</text>
+              <text x="266" y="52" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="9">aclara y alinea</text>
+              <path class="lp-micro-flow-arrow" d="M342 39 H372" stroke="#34d399" />
+              <rect class="lp-micro-step-box lp-micro-emphasize-3" x="372" y="14" width="160" height="50" rx="8" fill="rgba(16, 48, 56, 0.72)" stroke="#34d399" stroke-width="1.6" />
+              <text x="452" y="36" text-anchor="middle" fill="#6ee7b7" font-family="Manrope, sans-serif" font-size="11" font-weight="700">Apoyo habilitado</text>
+              <text x="452" y="52" text-anchor="middle" fill="#a7f3d0" font-family="DM Sans, sans-serif" font-size="9">condición para ejecutar</text>
+            </g>
+
+            <g class="lp-micro-scene" data-micro-for="actividades">
+              <rect class="lp-micro-step-box lp-micro-emphasize-1" x="16" y="14" width="120" height="50" rx="8" fill="rgba(16, 33, 64, 0.85)" stroke="#60a5fa" stroke-width="1.6" />
+              <text x="76" y="36" text-anchor="middle" fill="#93c5fd" font-family="Manrope, sans-serif" font-size="11" font-weight="700">1 · Orden</text>
+              <text x="76" y="52" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="9">entra al flujo</text>
+              <path class="lp-micro-flow-arrow" d="M142 39 H168" />
+              <rect class="lp-micro-step-box lp-micro-emphasize-2 lp-micro-blocked" x="168" y="14" width="160" height="50" rx="8" fill="rgba(69, 26, 3, 0.28)" stroke="#f59e0b" stroke-width="1.6" />
+              <text x="248" y="32" text-anchor="middle" fill="#fde68a" font-family="Manrope, sans-serif" font-size="11" font-weight="700">2 · Verificar</text>
+              <text x="248" y="48" text-anchor="middle" fill="#fcd34d" font-family="DM Sans, sans-serif" font-size="9">repuesto / especificación</text>
+              <text x="248" y="60" text-anchor="middle" fill="#94a3b8" font-family="DM Sans, sans-serif" font-size="8">bloqueo ilustrativo</text>
+              <path class="lp-micro-flow-arrow" d="M334 39 H360" stroke="#34d399" />
+              <rect class="lp-micro-step-box lp-micro-emphasize-3" x="360" y="14" width="172" height="50" rx="8" fill="rgba(16, 48, 56, 0.72)" stroke="#34d399" stroke-width="1.6" />
+              <text x="446" y="36" text-anchor="middle" fill="#6ee7b7" font-family="Manrope, sans-serif" font-size="11" font-weight="700">3 · Ejecución</text>
+              <text x="446" y="52" text-anchor="middle" fill="#a7f3d0" font-family="DM Sans, sans-serif" font-size="9">flujo reanudado</text>
+            </g>
+
+            <g class="lp-micro-scene" data-micro-for="decisiones">
+              <rect class="lp-micro-step-box lp-micro-emphasize-1" x="24" y="14" width="200" height="50" rx="8" fill="rgba(69, 26, 3, 0.28)" stroke="#f59e0b" stroke-width="1.6" />
+              <text x="124" y="36" text-anchor="middle" fill="#fde68a" font-family="Manrope, sans-serif" font-size="11" font-weight="700">Situación detectada</text>
+              <text x="124" y="52" text-anchor="middle" fill="#fcd34d" font-family="DM Sans, sans-serif" font-size="9">bloqueo en el turno</text>
+              <path class="lp-micro-flow-arrow" d="M230 39 H262" />
+              <rect class="lp-micro-step-box lp-micro-emphasize-2" x="262" y="14" width="260" height="50" rx="8" fill="rgba(16, 33, 64, 0.85)" stroke="#60a5fa" stroke-width="1.6" />
+              <text x="392" y="36" text-anchor="middle" fill="#93c5fd" font-family="Manrope, sans-serif" font-size="11" font-weight="700">Respuesta coordinada</text>
+              <text x="392" y="52" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="9">soportar · resolver · escalar (ilustrativo)</text>
+            </g>
+
+            <g class="lp-micro-scene" data-micro-for="resultados">
+              <rect class="lp-micro-step-box lp-micro-emphasize-1" x="12" y="14" width="140" height="50" rx="8" fill="rgba(69, 26, 3, 0.28)" stroke="#f59e0b" stroke-width="1.6" />
+              <text x="82" y="36" text-anchor="middle" fill="#fde68a" font-family="Manrope, sans-serif" font-size="11" font-weight="700">Orden en riesgo</text>
+              <text x="82" y="52" text-anchor="middle" fill="#fcd34d" font-family="DM Sans, sans-serif" font-size="9">estado inicial</text>
+              <path class="lp-micro-flow-arrow" d="M158 39 H186" />
+              <rect class="lp-micro-step-box lp-micro-emphasize-2" x="186" y="14" width="150" height="50" rx="8" fill="rgba(16, 33, 64, 0.85)" stroke="#60a5fa" stroke-width="1.6" />
+              <text x="261" y="36" text-anchor="middle" fill="#93c5fd" font-family="Manrope, sans-serif" font-size="11" font-weight="700">Acción + seguimiento</text>
+              <text x="261" y="52" text-anchor="middle" fill="#cbd5e1" font-family="DM Sans, sans-serif" font-size="9">intervención asignada</text>
+              <path class="lp-micro-flow-arrow" d="M342 39 H370" stroke="#34d399" />
+              <rect class="lp-micro-step-box lp-micro-emphasize-3" x="370" y="14" width="170" height="50" rx="8" fill="rgba(16, 48, 56, 0.72)" stroke="#34d399" stroke-width="1.6" />
+              <text x="455" y="36" text-anchor="middle" fill="#6ee7b7" font-family="Manrope, sans-serif" font-size="11" font-weight="700">Estado verificado</text>
+              <text x="455" y="52" text-anchor="middle" fill="#a7f3d0" font-family="DM Sans, sans-serif" font-size="9">retroalimenta al líder</text>
+            </g>
           </svg>
         </div>
         <div class="expanded-flow-strip">
@@ -537,8 +928,139 @@
 
     let presController: ReturnType<typeof createPresentationController> | null = null;
 
+    /** Control de timers/anims de la capa pedagógica (cancelable al cambiar de nodo). */
+    let pedagogyTimers: number[] = [];
+    let pedagogyToken = 0;
+
     function getSvgNode(key: string): SVGGElement | null {
       return root?.querySelector<SVGGElement>(`[data-node-target="${key}"]`) ?? null;
+    }
+
+    function getEdgeById(id: string): SVGPathElement | null {
+      return root.querySelector<SVGPathElement>(`#${id}`);
+    }
+
+    function clearTeachingEdgeClasses() {
+      edges.forEach((edge) => {
+        edge.classList.remove('lp-edge-teaching', 'lp-edge-teaching-soft', 'lp-edge-feedback');
+      });
+    }
+
+    function stopPedagogyViz() {
+      pedagogyToken += 1;
+      pedagogyTimers.forEach((id) => window.clearTimeout(id));
+      pedagogyTimers = [];
+      clearTeachingEdgeClasses();
+      root.removeAttribute('data-viz-phase');
+    }
+
+    function schedulePedagogy(token: number, delayMs: number, fn: () => void) {
+      const id = window.setTimeout(() => {
+        if (token !== pedagogyToken) return;
+        fn();
+      }, delayMs);
+      pedagogyTimers.push(id);
+    }
+
+    function markTeachingEdge(edgeId: string, cls: 'lp-edge-teaching' | 'lp-edge-teaching-soft' | 'lp-edge-feedback' = 'lp-edge-teaching') {
+      const edge = getEdgeById(edgeId);
+      if (!edge) return;
+      edge.classList.add(cls);
+    }
+
+    /**
+     * Capa visual pedagógica contextual (OPEX-P03-VISUAL-01).
+     * Reutiliza la selección vigente; no introduce otra máquina de estados de nodos.
+     */
+    function playPedagogyViz(key: string) {
+      stopPedagogyViz();
+      root.setAttribute('data-viz-node', key);
+      const token = pedagogyToken;
+
+      if (prefersReducedMotion()) {
+        root.setAttribute('data-viz-phase', 'done');
+        if (key === 'lider') {
+          markTeachingEdge('lp-edge-lider-personas');
+          markTeachingEdge('lp-edge-lider-actividades', 'lp-edge-teaching-soft');
+          markTeachingEdge('lp-edge-lider-decisiones', 'lp-edge-teaching-soft');
+          markTeachingEdge('lp-edge-lider-resultados', 'lp-edge-feedback');
+        } else if (key === 'personas') {
+          markTeachingEdge('lp-edge-lider-personas');
+          markTeachingEdge('lp-edge-personas-actividades', 'lp-edge-teaching-soft');
+        } else if (key === 'actividades') {
+          markTeachingEdge('lp-edge-lider-actividades');
+          markTeachingEdge('lp-edge-actividades-resultados', 'lp-edge-feedback');
+        } else if (key === 'decisiones') {
+          markTeachingEdge('lp-edge-lider-decisiones');
+          markTeachingEdge('lp-edge-decisiones-resultados', 'lp-edge-feedback');
+        } else if (key === 'resultados') {
+          markTeachingEdge('lp-edge-lider-resultados', 'lp-edge-feedback');
+          markTeachingEdge('lp-edge-decisiones-resultados', 'lp-edge-teaching-soft');
+        }
+        return;
+      }
+
+      const phaseAt = (phase: string, atMs: number) => {
+        schedulePedagogy(token, atMs, () => root.setAttribute('data-viz-phase', phase));
+      };
+
+      if (key === 'lider') {
+        phaseAt('1', 0);
+        phaseAt('2', 420);
+        schedulePedagogy(token, 420, () => markTeachingEdge('lp-edge-lider-personas'));
+        phaseAt('3', 900);
+        schedulePedagogy(token, 900, () => markTeachingEdge('lp-edge-lider-actividades', 'lp-edge-teaching-soft'));
+        phaseAt('4', 1380);
+        schedulePedagogy(token, 1380, () => markTeachingEdge('lp-edge-lider-decisiones', 'lp-edge-teaching-soft'));
+        phaseAt('5', 1860);
+        schedulePedagogy(token, 1860, () => markTeachingEdge('lp-edge-lider-resultados', 'lp-edge-feedback'));
+        phaseAt('6', 2280);
+        phaseAt('done', 2600);
+        return;
+      }
+
+      if (key === 'personas') {
+        phaseAt('1', 0);
+        schedulePedagogy(token, 0, () => markTeachingEdge('lp-edge-lider-personas', 'lp-edge-teaching-soft'));
+        phaseAt('2', 480);
+        phaseAt('3', 960);
+        schedulePedagogy(token, 960, () => markTeachingEdge('lp-edge-personas-actividades'));
+        phaseAt('done', 1300);
+        return;
+      }
+
+      if (key === 'actividades') {
+        phaseAt('1', 0);
+        schedulePedagogy(token, 0, () => markTeachingEdge('lp-edge-lider-actividades', 'lp-edge-teaching-soft'));
+        phaseAt('2', 420);
+        phaseAt('3', 420);
+        phaseAt('4', 1100);
+        schedulePedagogy(token, 1100, () => markTeachingEdge('lp-edge-actividades-resultados', 'lp-edge-feedback'));
+        phaseAt('done', 1500);
+        return;
+      }
+
+      if (key === 'decisiones') {
+        phaseAt('1', 0);
+        schedulePedagogy(token, 0, () => markTeachingEdge('lp-edge-lider-decisiones', 'lp-edge-teaching-soft'));
+        phaseAt('2', 520);
+        phaseAt('3', 1000);
+        schedulePedagogy(token, 1000, () => markTeachingEdge('lp-edge-decisiones-resultados', 'lp-edge-feedback'));
+        phaseAt('done', 1350);
+        return;
+      }
+
+      if (key === 'resultados') {
+        phaseAt('1', 0);
+        phaseAt('2', 480);
+        phaseAt('3', 960);
+        phaseAt('4', 1320);
+        schedulePedagogy(token, 1320, () => {
+          markTeachingEdge('lp-edge-lider-resultados', 'lp-edge-feedback');
+          markTeachingEdge('lp-edge-decisiones-resultados', 'lp-edge-teaching-soft');
+        });
+        phaseAt('done', 1700);
+      }
     }
 
     function animateTravelerPulse(fromKey: string, toKey: string) {
@@ -613,9 +1135,12 @@
       if (relationEl) relationEl.textContent = item.relation;
       if (appEl) appEl.textContent = item.application;
       if (microCaption) microCaption.textContent = item.microCaption;
+      // microBoxes: etiquetas de respaldo; las escenas SVG del inspector llevan la narrativa visual.
       if (svgBox1) svgBox1.textContent = item.microBoxes[0];
       if (svgBox2) svgBox2.textContent = item.microBoxes[1];
       if (svgBox3) svgBox3.textContent = item.microBoxes[2];
+
+      playPedagogyViz(key);
     }
 
     function openNode(key: string, originEl?: Element | null, focusClose = true) {
@@ -802,6 +1327,9 @@
         }
 
         if (isOverviewMode) {
+          stopPedagogyViz();
+          root.removeAttribute('data-viz-node');
+
           if (presBadge) presBadge.textContent = 'Sistema operacional completo';
           if (presTag) presTag.textContent = overviewContent.tag;
           if (presCounter) presCounter.textContent = 'Vista sistémica';
@@ -888,6 +1416,9 @@
       if (presFsIcon) presFsIcon.textContent = isFs ? '⤓' : '⛶';
       if (presFsText) presFsText.textContent = isFs ? 'Ventana' : 'Pantalla completa';
     });
+
+    // Estado inicial pedagógico alineado al nodo activo por defecto (Líder).
+    playPedagogyViz(keys[currentIndex]);
   }
 
   initLeaderProcessMap();

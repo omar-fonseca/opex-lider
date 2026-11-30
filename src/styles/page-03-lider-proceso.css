@@ -1,0 +1,515 @@
+/* ==========================================================================
+   OPEX-P03-VISUAL-01 — Capa visual pedagógica (solo página 03 /lider-proceso)
+   Importar únicamente desde src/pages/lider-proceso.astro
+   ========================================================================== */
+
+/* --- Escenas contextuales en el mapa --- */
+.lp-viz-scene {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+#leader-process-workbench[data-viz-node="lider"] .lp-viz-scene[data-viz-for="lider"],
+#leader-process-workbench[data-viz-node="personas"] .lp-viz-scene[data-viz-for="personas"],
+#leader-process-workbench[data-viz-node="actividades"] .lp-viz-scene[data-viz-for="actividades"],
+#leader-process-workbench[data-viz-node="decisiones"] .lp-viz-scene[data-viz-for="decisiones"],
+#leader-process-workbench[data-viz-node="resultados"] .lp-viz-scene[data-viz-for="resultados"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lp-viz-chip,
+.lp-viz-step,
+.lp-viz-state,
+.lp-viz-signal {
+  opacity: 0.22;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+#leader-process-workbench[data-viz-phase="1"] .lp-viz-phase-1,
+#leader-process-workbench[data-viz-phase="2"] .lp-viz-phase-1,
+#leader-process-workbench[data-viz-phase="2"] .lp-viz-phase-2,
+#leader-process-workbench[data-viz-phase="3"] .lp-viz-phase-1,
+#leader-process-workbench[data-viz-phase="3"] .lp-viz-phase-2,
+#leader-process-workbench[data-viz-phase="3"] .lp-viz-phase-3,
+#leader-process-workbench[data-viz-phase="4"] .lp-viz-phase-1,
+#leader-process-workbench[data-viz-phase="4"] .lp-viz-phase-2,
+#leader-process-workbench[data-viz-phase="4"] .lp-viz-phase-3,
+#leader-process-workbench[data-viz-phase="4"] .lp-viz-phase-4,
+#leader-process-workbench[data-viz-phase="5"] .lp-viz-phase-1,
+#leader-process-workbench[data-viz-phase="5"] .lp-viz-phase-2,
+#leader-process-workbench[data-viz-phase="5"] .lp-viz-phase-3,
+#leader-process-workbench[data-viz-phase="5"] .lp-viz-phase-4,
+#leader-process-workbench[data-viz-phase="5"] .lp-viz-phase-5,
+#leader-process-workbench[data-viz-phase="6"] .lp-viz-phase-1,
+#leader-process-workbench[data-viz-phase="6"] .lp-viz-phase-2,
+#leader-process-workbench[data-viz-phase="6"] .lp-viz-phase-3,
+#leader-process-workbench[data-viz-phase="6"] .lp-viz-phase-4,
+#leader-process-workbench[data-viz-phase="6"] .lp-viz-phase-5,
+#leader-process-workbench[data-viz-phase="6"] .lp-viz-phase-6,
+#leader-process-workbench[data-viz-phase="done"] .lp-viz-phase-1,
+#leader-process-workbench[data-viz-phase="done"] .lp-viz-phase-2,
+#leader-process-workbench[data-viz-phase="done"] .lp-viz-phase-3,
+#leader-process-workbench[data-viz-phase="done"] .lp-viz-phase-4,
+#leader-process-workbench[data-viz-phase="done"] .lp-viz-phase-5,
+#leader-process-workbench[data-viz-phase="done"] .lp-viz-phase-6 {
+  opacity: 1;
+}
+
+/* Estado bloqueado / liberado en actividades */
+.lp-viz-block-mark {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+#leader-process-workbench[data-viz-node="actividades"][data-viz-phase="2"] .lp-viz-block-mark,
+#leader-process-workbench[data-viz-node="actividades"][data-viz-phase="3"] .lp-viz-block-mark {
+  opacity: 1;
+}
+
+#leader-process-workbench[data-viz-node="actividades"][data-viz-phase="4"] .lp-viz-block-mark,
+#leader-process-workbench[data-viz-node="actividades"][data-viz-phase="done"] .lp-viz-block-mark {
+  opacity: 0;
+}
+
+#leader-process-workbench[data-viz-node="actividades"][data-viz-phase="4"] .lp-viz-clear-mark,
+#leader-process-workbench[data-viz-node="actividades"][data-viz-phase="done"] .lp-viz-clear-mark {
+  opacity: 1;
+}
+
+.lp-viz-clear-mark {
+  opacity: 0;
+}
+
+/* Conexiones en modo enseñanza (secuencia pedagógica) */
+.lp-edge.lp-edge-teaching {
+  stroke: var(--accent-strong) !important;
+  stroke-width: 3.4px !important;
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 4px var(--accent-glow));
+}
+
+.lp-edge.lp-edge-teaching-soft {
+  stroke: var(--accent) !important;
+  stroke-width: 2.6px !important;
+  opacity: 0.85 !important;
+}
+
+.lp-edge.lp-edge-feedback {
+  stroke: #34d399 !important;
+  stroke-width: 3px !important;
+  opacity: 1 !important;
+}
+
+/* Microindicadores en nodos (anillo / pulso) */
+.lp-node-pulse-ring {
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: 1.4;
+  opacity: 0;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+#leader-process-workbench[data-viz-node] .svg-node-group.is-active .lp-node-pulse-ring {
+  opacity: 0.7;
+  animation: lp-node-ring-pulse 1.6s ease-out infinite;
+}
+
+@keyframes lp-node-ring-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.92);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+/* --- Microdiagramas del inspector --- */
+.lp-micro-scene {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#leader-process-workbench[data-viz-node="lider"] .lp-micro-scene[data-micro-for="lider"],
+#leader-process-workbench[data-viz-node="personas"] .lp-micro-scene[data-micro-for="personas"],
+#leader-process-workbench[data-viz-node="actividades"] .lp-micro-scene[data-micro-for="actividades"],
+#leader-process-workbench[data-viz-node="decisiones"] .lp-micro-scene[data-micro-for="decisiones"],
+#leader-process-workbench[data-viz-node="resultados"] .lp-micro-scene[data-micro-for="resultados"],
+#leader-process-workbench:not([data-viz-node]) .lp-micro-scene[data-micro-for="lider"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lp-micro-svg {
+  max-height: 78px;
+}
+
+.lp-micro-flow-arrow {
+  stroke: var(--accent-strong);
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.lp-micro-step-box {
+  transition: opacity 0.2s ease, stroke 0.2s ease;
+}
+
+#leader-process-workbench[data-viz-phase="1"] .lp-micro-emphasize-1,
+#leader-process-workbench[data-viz-phase="2"] .lp-micro-emphasize-1,
+#leader-process-workbench[data-viz-phase="2"] .lp-micro-emphasize-2,
+#leader-process-workbench[data-viz-phase="3"] .lp-micro-emphasize-1,
+#leader-process-workbench[data-viz-phase="3"] .lp-micro-emphasize-2,
+#leader-process-workbench[data-viz-phase="3"] .lp-micro-emphasize-3,
+#leader-process-workbench[data-viz-phase="4"] .lp-micro-emphasize-1,
+#leader-process-workbench[data-viz-phase="4"] .lp-micro-emphasize-2,
+#leader-process-workbench[data-viz-phase="4"] .lp-micro-emphasize-3,
+#leader-process-workbench[data-viz-phase="4"] .lp-micro-emphasize-4,
+#leader-process-workbench[data-viz-phase="done"] .lp-micro-emphasize-1,
+#leader-process-workbench[data-viz-phase="done"] .lp-micro-emphasize-2,
+#leader-process-workbench[data-viz-phase="done"] .lp-micro-emphasize-3,
+#leader-process-workbench[data-viz-phase="done"] .lp-micro-emphasize-4 {
+  stroke: var(--accent-strong);
+  stroke-width: 2;
+}
+
+.lp-micro-blocked {
+  stroke: #f59e0b;
+}
+
+#leader-process-workbench[data-viz-node="actividades"][data-viz-phase="2"] .lp-micro-blocked,
+#leader-process-workbench[data-viz-node="actividades"][data-viz-phase="3"] .lp-micro-blocked {
+  stroke: #f59e0b;
+  stroke-width: 2.2;
+}
+
+#leader-process-workbench[data-viz-node="actividades"][data-viz-phase="4"] .lp-micro-blocked,
+#leader-process-workbench[data-viz-node="actividades"][data-viz-phase="done"] .lp-micro-blocked {
+  stroke: #34d399;
+}
+
+/* --- Tema claro: contraste de chips --- */
+html[data-theme="light"] .lp-viz-panel-bg {
+  fill: rgba(255, 255, 255, 0.92);
+  stroke: var(--accent-border);
+}
+
+html[data-theme="light"] .lp-viz-label {
+  fill: #0f172a;
+}
+
+html[data-theme="light"] .lp-viz-label-muted {
+  fill: #334155;
+}
+
+html[data-theme="light"] .lp-viz-label-accent {
+  fill: var(--accent-text);
+}
+
+/* --- Movimiento reducido --- */
+@media (prefers-reduced-motion: reduce) {
+  .lp-viz-scene,
+  .lp-viz-chip,
+  .lp-viz-step,
+  .lp-viz-state,
+  .lp-viz-signal,
+  .lp-micro-step-box,
+  .lp-viz-block-mark,
+  .lp-viz-clear-mark {
+    transition: none !important;
+  }
+
+  #leader-process-workbench[data-viz-node] .svg-node-group.is-active .lp-node-pulse-ring {
+    animation: none;
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+
+  .lp-edge.lp-edge-teaching {
+    filter: none;
+  }
+}
+
+/* --- Responsive: ocultar chips densos en viewports estrechos del lienzo --- */
+@media (max-width: 720px) {
+  .lp-viz-scene .lp-viz-optional-desktop {
+    display: none;
+  }
+
+  .lp-micro-svg {
+    max-height: 70px;
+  }
+}
+
+/* ==========================================================================
+   OPEX-P03-CARD-DEPTH-02 — Módulos volumétricos 2.5D (solo página 03)
+   ========================================================================== */
+
+#leader-process-workbench .svg-node-group .lp-card-front,
+#leader-process-workbench .svg-node-group .lp-card-volume,
+#leader-process-workbench .svg-node-group .lp-card-shadow,
+#leader-process-workbench .svg-node-group .node-card-bg,
+#leader-process-workbench .svg-node-group .lp-card-sheen,
+#leader-process-workbench .svg-node-group .lp-card-rim-top {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease,
+    stroke 0.24s ease,
+    stroke-width 0.24s ease,
+    filter 0.28s ease;
+}
+
+/* Conservar tipografía frontal plana: solo eleva el módulo, no inclina el grupo */
+#leader-process-workbench .svg-node-group .lp-card-front {
+  transform: translate(0px, 0px);
+}
+
+#leader-process-workbench .svg-node-group .lp-card-sheen {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+#leader-process-workbench .svg-node-group .lp-card-rim-top {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+#leader-process-workbench .svg-node-group .lp-card-shadow {
+  opacity: 0.46;
+}
+
+#leader-process-workbench .svg-node-group .lp-card-thickness-bottom,
+#leader-process-workbench .svg-node-group .lp-card-thickness-right,
+#leader-process-workbench .svg-node-group .lp-card-base {
+  opacity: 0.92;
+}
+
+/* Inactiva: volumen perceptible, iluminación discreta */
+#leader-process-workbench .svg-node-group:not(.is-active) .node-card-bg {
+  stroke: rgba(148, 163, 184, 0.42);
+  stroke-width: 1.8px;
+}
+
+#leader-process-workbench .svg-node-group[data-node-target="resultados"]:not(.is-active) .node-card-bg {
+  stroke: rgba(52, 211, 153, 0.42);
+}
+
+/* Relacionada: brillo de vínculo sin competir con la activa */
+#leader-process-workbench .svg-node-group.is-related-node .node-card-bg {
+  stroke: var(--accent) !important;
+  stroke-width: 2px !important;
+}
+
+#leader-process-workbench .svg-node-group.is-related-node .lp-card-sheen {
+  opacity: 0.72;
+}
+
+#leader-process-workbench .svg-node-group.is-related-node .lp-card-rim-top {
+  opacity: 0.9;
+  stroke: color-mix(in srgb, var(--accent-strong) 45%, rgba(226, 232, 240, 0.35));
+}
+
+#leader-process-workbench .svg-node-group.is-related-node .lp-card-front {
+  transform: translate(0px, -1px);
+}
+
+#leader-process-workbench .svg-node-group.is-related-node .lp-card-shadow {
+  opacity: 0.4;
+  transform: translate(1px, 1px);
+}
+
+/* Activa: elevación + borde reforzado + iluminación */
+#leader-process-workbench .svg-node-group.is-active .lp-card-front {
+  transform: translate(0px, -4px);
+}
+
+#leader-process-workbench .svg-node-group.is-active .lp-card-shadow {
+  opacity: 0.62;
+  transform: translate(3px, 5px) scale(1.05, 1.12);
+}
+
+#leader-process-workbench .svg-node-group.is-active .lp-card-sheen {
+  opacity: 0.95;
+}
+
+#leader-process-workbench .svg-node-group.is-active .lp-card-rim-top {
+  opacity: 1;
+  stroke: color-mix(in srgb, var(--accent-strong) 55%, rgba(248, 250, 252, 0.55));
+}
+
+#leader-process-workbench .svg-node-group.is-active .node-card-bg {
+  stroke: var(--accent-strong) !important;
+  stroke-width: 2.45px !important;
+  /* Evitar que pages-03-09.css reemplace el degradado 2.5D */
+  fill: url(#lpCardFace) !important;
+}
+
+#leader-process-workbench .svg-node-group.is-active[data-node-target="lider"] .node-card-bg {
+  fill: url(#lpCardFaceHero) !important;
+}
+
+#leader-process-workbench .svg-node-group.is-active[data-node-target="resultados"] .node-card-bg {
+  stroke: #34d399 !important;
+}
+
+#leader-process-workbench .svg-node-group.is-active .lp-card-thickness-bottom,
+#leader-process-workbench .svg-node-group.is-active .lp-card-thickness-right {
+  filter: brightness(1.08);
+}
+
+/* Foco teclado sobre el volumen */
+#leader-process-workbench .svg-node-group:focus-visible .node-card-bg {
+  stroke: var(--accent-text) !important;
+  stroke-width: 2.6px !important;
+}
+
+/* Tema claro: contraste y profundidad legibles */
+html[data-theme="light"] #leader-process-workbench .svg-node-group .lp-card-shadow {
+  fill: #0f172a;
+  opacity: 0.18;
+}
+
+html[data-theme="light"] #leader-process-workbench .svg-node-group .node-card-bg {
+  fill: rgba(255, 255, 255, 0.94) !important;
+  stroke: rgba(71, 85, 105, 0.45);
+}
+
+html[data-theme="light"] #leader-process-workbench .svg-node-group.is-active .node-card-bg {
+  fill: color-mix(in srgb, var(--accent-subtle) 70%, #ffffff) !important;
+  stroke: var(--accent-strong) !important;
+}
+
+html[data-theme="light"] #leader-process-workbench .svg-node-group .lp-card-sheen {
+  opacity: 0.35;
+}
+
+html[data-theme="light"] #leader-process-workbench .svg-node-group .lp-card-rim-top {
+  stroke: rgba(15, 23, 42, 0.18);
+}
+
+html[data-theme="light"] #leader-process-workbench .svg-node-group .lp-card-thickness-bottom,
+html[data-theme="light"] #leader-process-workbench .svg-node-group .lp-card-thickness-right,
+html[data-theme="light"] #leader-process-workbench .svg-node-group .lp-card-base {
+  opacity: 0.78;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #leader-process-workbench .svg-node-group .lp-card-front,
+  #leader-process-workbench .svg-node-group .lp-card-volume,
+  #leader-process-workbench .svg-node-group .lp-card-shadow,
+  #leader-process-workbench .svg-node-group .node-card-bg,
+  #leader-process-workbench .svg-node-group .lp-card-sheen,
+  #leader-process-workbench .svg-node-group .lp-card-rim-top {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   OPEX-P03-VISUAL-STATIC-ILLUSTRATION-02 — Mini-escenas estáticas + UI glow
+   Las ilustraciones internas NO se animan; solo la interfaz (borde/elevación).
+   ========================================================================== */
+
+#leader-process-workbench .lp-card-art {
+  pointer-events: none;
+}
+
+#leader-process-workbench .lp-card-art-well {
+  transition: opacity 0.24s ease, stroke 0.24s ease;
+  stroke: rgba(148, 163, 184, 0.22);
+  stroke-width: 1px;
+}
+
+#leader-process-workbench .svg-node-group.is-related-node .lp-card-art-well {
+  stroke: color-mix(in srgb, var(--accent) 55%, transparent);
+  opacity: 1;
+}
+
+#leader-process-workbench .svg-node-group.is-active .lp-card-art-well {
+  stroke: color-mix(in srgb, var(--accent-strong) 70%, transparent);
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+/* Glow de tarjeta activa (UI), sin mover figuras internas */
+#leader-process-workbench .svg-node-group.is-active .node-card-bg {
+  filter: url(#lpCardContactShadow) drop-shadow(0 0 10px var(--accent-glow));
+}
+
+#leader-process-workbench .svg-node-group.is-active[data-node-target="resultados"] .node-card-bg {
+  filter: url(#lpCardContactShadow) drop-shadow(0 0 10px rgba(52, 211, 153, 0.45));
+}
+
+#leader-process-workbench .svg-node-group.is-active[data-node-target="lider"] .node-card-bg {
+  filter: url(#lpCardContactShadow) drop-shadow(0 0 14px var(--accent-glow));
+}
+
+html[data-theme="light"] #leader-process-workbench .lp-card-art-well {
+  fill: rgba(241, 245, 249, 0.95);
+  stroke: rgba(100, 116, 139, 0.35);
+  opacity: 1;
+}
+
+html[data-theme="light"] #leader-process-workbench .svg-node-group.is-active .node-card-bg {
+  filter: url(#lpCardContactShadow) drop-shadow(0 0 8px var(--accent-glow));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #leader-process-workbench .lp-card-art-well {
+    transition: none !important;
+  }
+
+  #leader-process-workbench .svg-node-group.is-active .node-card-bg,
+  #leader-process-workbench .svg-node-group.is-active .lp-card-art-well {
+    filter: url(#lpCardContactShadow);
+  }
+}
+
+@media (max-width: 720px) {
+  /* En móvil priorizar legibilidad: arte permanece, glow más contenido */
+  #leader-process-workbench .svg-node-group.is-active .node-card-bg {
+    filter: url(#lpCardContactShadow) drop-shadow(0 0 6px var(--accent-glow));
+  }
+}
+
+/* ==========================================================================
+   OPEX-P03 piloto ilustración fotoreal/3D estática — solo Personas
+   ========================================================================== */
+
+#leader-process-workbench .lp-card-art-image {
+  pointer-events: none;
+}
+
+#leader-process-workbench .lp-hero-art-panel {
+  display: none;
+  margin: 8px 0 4px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--accent-border);
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(30, 58, 110, 0.35));
+}
+
+#leader-process-workbench[data-viz-node="personas"] .lp-hero-art-panel {
+  display: block;
+}
+
+#leader-process-workbench .lp-hero-art-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 180px;
+  object-fit: contain;
+  object-position: center bottom;
+  background: transparent;
+}
+
+html[data-theme="light"] #leader-process-workbench .lp-hero-art-panel {
+  background: linear-gradient(160deg, #f8fafc, #e2e8f0);
+}

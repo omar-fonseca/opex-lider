@@ -203,8 +203,12 @@ describe('4. Integridad del build estático (dist/) y seguridad Cloudflare (_hea
         if (h.startsWith('http://') || h.startsWith('https://') || h.startsWith('#') || h.startsWith('/_astro/')) {
           continue;
         }
+        const isKnownRoute =
+          EXPECTED_ROUTES.includes(h) || h === '/favicon.svg' || h === '/favicon.ico';
+        const isExistingStaticAsset =
+          h.startsWith('/images/') && fs.existsSync(path.join(DIST_DIR, h.slice(1)));
         assert.ok(
-          EXPECTED_ROUTES.includes(h) || h === '/favicon.svg' || h === '/favicon.ico',
+          isKnownRoute || isExistingStaticAsset,
           `Enlace interno desconocido "${h}" en ${route}`
         );
       }
