@@ -633,3 +633,77 @@ describe('9. Ilustraciones estáticas de la página 03 (OPEX-P03-ART-INTEGRATION
     assert.doesNotMatch(src, /data-viz-node="personas"\] \.lp-hero-art-panel/);
   });
 });
+
+describe('10. Ilustraciones estáticas de la página 04 (OPEX-P04-ART-INTEGRATION-01)', () => {
+  const PAGE04_DIR = 'images/page-04';
+  const PAGE04_COMMIT = [
+    ['pa-actividades-card.webp', '9c5fd201cce6cc31b5f5ea0a197245445149cc934cd2c74af392ca28cadee0b1', 16574],
+    ['pa-actividades.avif', '68887f37a0f590e5357d73cdeca6cf8067c44920baa633dd45774c08887038ac', 20991],
+    ['pa-actividades.webp', 'ffe66136714d9ec747aa423804f016fb34b0ac4916b8211347bbf04c2540b209', 44168],
+    ['pa-entrada-card.webp', 'e7ba25f5efecbfe8caeaf2540353074255fdcc5932f0105be092947f8987184f', 15994],
+    ['pa-entrada.avif', 'd967a11ffe28e2da4e0d1bef7c13165f2102f92948037eb201ad4ef5f750beb3', 20151],
+    ['pa-entrada.webp', '26dd025cd607933f427e5c78bc627be9b150c682877867e6a868b46379e644ee', 42290],
+    ['pa-retroalimentacion-card.webp', 'b1afbb0372437fca59ea8280710dd64b95be30e0f28580d505101b566934649c', 17328],
+    ['pa-retroalimentacion.avif', 'a4f7deefe0a9a13323c3b18138de63a7da6e6063a47432ef8ca857c8a3d45db0', 22049],
+    ['pa-retroalimentacion.webp', '10a5d36aadd720614d0685158cc99c5f5a63aaa2faa5b77c0f39e15c92787f6a', 47062],
+    ['pa-salida-card.webp', '88716234f0e93fd4ab3af921ed0e5c0eb5bb4723219bb8101e6635a5467bc370', 17610],
+    ['pa-salida.avif', 'f6cca4a18dd4a5af0808df8519e72ad32fd49a312c4c2052deb843b31c0c0802', 23673],
+    ['pa-salida.webp', 'bb8f14d2a82402554316fdc2cb671d998c634af1ce1e14fd6084cbd7c02c76c0', 48320],
+    ['pa-transformacion-card.webp', 'd79908479f2c5e4019f64e56ce9b37965c330fbc668624c4b4f652cadb591b95', 16346],
+    ['pa-transformacion.avif', '3b35ef7f94906d961c1967b848f23f48e301baf1b86840fcedc45208e7f071a2', 19923],
+    ['pa-transformacion.webp', '1b56decda0a7c309c55e36bd2b96e2a815bed4f59c154bc3d3da0a5626ddb597', 41992],
+  ];
+
+  function listFiles(dir) {
+    assert.ok(fs.existsSync(dir), `Falta el directorio ${dir}`);
+    return fs.readdirSync(dir).filter((name) => fs.statSync(path.join(dir, name)).isFile()).sort();
+  }
+
+  function assertPage04Tree(dir) {
+    const names = listFiles(dir);
+    const expected = PAGE04_COMMIT.map(([name]) => name).sort();
+    assert.deepEqual(names, expected, `${dir} debe contener exactamente los 15 archivos Commit`);
+    for (const name of names) {
+      assert.equal(name.endsWith('-card.avif'), false, `No debe publicarse ${name}`);
+    }
+    for (const [name, sha, bytes] of PAGE04_COMMIT) {
+      const filePath = path.join(dir, name);
+      const buf = fs.readFileSync(filePath);
+      assert.equal(buf.length, bytes, `Tamaño inesperado de ${name}`);
+      const digest = crypto.createHash('sha256').update(buf).digest('hex');
+      assert.equal(digest, sha, `SHA-256 inesperado de ${name}`);
+    }
+  }
+
+  test('public/images/page-04 contiene exactamente los 15 archivos Commit, con SHA y tamaño', () => {
+    assertPage04Tree(path.join(ROOT_DIR, 'public', PAGE04_DIR));
+  });
+
+  test('dist/images/page-04 repite esos 15 archivos y no publica *-card.avif', () => {
+    assert.ok(fs.existsSync(DIST_DIR), 'El directorio dist/ debe existir (ejecutar npm run build antes)');
+    assertPage04Tree(path.join(DIST_DIR, PAGE04_DIR));
+  });
+
+  test('El flujo usa *-card.webp y el inspector declara picture AVIF + WebP 960×720', () => {
+    const src = fs.readFileSync(
+      path.join(ROOT_DIR, 'src/components/diagrams/ProcessAnatomyFlow.astro'),
+      'utf8'
+    );
+    for (const node of ['entrada', 'actividades', 'transformacion', 'salida', 'retroalimentacion']) {
+      assert.match(src, new RegExp(`href="/images/page-04/pa-${node}-card\\.webp"`));
+      assert.match(src, new RegExp(`pa-\\$\\{key\\}\\.avif`));
+      assert.match(src, new RegExp(`pa-\\$\\{key\\}\\.webp`));
+    }
+    assert.match(src, /<picture>/);
+    assert.match(src, /type="image\/avif"/);
+    assert.match(src, /width="960"/);
+    assert.match(src, /height="720"/);
+    assert.match(src, /id="pa-hero-source"/);
+    assert.match(src, /id="pa-hero-img"/);
+    assert.match(src, /id="paArtHalo"/);
+    assert.doesNotMatch(src, /-card\.avif/);
+    assert.doesNotMatch(src, /loading="lazy"/);
+    assert.doesNotMatch(src, /is:inline/);
+    assert.doesNotMatch(src, /hue-rotate|sepia/);
+  });
+});

@@ -68,6 +68,17 @@
             <stop offset="0%" stop-color="rgba(22, 43, 82, 0.94)" />
             <stop offset="100%" stop-color="rgba(12, 24, 48, 0.94)" />
           </linearGradient>
+          <!-- OPEX-P04-ART-INTEGRATION-01: halo de paleta tras el recorte. No recolorea la foto. -->
+          <radialGradient id="paArtHalo" cx="50%" cy="62%" r="58%">
+            <stop offset="0%" stop-color="var(--accent-glow)" />
+            <stop offset="46%" stop-color="var(--accent-subtle)" />
+            <stop offset="100%" stop-color="var(--accent-subtle)" stop-opacity="0" />
+          </radialGradient>
+          <clipPath id="paClipEntrada"><rect x="48" y="74" width="146" height="108" rx="13" /></clipPath>
+          <clipPath id="paClipActividades"><rect x="232" y="74" width="156" height="108" rx="13" /></clipPath>
+          <clipPath id="paClipTransformacion"><rect x="426" y="74" width="156" height="108" rx="13" /></clipPath>
+          <clipPath id="paClipSalida"><rect x="620" y="74" width="146" height="108" rx="13" /></clipPath>
+          <clipPath id="paClipRetro"><rect x="284" y="256" width="252" height="90" rx="14" /></clipPath>
         </defs>
 
         <g id="pa-camera-group" style="transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 410px 195px;">
@@ -103,51 +114,61 @@
           <!-- ETAPA 1: ENTRADA -->
           <g class="svg-node-group is-active" data-proc-node="entrada" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Etapa 1: Entrada — Pulsa para aproximarte y ampliar">
             <rect class="node-card-bg" x="48" y="74" width="146" height="108" rx="13" fill="url(#paCardGrad)" stroke="var(--accent-strong)" stroke-width="2" />
-            <text x="64" y="99" fill="var(--accent-text)" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">01 · INPUT ↗</text>
-            <text x="64" y="123" fill="#ffffff" font-family="Playfair Display, Georgia, serif" font-size="18.5" font-weight="700">Entrada</text>
-            <text x="64" y="145" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11.5">Material, datos,</text>
-            <text x="64" y="162" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11.5">requerimiento claro</text>
+            <g class="pa-card-art pa-card-art--photo" clip-path="url(#paClipEntrada)" pointer-events="none" aria-hidden="true">
+              <rect class="pa-card-art-plate" x="56" y="78" width="130" height="68" rx="10" fill="#0c1830" />
+              <rect class="pa-card-art-well" x="56" y="78" width="130" height="68" rx="10" fill="url(#paArtHalo)" />
+              <image class="pa-card-art-image" href="/images/page-04/pa-entrada-card.webp" x="69" y="78" width="104" height="68" preserveAspectRatio="xMidYMid meet" />
+            </g>
+            <text class="pa-card-label" x="64" y="160" fill="var(--accent-text)" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.6">01 · INPUT ↗</text>
+            <text class="pa-card-label" x="64" y="174" fill="#ffffff" font-family="Playfair Display, Georgia, serif" font-size="13" font-weight="700">Entrada</text>
           </g>
 
           <!-- ETAPA 2: ACTIVIDADES -->
           <g class="svg-node-group" data-proc-node="actividades" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Etapa 2: Actividades — Pulsa para aproximarte y ampliar">
             <rect class="node-card-bg" x="232" y="74" width="156" height="108" rx="13" fill="url(#paCardGrad)" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1.5" />
-            <text x="248" y="99" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">02 · SECUENCIA ↗</text>
-            <text x="248" y="123" fill="#ffffff" font-family="Playfair Display, Georgia, serif" font-size="18.5" font-weight="700">Actividades</text>
-            <text x="248" y="145" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11.5">Tareas, método</text>
-            <text x="248" y="162" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11.5">y coordinación</text>
+            <g class="pa-card-art pa-card-art--photo" clip-path="url(#paClipActividades)" pointer-events="none" aria-hidden="true">
+              <rect class="pa-card-art-plate" x="246" y="78" width="128" height="68" rx="10" fill="#0c1830" />
+              <rect class="pa-card-art-well" x="246" y="78" width="128" height="68" rx="10" fill="url(#paArtHalo)" />
+              <image class="pa-card-art-image" href="/images/page-04/pa-actividades-card.webp" x="258" y="78" width="104" height="68" preserveAspectRatio="xMidYMid meet" />
+            </g>
+            <text class="pa-card-label" x="248" y="160" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.6">02 · SECUENCIA ↗</text>
+            <text class="pa-card-label" x="248" y="174" fill="#ffffff" font-family="Playfair Display, Georgia, serif" font-size="13" font-weight="700">Actividades</text>
           </g>
 
           <!-- ETAPA 3: TRANSFORMACIÓN -->
           <g class="svg-node-group" data-proc-node="transformacion" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Etapa 3: Transformación — Pulsa para aproximarte y ampliar">
             <rect class="node-card-bg" x="426" y="74" width="156" height="108" rx="13" fill="url(#paCardGrad)" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1.5" />
-            <text x="442" y="99" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">03 · VALOR ↗</text>
-            <text x="442" y="123" fill="#ffffff" font-family="Playfair Display, Georgia, serif" font-size="17.5" font-weight="700">Transformación</text>
-            <text x="442" y="145" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11.5">Cambio físico</text>
-            <text x="442" y="162" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11.5">o informativo real</text>
+            <g class="pa-card-art pa-card-art--photo" clip-path="url(#paClipTransformacion)" pointer-events="none" aria-hidden="true">
+              <rect class="pa-card-art-plate" x="440" y="78" width="128" height="68" rx="10" fill="#0c1830" />
+              <rect class="pa-card-art-well" x="440" y="78" width="128" height="68" rx="10" fill="url(#paArtHalo)" />
+              <image class="pa-card-art-image" href="/images/page-04/pa-transformacion-card.webp" x="452" y="78" width="104" height="68" preserveAspectRatio="xMidYMid meet" />
+            </g>
+            <text class="pa-card-label" x="442" y="160" fill="#93c5fd" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.6">03 · VALOR ↗</text>
+            <text class="pa-card-label" x="442" y="174" fill="#ffffff" font-family="Playfair Display, Georgia, serif" font-size="12.5" font-weight="700">Transformación</text>
           </g>
 
           <!-- ETAPA 4: SALIDA -->
           <g class="svg-node-group" data-proc-node="salida" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Etapa 4: Salida — Pulsa para aproximarte y ampliar">
             <rect class="node-card-bg" x="620" y="74" width="146" height="108" rx="13" fill="url(#paCardGrad)" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1.5" />
-            <text x="636" y="99" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">04 · OUTPUT ↗</text>
-            <text x="636" y="123" fill="#ffffff" font-family="Playfair Display, Georgia, serif" font-size="18.5" font-weight="700">Salida</text>
-            <text x="636" y="145" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11.5">Entrega al cliente</text>
-            <text x="636" y="162" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11.5">interno o externo</text>
+            <g class="pa-card-art pa-card-art--photo" clip-path="url(#paClipSalida)" pointer-events="none" aria-hidden="true">
+              <rect class="pa-card-art-plate" x="628" y="78" width="130" height="68" rx="10" fill="#0c1830" />
+              <rect class="pa-card-art-well" x="628" y="78" width="130" height="68" rx="10" fill="url(#paArtHalo)" />
+              <image class="pa-card-art-image" href="/images/page-04/pa-salida-card.webp" x="641" y="78" width="104" height="68" preserveAspectRatio="xMidYMid meet" />
+            </g>
+            <text class="pa-card-label" x="636" y="160" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.6">04 · OUTPUT ↗</text>
+            <text class="pa-card-label" x="636" y="174" fill="#ffffff" font-family="Playfair Display, Georgia, serif" font-size="13" font-weight="700">Salida</text>
           </g>
 
           <!-- ETAPA 5: RETROALIMENTACIÓN (Bucle inferior) -->
           <g class="svg-node-group" data-proc-node="retroalimentacion" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Etapa 5: Retroalimentación — Pulsa para aproximarte y ampliar">
             <rect class="node-card-bg" x="284" y="256" width="252" height="90" rx="14" fill="rgba(12, 34, 48, 0.95)" stroke="rgba(52, 211, 153, 0.55)" stroke-width="1.8" />
-            <text x="410" y="281" text-anchor="middle" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">
-              05 · APRENDIZAJE Y CONTROL ↺ ↗
-            </text>
-            <text x="410" y="305" text-anchor="middle" fill="#ffffff" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700">
-              Retroalimentación
-            </text>
-            <text x="410" y="326" text-anchor="middle" fill="#cbd5e1" font-family="Manrope, sans-serif" font-size="11.5">
-              Verificación de calidad, tiempo y ajuste en la fuente
-            </text>
+            <rect class="pa-card-art-plate" x="292" y="264" width="236" height="74" rx="10" fill="#0c1830" pointer-events="none" aria-hidden="true" />
+            <g class="pa-card-art pa-card-art--photo" clip-path="url(#paClipRetro)" pointer-events="none" aria-hidden="true">
+              <rect class="pa-card-art-well" x="296" y="270" width="92" height="62" rx="8" fill="url(#paArtHalo)" />
+              <image class="pa-card-art-image" href="/images/page-04/pa-retroalimentacion-card.webp" x="298" y="272" width="88" height="58" preserveAspectRatio="xMidYMid meet" />
+            </g>
+            <text class="pa-card-label" x="396" y="288" fill="#6ee7b7" font-family="DM Sans, sans-serif" font-size="6.6" font-weight="700" letter-spacing="0.15">05 · APRENDIZAJE Y CONTROL ↺ ↗</text>
+            <text class="pa-card-label" x="396" y="308" fill="#ffffff" font-family="Playfair Display, Georgia, serif" font-size="12.5" font-weight="700">Retroalimentación</text>
           </g>
         </g>
       </svg>
@@ -183,6 +204,20 @@
             <span class="expanded-magnified-label">REPRESENTACIÓN AMPLIADA DE LA ETAPA Y SENTIDO DEL FLUJO</span>
             <span class="status-badge is-ok" id="pa-magnified-badge">01 · Input del proceso</span>
           </div>
+
+          <figure class="pa-hero-art-panel" id="pa-hero-art" aria-label="Operario con overol azul marino y casco blanco junto a una estación de entrada isométrica, con tarima de cajas, máquina y banda transportadora sobre una plataforma de borde luminoso.">
+            <picture>
+              <source id="pa-hero-source" type="image/avif" srcset="/images/page-04/pa-entrada.avif" />
+              <img
+                id="pa-hero-img"
+                src="/images/page-04/pa-entrada.webp"
+                width="960"
+                height="720"
+                alt="Operario con overol azul marino y casco blanco junto a una estación de entrada isométrica, con tarima de cajas, máquina y banda transportadora sobre una plataforma de borde luminoso."
+                decoding="async"
+              />
+            </picture>
+          </figure>
 
           <div class="lp-micro-diagram-row">
             <svg class="lp-micro-svg" id="pa-micro-svg" viewBox="0 0 600 66" aria-hidden="true">
@@ -384,6 +419,47 @@
     };
 
     const order = ['entrada', 'actividades', 'transformacion', 'salida', 'retroalimentacion'];
+
+    const HERO_ALT: Record<string, string> = {
+      entrada:
+        'Operario con overol azul marino y casco blanco junto a una estación de entrada isométrica, con tarima de cajas, máquina y banda transportadora sobre una plataforma de borde luminoso.',
+      actividades:
+        'Dos operarios con overoles azul marino y cascos blancos ante un banco de herramientas y un brazo robótico, con un panel de tareas, sobre una plataforma isométrica.',
+      transformacion:
+        'Operario con overol azul marino y casco blanco frente a una máquina que convierte un bloque oscuro en un módulo de núcleo verde, sobre una plataforma isométrica.',
+      salida:
+        'Operario y supervisor intercambian un módulo terminado frente a estaciones de salida con indicadores verdes, sobre una plataforma isométrica.',
+      retroalimentacion:
+        'Operario con overol azul marino y casco blanco consulta un panel holográfico junto a una estación de inspección con flecha de retorno, sobre una plataforma isométrica.',
+    };
+
+    function syncHeroArt(key: string) {
+      const alt = HERO_ALT[key];
+      if (!alt) return;
+      const source = document.getElementById('pa-hero-source') as HTMLSourceElement | null;
+      const img = document.getElementById('pa-hero-img') as HTMLImageElement | null;
+      const figure = document.getElementById('pa-hero-art');
+      if (source) source.srcset = `/images/page-04/pa-${key}.avif`;
+      if (img) {
+        img.src = `/images/page-04/pa-${key}.webp`;
+        img.alt = alt;
+      }
+      if (figure) figure.setAttribute('aria-label', alt);
+    }
+
+    function preloadHeroArt() {
+      for (const key of order) {
+        const webp = new Image();
+        webp.decoding = 'async';
+        webp.src = `/images/page-04/pa-${key}.webp`;
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.type = 'image/avif';
+        link.href = `/images/page-04/pa-${key}.avif`;
+        document.head.appendChild(link);
+      }
+    }
     let idx = 0;
     let isExpanded = false;
     let lastOriginNode: HTMLElement | SVGElement | null = null;
@@ -496,6 +572,7 @@
       if (subPrev) subPrev.textContent = data.subDiagram.prev;
       if (subItems) subItems.textContent = data.subDiagram.items;
       if (subNext) subNext.textContent = data.subDiagram.next;
+      syncHeroArt(key);
       if (sequenceBtn) {
         sequenceBtn.innerHTML = `<span aria-hidden="true">▶</span> Recorrer flujo (${found + 1}/5)`;
       }
@@ -594,8 +671,81 @@
         closeStage();
       }
     });
+
+    syncHeroArt('entrada');
+    preloadHeroArt();
   }
 
   initProcessAnatomyFlow();
   document.addEventListener('astro:page-load', initProcessAnatomyFlow);
 </script>
+
+<style is:global>
+  /* OPEX-P04-ART-INTEGRATION-01 — stills estáticos. El halo sigue la paleta; la foto no. */
+  #process-anatomy-workbench .pa-card-art-image {
+    pointer-events: none;
+    filter: none;
+  }
+
+  #process-anatomy-workbench .pa-card-art--photo .pa-card-art-well {
+    fill: url(#paArtHalo);
+    opacity: 0.95;
+  }
+
+  #process-anatomy-workbench .svg-node-group.is-active .pa-card-art--photo .pa-card-art-well {
+    opacity: 1;
+  }
+
+  html[data-theme="light"] #process-anatomy-workbench .svg-node-group.is-active:not([data-proc-node="retroalimentacion"]) .pa-card-label {
+    fill: var(--text-primary);
+  }
+
+  #process-anatomy-workbench .pa-hero-art-panel {
+    display: block;
+    margin: 8px 0 4px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--accent-border);
+    background: radial-gradient(
+      ellipse at 50% 62%,
+      var(--accent-glow) 0%,
+      var(--accent-subtle) 46%,
+      transparent 74%
+    );
+    aspect-ratio: 960 / 720;
+    max-height: 260px;
+  }
+
+  #process-anatomy-workbench .pa-hero-art-panel picture {
+    display: block;
+    height: 100%;
+  }
+
+  #process-anatomy-workbench .pa-hero-art-panel img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 260px;
+    aspect-ratio: 960 / 720;
+    object-fit: contain;
+    object-position: center;
+    background: transparent;
+    filter: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #process-anatomy-workbench .pa-card-art-well,
+    #process-anatomy-workbench .pa-card-art-image,
+    #process-anatomy-workbench .pa-hero-art-panel,
+    #process-anatomy-workbench .pa-hero-art-panel img {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  @media (max-width: 720px) {
+    #process-anatomy-workbench .svg-node-group.is-active .node-card-bg {
+      filter: drop-shadow(0 0 6px var(--accent-glow));
+    }
+  }
+</style>
