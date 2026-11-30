@@ -118,3 +118,19 @@ Controles de la página 04, ejecutados en el navegador contra el preview: las ci
 La integración de la página 04 está lista para la revisión visual de Omar.
 
 No se marca el pliego completo como aprobado por el fallo preexistente de Playwright en la página 02. La skill pide documentarlo y no corregirlo aquí. Dictamen de este cambio: listo para revisión visual. La palabra única, con esa salvedad, es **CORREGIR** solo si el orquestador exige el suite Playwright en verde; el arte de la 04 no requiere corrección por ese fallo.
+
+## Corrección (veredicto CORREGIR)
+
+Sobre `ca23f55`. La spec `/workspace/opex/spec/LAUNCH-P04-FINAL.md` no estaba en el disco. Se usaron las medidas aprobadas.
+
+- `viewBox` `0 0 820 440`. Tarjetas superiores y=74 h=162: Entrada x=46 w=158, Actividades x=228 w=168, Transformación x=420 w=172, Salida x=616 w=158. Retroalimentación x=260 y=268 w=300 h=158.
+- Las cinco caras recuperan el rótulo, el título y las dos líneas grises. Retroalimentación parte «Verificación de calidad, tiempo» / «y ajuste en la fuente».
+- Pozo `.pa-card-art-well` 108×64 en y=166 en las cuatro superiores, centrado. En Retro, y=358 (4 unidades bajo el subtítulo, que acaba en y=353.6). Imagen 104×68 recortada dentro del pozo. `getBBox` no reporta desborde ni solape.
+- Conectores en y=155. Bucle `M 695 236 L 695 418 Q 695 430 675 430 L 145 430 Q 125 430 125 418 L 125 236`. Queda bajo Retro (la tarjeta acaba en y=426; el trazo del bucle empieza hacia y=429). Dentro del viewBox.
+- «Desde: 03 · Transformación» pasa a dos líneas dentro de su caja de 132. La misma regla parte los rótulos laterales de más de 20 caracteres que contienen «·». Medido en Salida: el texto cabe (x=34.21–109.79; caja 6–138).
+- Inspector en claro: fondo `var(--panel-bg)` = `rgb(234, 239, 246)`, opaco. No se editó ninguna variable `--accent` ni `--accent-glow`. En oscuro el fondo sigue `rgba(12, 24, 46, 0.97)`.
+- Panel de imagen 599×449, relación 1.333, en P04 y en P03 Decisiones, a 1280. Se quitó el `max-height: 260px` que lo dejaba cerca de 2,3:1.
+- Por debajo de 820 px el lienzo compartido se ocultaba al abrir la ficha. Solo en esta página el mapa permanece visible, para que la captura a 390 muestre el flujo y el inspector. El resto de páginas no cambia esa regla.
+- Los 15 binarios de `public/images/page-04/` no se modificaron. `presentationEngine` no entra. No hay referencia a KORE.
+
+Playwright de esta corrección: 24 passed, 1 failed. El fallo sigue siendo la prueba 7 de la página 02, `labelsFramed`, línea 275. `npm test`: 29 passed.

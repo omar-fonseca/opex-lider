@@ -537,7 +537,7 @@ html[data-theme="light"] .expandable-scrim {
 }
 
 html[data-theme="light"] .expanded-editorial-card {
-  background: rgba(248, 251, 255, 0.98);
+  background: var(--panel-bg);
   border-color: var(--accent);
   box-shadow: 0 24px 60px rgba(15, 28, 52, 0.26), 0 0 0 1px var(--accent-border);
 }
@@ -1426,10 +1426,31 @@ html[data-theme="light"] .system-expanded-dialog {
    ========================================================================== */
 
 html[data-theme="light"] .expanded-editorial-card {
-  background: var(--surface-card, #ffffff);
+  /* --surface-card es translúcido; --panel-bg ya es sólido (#eaeff6) y no es un acento. */
+  background: var(--panel-bg);
   color: var(--text-primary, #0b1324);
   border-color: var(--accent-border);
   box-shadow: 0 24px 60px rgba(15, 28, 52, 0.18), 0 0 0 1px var(--line);
+}
+
+/* Panel del inspector en 4:3. El max-height de 260px lo aplastaba a ~2,3:1. */
+#leader-process-workbench .lp-hero-art-panel,
+#process-anatomy-workbench .pa-hero-art-panel {
+  width: min(100%, 640px);
+  max-height: none !important;
+  height: auto;
+  aspect-ratio: 960 / 720;
+}
+
+#leader-process-workbench .lp-hero-art-panel picture,
+#process-anatomy-workbench .pa-hero-art-panel picture,
+#leader-process-workbench .lp-hero-art-panel img,
+#process-anatomy-workbench .pa-hero-art-panel img {
+  width: 100%;
+  max-height: none !important;
+  height: auto;
+  aspect-ratio: 960 / 720;
+  object-fit: contain;
 }
 
 html[data-theme="light"] .inspector-tag {
