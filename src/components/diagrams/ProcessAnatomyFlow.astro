@@ -897,13 +897,20 @@
     let presentationAnchor: Comment | null = null;
 
     function parkPresentationOnBody() {
-      if (!root.parentNode || root.parentNode === document.body) return;
-      presentationAnchor = document.createComment('pa-presentation-anchor');
-      root.parentNode.insertBefore(presentationAnchor, root);
-      document.body.appendChild(root);
+      const shell = document.getElementById('app-shell');
+      if (root.parentNode && root.parentNode !== document.body) {
+        presentationAnchor = document.createComment('pa-presentation-anchor');
+        root.parentNode.insertBefore(presentationAnchor, root);
+        document.body.appendChild(root);
+      }
+      shell?.setAttribute('inert', '');
+      shell?.setAttribute('aria-hidden', 'true');
     }
 
     function restorePresentationPlace() {
+      const shell = document.getElementById('app-shell');
+      shell?.removeAttribute('inert');
+      shell?.removeAttribute('aria-hidden');
       if (!presentationAnchor?.parentNode) return;
       presentationAnchor.parentNode.insertBefore(root, presentationAnchor);
       presentationAnchor.remove();
@@ -1014,6 +1021,36 @@
 </script>
 
 <style is:global>
+  /*
+    .page-stage conserva transform por animation-fill-mode: forwards (pageReveal).
+    Ese transform crea el bloque de contención de position:fixed, así que el
+    overlay de P04 quedaba desplazado bajo el header y el índice. P01 y P02
+    anulan ese transform mientras la presentación está activa.
+  */
+  html[data-presentation-active="true"] .page-stage {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  html[data-presentation-active="true"] .book-nav,
+  html[data-presentation-active="true"] .reader-topbar,
+  html[data-presentation-active="true"] .reader-footer {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  #process-anatomy-workbench[data-presentation-mode="true"] {
+    z-index: 10000 !important;
+    background-color: var(--ink) !important;
+    background-image: none !important;
+  }
+
+  #process-anatomy-workbench[data-presentation-mode="true"] .interactive-svg {
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 220px);
+  }
+
   /* OPEX-P04-ART-INTEGRATION-01 — stills estáticos. El halo sigue la paleta; la foto no. */
   #process-anatomy-workbench .pa-card-art-image {
     pointer-events: none;
