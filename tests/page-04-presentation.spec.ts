@@ -112,10 +112,54 @@ test.describe('Página 04 — modo presentación', () => {
       await page.goto('/anatomia-proceso/');
       await page.locator('#pa-present-btn').click();
       await waitForPresentationSettled(page);
+      await expect(page.locator('#pa-main-svg')).toHaveAttribute('preserveAspectRatio', 'xMidYMid meet');
       await expectOverlayOwns(page, '#pa-main-svg');
-      await expectOverlayOwns(page, '#pa-pres-img');
       await expectOverlayOwns(page, '#pa-pres-header');
+      await page.locator('#pa-pres-img').evaluate((img: HTMLImageElement) => {
+        const box = img.getBoundingClientRect();
+        const fullyVisible =
+          box.top >= -1 &&
+          box.left >= -1 &&
+          box.bottom <= window.innerHeight + 1 &&
+          box.right <= window.innerWidth + 1;
+        if (!fullyVisible) img.scrollIntoView({ block: 'start', inline: 'nearest' });
+      });
+      await expectOverlayOwns(page, '#pa-pres-img');
       await expectFullTeleprompterPhoto(page);
+      const fit = await page.evaluate(() => {
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const svg = document.getElementById('pa-main-svg')!.getBoundingClientRect();
+        const salida = document.querySelector('[data-proc-node="salida"]')!.getBoundingClientRect();
+        const wrap = document.querySelector('#process-anatomy-workbench .expandable-canvas-wrap')!.getBoundingClientRect();
+        const inside = (edge: number, limit: number) => edge <= limit + 1;
+        return {
+          svgRight: inside(svg.right, wrap.right) && inside(svg.right, viewportWidth) && svg.left >= -1,
+          salidaRight: inside(salida.right, svg.right) && inside(salida.right, wrap.right) && inside(salida.right, viewportWidth),
+          svgWidth: svg.width,
+          salidaRightPx: salida.right,
+          wrapRight: wrap.right,
+          viewportWidth,
+          viewportHeight,
+        };
+      });
+      expect(fit.svgRight).toBe(true);
+      expect(fit.salidaRight).toBe(true);
+      if (viewport.width >= 1000) {
+        const copy = await page.evaluate(() => {
+          const viewportHeight = window.innerHeight;
+          const title = document.getElementById('pa-pres-title')!.getBoundingClientRect();
+          const summary = document.getElementById('pa-pres-summary')!.getBoundingClientRect();
+          const panel = document.getElementById('pa-pres-teleprompter')!.getBoundingClientRect();
+          const inside = (box: DOMRect) =>
+            box.top >= panel.top - 1 &&
+            box.bottom <= Math.min(panel.bottom, viewportHeight) + 1 &&
+            box.height > 8;
+          return { title: inside(title), summary: inside(summary) };
+        });
+        expect(copy.title).toBe(true);
+        expect(copy.summary).toBe(true);
+      }
       const shellHit = await page.evaluate(() => {
         const shell = document.getElementById('app-shell');
         return shell?.getAttribute('aria-hidden') === 'true' && shell.hasAttribute('inert');
