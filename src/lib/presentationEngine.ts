@@ -6,7 +6,7 @@
  * - Modo Vista General (Overview) del sistema completo.
  * - Autoplay / Pausa con cadencia temporal regulable.
  * - Solicitud y salida de Fullscreen API con fallback automático.
- * - Aislamiento de atajos de teclado y trampa de foco accesible.
+ * - Aislamiento de atajos de teclado (flechas, AvPág, RePág y control remoto) y trampa de foco accesible.
  * - Restauración exacta de foco, scroll y estado visual anterior.
  * - Respeto estricto a prefers-reduced-motion.
  */
@@ -191,8 +191,24 @@ export function createPresentationController(options: PresentationEngineOptions)
     onSceneChange(null, currentIndex, true);
   }
 
+  function isTypingTarget(target: EventTarget | null): boolean {
+    const tag = ((target as HTMLElement | null)?.tagName || '').toLowerCase();
+    return tag === 'input' || tag === 'textarea' || tag === 'select';
+  }
+
+  function isNextKey(e: KeyboardEvent): boolean {
+    return e.key === ' ' || e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown'
+      || e.code === 'PageDown' || e.key === 'MediaTrackNext';
+  }
+
+  function isPrevKey(e: KeyboardEvent): boolean {
+    return e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp'
+      || e.code === 'PageUp' || e.key === 'MediaTrackPrevious';
+  }
+
   function handleKeydown(e: KeyboardEvent): void {
     if (!isPresented) return;
+    if (isTypingTarget(e.target)) return;
 
     // Tecla Escape: salir de presentación
     if (e.key === 'Escape') {
@@ -202,19 +218,15 @@ export function createPresentationController(options: PresentationEngineOptions)
       return;
     }
 
-    // Tecla Espacio o Flecha Derecha / PageDown: avanzar escena
-    if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'PageDown') {
-      const activeTag = (document.activeElement?.tagName || '').toLowerCase();
-      if (activeTag !== 'input' && activeTag !== 'textarea') {
-        e.preventDefault();
-        e.stopPropagation();
-        next(true);
-      }
+    // Flechas, AvPág/RePág y avance de control remoto
+    if (isNextKey(e)) {
+      e.preventDefault();
+      e.stopPropagation();
+      next(true);
       return;
     }
 
-    // Flecha Izquierda / PageUp: retroceder escena
-    if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+    if (isPrevKey(e)) {
       e.preventDefault();
       e.stopPropagation();
       prev(true);

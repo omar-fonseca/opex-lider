@@ -56,6 +56,16 @@
   --status-amber-glow: rgba(245, 158, 11, 0.22);
   --status-red: #ef4444;
   --status-red-glow: rgba(239, 68, 68, 0.22);
+
+  /* --- 5. Escala tipográfica fluida (390–3840). No redefine colores de paleta. --- */
+  --type-body: clamp(16px, 0.28vw + 15px, 22px);
+  --type-lead: clamp(17px, 0.45vw + 15px, 28px);
+  --type-h1: clamp(32px, 2.2vw + 18px, 72px);
+  --type-h3: clamp(18px, 0.35vw + 16px, 28px);
+  --type-pres-title: clamp(24px, min(2.2vw, 3.6dvh), 56px);
+  --type-pres-body: clamp(18px, min(1.35vw, 2.35dvh), 36px);
+  --touch-min: 44px;
+  --pres-hero-max: 900px;
 }
 
 /* --- Paletas de Acento en Modo Oscuro (data-accent) --- */
@@ -899,6 +909,19 @@ html[data-nav-collapsed="true"] .reader {
   flex: 1;
   opacity: 1;
   animation: pageReveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* pageReveal forwards deja transform y atrapa position:fixed. */
+html[data-presentation-active="true"] .page-stage {
+  animation: none !important;
+  transform: none !important;
+}
+
+html[data-presentation-active="true"] .book-nav,
+html[data-presentation-active="true"] .reader-topbar,
+html[data-presentation-active="true"] .reader-footer {
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 @keyframes pageReveal {
@@ -3353,5 +3376,61 @@ blockquote.editorial-quote p {
   .footer-btn {
     padding: 8px 8px;
     min-width: 0;
+  }
+}
+
+/* OPEX-GOV-MOBILE-01: columna única y áreas táctiles en 390 px. */
+@media (max-width: 480px) {
+  .editorial-copy-grid,
+  .practical-example,
+  .system-synthesis,
+  .cover-page,
+  .cover-bottom-bar,
+  .cover-reading-guide {
+    grid-template-columns: 1fr;
+  }
+
+  .reader-topbar {
+    height: auto;
+    min-height: 56px;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .tool-button,
+  .sidebar-toggle-button,
+  .nav-collapse-btn,
+  .footer-btn,
+  .primary-action {
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+  }
+
+  .lead,
+  .reading-block p {
+    font-size: var(--type-body);
+  }
+
+  .reading-block h3 {
+    font-size: var(--type-h3);
+  }
+}
+
+@media (min-width: 1920px) {
+  .editorial-heading h1 {
+    font-size: var(--type-h1);
+  }
+
+  .lead {
+    font-size: var(--type-lead);
+    max-width: 68ch;
+  }
+
+  .reading-block h3 {
+    font-size: var(--type-h3);
+  }
+
+  .reading-block p {
+    font-size: var(--type-body);
   }
 }
