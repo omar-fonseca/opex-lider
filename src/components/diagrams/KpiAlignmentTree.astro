@@ -94,20 +94,27 @@
             <span class="kpi-slider-value-pill" id="slider-counter-display">183 / 200</span>
           </div>
           <div class="kpi-slider-controls">
-            <input
-              type="range"
-              id="otif-compliant-slider"
-              class="kpi-slider-input"
-              min="140"
-              max="200"
-              step="1"
-              value="183"
-              aria-label="Ajustar cantidad de pedidos conformes"
-              aria-valuemin="140"
-              aria-valuemax="200"
-              aria-valuenow="183"
-              aria-valuetext="183 pedidos conformes de 200 (91,5% OTIF)"
-            />
+            <div
+              class="kpi-slider-rail"
+              id="kpi-slider-rail"
+              style="--kpi-red-end: 73.3333%; --kpi-amber-end: 86.6667%;"
+            >
+              <div class="kpi-slider-zones" aria-hidden="true"></div>
+              <input
+                type="range"
+                id="otif-compliant-slider"
+                class="kpi-slider-input"
+                min="140"
+                max="200"
+                step="1"
+                value="183"
+                aria-label="Ajustar cantidad de pedidos conformes"
+                aria-valuemin="140"
+                aria-valuemax="200"
+                aria-valuenow="183"
+                aria-valuetext="183 pedidos conformes de 200 (91,5% OTIF)"
+              />
+            </div>
             <div class="kpi-slider-presets">
               <button type="button" class="kpi-preset-pill is-active" id="preset-initial" title="Fijar en el resultado inicial semanal (183 conformes, 91,5%)">
                 Inicial (183)
@@ -123,6 +130,35 @@
         </div>
 
       </div>
+
+      <section class="kpi-gemba" id="kpi-gemba" aria-label="Impacto y acción en el Gemba">
+        <p class="kpi-gemba-status" id="kpi-gemba-status" aria-live="polite">
+          Zona crítica. Menos de 92 % · menos de 184 de 200 pedidos.
+        </p>
+        <article class="kpi-gemba-card" id="kpi-gemba-card" data-zone="critica">
+          <figure class="kpi-gemba-well">
+            <picture>
+              <source id="kpi-gemba-avif" type="image/avif" srcset="/images/page-08/kpi-zona-critica.avif" />
+              <img
+                id="kpi-gemba-img"
+                src="/images/page-08/kpi-zona-critica.webp"
+                width="1200"
+                height="900"
+                alt="Operario junto a un camión y varias cajas, con iconos rojos de alerta, reloj y una gráfica que cae, sobre una plataforma azul noche."
+                decoding="async"
+              />
+            </picture>
+          </figure>
+          <div class="kpi-gemba-copy">
+            <span class="kpi-gemba-badge" id="kpi-gemba-badge">Zona crítica</span>
+            <h3>Impacto y acción en el Gemba</h3>
+            <p class="kpi-gemba-kicker">Efecto operacional</p>
+            <p id="kpi-gemba-effect">Con menos de 184 pedidos conformes el OTIF queda bajo 92 %. La entrega completa y a tiempo no se sostiene.</p>
+            <p class="kpi-gemba-kicker">Acción en el Gemba</p>
+            <p id="kpi-gemba-action">Baja al Gemba y contiene los pedidos desviados. El número rojo no se corrige desde la planilla.</p>
+          </div>
+        </article>
+      </section>
 
       <!-- 2. Píldoras de Navegación de Nodos del Árbol (01 al 05) -->
       <div class="stage-selector-bar kpi-node-pills-bar" role="tablist" aria-label="Niveles del árbol de medición KPI">
@@ -628,19 +664,87 @@
     gap: 6px;
   }
 
-  .kpi-slider-input {
-    width: 100%;
-    height: 7px;
-    border-radius: 4px;
-    background: rgba(148, 163, 184, 0.25);
-    outline: none;
-    cursor: pointer;
-    accent-color: var(--accent-strong, #38bdf8);
+  .kpi-slider-rail {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
   }
 
-  html[data-theme="light"] .kpi-slider-input {
-    background: #cbd5e1;
-    accent-color: var(--accent-strong, #0284c7);
+  .kpi-slider-zones {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 10px;
+    border-radius: 999px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      var(--status-red) 0 var(--kpi-red-end),
+      var(--status-amber) var(--kpi-red-end) var(--kpi-amber-end),
+      var(--status-green) var(--kpi-amber-end) 100%
+    );
+    box-shadow: 0 0 12px var(--status-red-glow), 0 0 16px var(--status-amber-glow);
+    overflow: hidden;
+  }
+
+  .kpi-slider-zones::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 46%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
+  }
+
+  .kpi-slider-input {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+    accent-color: transparent;
+  }
+
+  .kpi-slider-input:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+
+  .kpi-slider-input::-webkit-slider-runnable-track {
+    height: 10px;
+    background: transparent;
+    border: 0;
+  }
+
+  .kpi-slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: #f8fafc;
+    border: 2px solid #0f172a;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.75);
+  }
+
+  .kpi-slider-input::-moz-range-track {
+    height: 10px;
+    background: transparent;
+    border: 0;
+  }
+
+  .kpi-slider-input::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #0f172a;
+    border-radius: 50%;
+    background: #f8fafc;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.75);
   }
 
   .kpi-slider-presets {
@@ -650,9 +754,10 @@
 
   .kpi-preset-pill {
     flex: 1;
+    min-height: 48px;
     font-size: 0.68rem;
     font-weight: 700;
-    padding: 3px 6px;
+    padding: 6px 8px;
     border-radius: 5px;
     background: var(--surface-card, #0f172a);
     border: 1px solid var(--line, #334155);
@@ -960,11 +1065,140 @@
     }
   }
 
+  .kpi-gemba {
+    width: min(100% - 32px, 1100px);
+    margin: 16px auto 8px;
+  }
+
+  .kpi-gemba-status {
+    margin: 0 0 10px;
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: var(--type-body);
+    line-height: 1.45;
+  }
+
+  .kpi-gemba-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 16px;
+    align-items: center;
+    min-width: 0;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--status-red);
+    box-shadow: 0 0 0 1px var(--status-red);
+    background: var(--card-bg);
+  }
+
+  .kpi-gemba-card[data-zone="alerta"] {
+    border-color: var(--status-amber);
+    box-shadow: 0 0 0 1px var(--status-amber);
+  }
+
+  .kpi-gemba-card[data-zone="meta"] {
+    border-color: var(--status-green);
+    box-shadow: 0 0 0 1px var(--status-green);
+  }
+
+  .kpi-gemba-well {
+    margin: 0;
+    min-width: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--accent-border);
+    background: #10182b;
+    aspect-ratio: 1200 / 900;
+    max-width: var(--pres-hero-max);
+  }
+
+  .kpi-gemba-well picture,
+  .kpi-gemba-well img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #10182b;
+  }
+
+  .kpi-gemba-copy {
+    min-width: 0;
+  }
+
+  .kpi-gemba-copy h3 {
+    margin: 8px 0;
+    color: var(--text-primary);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(22px, 2vw, 32px);
+    line-height: 1.15;
+  }
+
+  .kpi-gemba-kicker,
+  .kpi-gemba-copy p {
+    margin: 0 0 8px;
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: var(--type-body);
+    line-height: 1.45;
+  }
+
+  .kpi-gemba-kicker {
+    margin-top: 8px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .kpi-gemba-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--status-red);
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .kpi-gemba-card[data-zone="alerta"] .kpi-gemba-badge {
+    border-color: var(--status-amber);
+  }
+
+  .kpi-gemba-card[data-zone="meta"] .kpi-gemba-badge {
+    border-color: var(--status-green);
+  }
+
+  @media (max-width: 800px) {
+    .kpi-gemba {
+      width: min(100% - 28px, 1100px);
+      margin-inline: 14px;
+    }
+    .kpi-gemba-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .kpi-gemba-well {
+      aspect-ratio: auto;
+      height: 210px;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .svg-node-group,
     .kpi-prog-fill,
     .kpi-action-btn,
-    .kpi-preset-pill {
+    .kpi-preset-pill,
+    .kpi-slider-zones,
+    .kpi-gemba-card,
+    .kpi-gemba-well img {
       transition: none !important;
       animation: none !important;
     }
@@ -979,6 +1213,7 @@
     INITIAL_COMPLIANT_ORDERS,
     calculateOtif,
   } from '../../lib/otifEngine';
+  import { getKpiZone, getSliderZoneStops } from '../../lib/kpiZones';
 
   function initKpiAlignmentTree() {
     const root = document.getElementById('kpi-tree-workbench');
@@ -995,6 +1230,15 @@
 
     // Control deslizante y presets
     const slider = document.getElementById('otif-compliant-slider') as HTMLInputElement | null;
+    const sliderRail = document.getElementById('kpi-slider-rail');
+    const gembaCard = document.getElementById('kpi-gemba-card');
+    const gembaStatus = document.getElementById('kpi-gemba-status');
+    const gembaBadge = document.getElementById('kpi-gemba-badge');
+    const gembaEffect = document.getElementById('kpi-gemba-effect');
+    const gembaAction = document.getElementById('kpi-gemba-action');
+    const gembaImg = document.getElementById('kpi-gemba-img') as HTMLImageElement | null;
+    const gembaAvif = document.getElementById('kpi-gemba-avif') as HTMLSourceElement | null;
+    let shownZone = 'critica';
     const sliderCounterDisplay = document.getElementById('slider-counter-display');
     const presetInitial = document.getElementById('preset-initial');
     const presetTarget = document.getElementById('preset-target');
@@ -1185,6 +1429,21 @@
       if (exEl && activeKey === 'resultado') {
         exEl.textContent = `Semana simulada: ${data.formattedOtif} (${data.compliantOrders} de 200 pedidos conformes). Brecha de ${data.formattedGap} (${data.additionalOrdersNeeded === 0 ? 'meta cumplida' : 'faltan ' + data.additionalOrdersNeeded + ' pedidos conformes'}).`;
       }
+
+      const zone = getKpiZone(data.compliantOrders);
+      if (gembaCard) gembaCard.setAttribute('data-zone', zone.id);
+      if (gembaBadge) gembaBadge.textContent = zone.label;
+      if (gembaEffect) gembaEffect.textContent = zone.effect;
+      if (gembaAction) gembaAction.textContent = zone.action;
+      if (gembaImg) {
+        gembaImg.src = zone.webp;
+        gembaImg.alt = zone.alt;
+      }
+      if (gembaAvif) gembaAvif.srcset = zone.avif;
+      if (gembaStatus && zone.id !== shownZone) {
+        gembaStatus.textContent = `${zone.label}. ${zone.rangeLabel}.`;
+        shownZone = zone.id;
+      }
     }
 
     // =========================================================================
@@ -1373,6 +1632,12 @@
       if (slider) updateSimulation(Number(slider.value));
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    if (slider && sliderRail) {
+      const stops = getSliderZoneStops(Number(slider.min), Number(slider.max));
+      sliderRail.style.setProperty('--kpi-red-end', `${stops.redEnd}%`);
+      sliderRail.style.setProperty('--kpi-amber-end', `${stops.amberEnd}%`);
+    }
 
     // Render inicial
     updateSimulation(INITIAL_COMPLIANT_ORDERS);

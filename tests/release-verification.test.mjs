@@ -994,3 +994,77 @@ describe('15. Ilustraciones de la página 07 (OL-16)', () => {
     assert.doesNotMatch(src, /is:inline/);
   });
 });
+
+describe('16. Ilustraciones de la página 08 (OL-17)', () => {
+  const PAGE08_DIR = 'images/page-08';
+  const PAGE08_COMMIT = [
+    ['kpi-zona-alerta.avif', '04799300d15f9d84d1cee53363c8e5c5a4f11dfc2ab155747dd357c0fe97fe27', 37476],
+    ['kpi-zona-alerta.webp', 'a2f451542c5b10cb1e1d4252c64f7666c4a5ef30b9e11d8c47b2caab980ea15c', 47440],
+    ['kpi-zona-critica.avif', '0c68fb045a35791783df289e2d3989c8b20c246f40ce959399b39d6770a5746a', 37800],
+    ['kpi-zona-critica.webp', 'defe75bb79b02f487ebd9d49973087d487b51cc8b3aa119de04a32c79ca3ba93', 48470],
+    ['kpi-zona-meta.avif', '3270f853b8dcf71fb9a59ea941b8ef5e1bd0c7601be80550bd424678fde6b323', 39056],
+    ['kpi-zona-meta.webp', 'f4473ff93e158aa876a179bee755f2fca3a2cd4d9ac8c1225437fe0d27fe439e', 52330],
+  ];
+
+  function listFiles(dir) {
+    assert.ok(fs.existsSync(dir), `Falta el directorio ${dir}`);
+    return fs.readdirSync(dir).filter((name) => fs.statSync(path.join(dir, name)).isFile()).sort();
+  }
+
+  function assertPage08Tree(dir) {
+    const names = listFiles(dir);
+    assert.deepEqual(names, PAGE08_COMMIT.map(([name]) => name).sort());
+    const digests = PAGE08_COMMIT.map(([, sha]) => sha);
+    assert.equal(new Set(digests).size, digests.length, 'Los SHA de P08 deben ser únicos entre sí');
+    for (const [name, sha, bytes] of PAGE08_COMMIT) {
+      const buf = fs.readFileSync(path.join(dir, name));
+      assert.equal(buf.length, bytes, `Tamaño inesperado de ${name}`);
+      assert.equal(crypto.createHash('sha256').update(buf).digest('hex'), sha);
+    }
+  }
+
+  test('public/images/page-08 contiene 6 archivos con SHA único frente al resto', () => {
+    assertPage08Tree(path.join(ROOT_DIR, 'public', PAGE08_DIR));
+    const own = new Set(PAGE08_COMMIT.map(([, sha]) => sha));
+    const imagesRoot = path.join(ROOT_DIR, 'public', 'images');
+    for (const dir of fs.readdirSync(imagesRoot)) {
+      const abs = path.join(imagesRoot, dir);
+      if (!fs.statSync(abs).isDirectory() || dir === 'page-08') continue;
+      for (const name of fs.readdirSync(abs)) {
+        const filePath = path.join(abs, name);
+        if (!fs.statSync(filePath).isFile()) continue;
+        const digest = crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+        assert.equal(own.has(digest), false, `El SHA de ${dir}/${name} choca con P08`);
+      }
+    }
+  });
+
+  test('dist/images/page-08 repite esos 6 archivos', () => {
+    assert.ok(fs.existsSync(DIST_DIR));
+    assertPage08Tree(path.join(DIST_DIR, PAGE08_DIR));
+  });
+
+  test('El árbol conserva la base 200/183/192 y declara las tres escenas', () => {
+    const src = fs.readFileSync(
+      path.join(ROOT_DIR, 'src/components/diagrams/KpiAlignmentTree.astro'),
+      'utf8'
+    );
+    assert.match(src, /min="140"/);
+    assert.match(src, /max="200"/);
+    assert.match(src, /value="183"/);
+    assert.match(src, /id="preset-initial"/);
+    assert.match(src, /id="preset-target"/);
+    assert.match(src, /id="preset-optimum"/);
+    assert.match(src, /viewBox="0 0 920 410"/);
+    assert.match(src, /\/images\/page-08\/kpi-zona-critica\.webp/);
+    assert.match(src, /\/images\/page-08\/kpi-zona-critica\.avif/);
+    assert.match(src, /getKpiZone/);
+    assert.doesNotMatch(src, /is:inline/);
+    const zones = fs.readFileSync(path.join(ROOT_DIR, 'src/lib/kpiZones.ts'), 'utf8');
+    assert.match(zones, /\/images\/page-08\/kpi-zona-alerta\.avif/);
+    assert.match(zones, /\/images\/page-08\/kpi-zona-meta\.webp/);
+    assert.match(zones, /--status-red/);
+    assert.match(zones, /--status-amber/);
+    assert.match(zones, /--status-green/);
+  });
+});
