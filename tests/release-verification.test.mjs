@@ -1068,3 +1068,69 @@ describe('16. Ilustraciones de la página 08 (OL-17)', () => {
     assert.match(zones, /--status-green/);
   });
 });
+
+describe('17. Ilustraciones de la página 09', () => {
+  const PAGE09_DIR = 'images/page-09';
+  const PAGE09_COMMIT = [
+    ['kpi-plano-gemba.avif', '7a1569e7ef89c9b77e7fe448164d79262b81051dcff13dbb9739e31b1593559e', 31583],
+    ['kpi-plano-gemba.webp', 'eba5f38dbeaae00451a3dae1248861e0820847d5911116d8bfc4e86669a392a6', 41662],
+    ['kpi-plano-tablero.avif', '14f3915aed4065e01c706ff73bca1a6583f1412d5b75c54b414697ad7c42b025', 30354],
+    ['kpi-plano-tablero.webp', 'f5ad2e7161e83733724eacf4d589f428dfae4ce763ac7979305068fbecfe642d', 41088],
+  ];
+
+  function listFiles(dir) {
+    assert.ok(fs.existsSync(dir), `Falta el directorio ${dir}`);
+    return fs.readdirSync(dir).filter((name) => fs.statSync(path.join(dir, name)).isFile()).sort();
+  }
+
+  function assertPage09Tree(dir) {
+    const names = listFiles(dir);
+    assert.deepEqual(names, PAGE09_COMMIT.map(([name]) => name).sort());
+    const digests = PAGE09_COMMIT.map(([, sha]) => sha);
+    assert.equal(new Set(digests).size, digests.length, 'Los SHA de P09 deben ser únicos entre sí');
+    for (const [name, sha, bytes] of PAGE09_COMMIT) {
+      const buf = fs.readFileSync(path.join(dir, name));
+      assert.equal(buf.length, bytes, `Tamaño inesperado de ${name}`);
+      assert.equal(crypto.createHash('sha256').update(buf).digest('hex'), sha);
+    }
+  }
+
+  test('public/images/page-09 contiene 4 archivos con SHA único frente al resto', () => {
+    assertPage09Tree(path.join(ROOT_DIR, 'public', PAGE09_DIR));
+    const own = new Set(PAGE09_COMMIT.map(([, sha]) => sha));
+    const imagesRoot = path.join(ROOT_DIR, 'public', 'images');
+    for (const dir of fs.readdirSync(imagesRoot)) {
+      const abs = path.join(imagesRoot, dir);
+      if (!fs.statSync(abs).isDirectory() || dir === 'page-09') continue;
+      for (const name of fs.readdirSync(abs)) {
+        const filePath = path.join(abs, name);
+        if (!fs.statSync(filePath).isFile()) continue;
+        const digest = crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+        assert.equal(own.has(digest), false, `El SHA de ${dir}/${name} choca con P09`);
+      }
+    }
+  });
+
+  test('dist/images/page-09 repite esos 4 archivos', () => {
+    assert.ok(fs.existsSync(DIST_DIR));
+    assertPage09Tree(path.join(DIST_DIR, PAGE09_DIR));
+  });
+
+  test('El ciclo de cinco etapas sigue intacto y declara los dos planos', () => {
+    const src = fs.readFileSync(
+      path.join(ROOT_DIR, 'src/components/diagrams/DailyKpiRoutineFlow.astro'),
+      'utf8'
+    );
+    assert.match(src, /viewBox="0 0 820 385"/);
+    assert.match(src, /data-dk-stage="observar"/);
+    assert.match(src, /data-dk-stage="seguimiento"/);
+    assert.match(src, /makeCardDraggable/);
+    assert.match(src, /KPI_ZONES/);
+    assert.match(src, /\/images\/page-09\/kpi-plano-tablero\.webp/);
+    assert.match(src, /\/images\/page-09\/kpi-plano-tablero\.avif/);
+    assert.match(src, /\/images\/page-09\/kpi-plano-gemba\.webp/);
+    assert.match(src, /\/images\/page-09\/kpi-plano-gemba\.avif/);
+    assert.match(src, /data-dk-zone="critica"/);
+    assert.doesNotMatch(src, /is:inline/);
+  });
+});

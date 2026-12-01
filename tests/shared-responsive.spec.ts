@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const PAGES = ['/', '/introduccion/', '/sistema/', '/lider-proceso/', '/anatomia-proceso/', '/gestion-visual/', '/kanban-concepto/', '/kanban-flujo/', '/kpi-concepto/'];
+const PAGES = ['/', '/introduccion/', '/sistema/', '/lider-proceso/', '/anatomia-proceso/', '/gestion-visual/', '/kanban-concepto/', '/kanban-flujo/', '/kpi-concepto/', '/kpi-gestion-diaria/'];
 
 const VIEWPORTS = [
   { width: 390, height: 844 },

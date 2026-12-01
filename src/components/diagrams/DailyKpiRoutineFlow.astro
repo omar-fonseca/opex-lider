@@ -3,7 +3,7 @@
 // Fase 5B: Flujo de gestión operacional explorable con ampliación FLIP de etapas
 ---
 
-<div class="interactive-workbench expandable-workbench" id="daily-kpi-workbench" data-expanded="false">
+<div class="interactive-workbench expandable-workbench" id="daily-kpi-workbench" data-expanded="false" data-dk-zone="critica">
   <div class="expandable-stage" id="dk-stage">
     <div class="workbench-canvas expandable-canvas-wrap" id="dk-canvas-wrap">
       <div class="canvas-Topline">
@@ -29,6 +29,18 @@
         </button>
       </div>
 
+      <div class="dk-zone-bar" id="dk-zone-bar" role="group" aria-label="Elegir el escenario del OTIF">
+        <button type="button" class="dk-zone-btn" data-dk-zone="meta" aria-pressed="false">Verde · Meta</button>
+        <button type="button" class="dk-zone-btn" data-dk-zone="alerta" aria-pressed="false">Ámbar · Alerta</button>
+        <button type="button" class="dk-zone-btn is-active" data-dk-zone="critica" aria-pressed="true">Rojo · Crítica</button>
+      </div>
+      <p class="dk-zone-status" id="dk-zone-status" aria-live="polite">Zona crítica. Menos de 92 % · menos de 184 de 200 pedidos. Ruta activa: Detectar, Verificar, Coordinar y Seguimiento.</p>
+      <ul class="dk-zone-actions" id="dk-zone-actions">
+        <li>Lee en el tablero el OTIF bajo 92 %: el número solo muestra el síntoma.</li>
+        <li>Baja al Gemba y contiene hoy los pedidos que no salieron completos o a tiempo.</li>
+        <li>Al turno siguiente comprueba en el terreno que la acción recuperó el flujo.</li>
+      </ul>
+
       <!-- Diagrama SVG del ciclo operativo diario (Termómetro en el tablero vs. Causa en el proceso) -->
       <svg class="interactive-svg" viewBox="0 0 820 385" role="img" aria-label="Flujo de 5 etapas: Observar el indicador, Detectar la desviación, Verificar en terreno (Gemba), Coordinar acciones y Realizar seguimiento">
         <defs>
@@ -47,7 +59,7 @@
         <!-- Conectores entre las 5 etapas -->
         <line x1="368" y1="92" x2="438" y2="92" stroke="var(--accent-strong)" stroke-width="2.4" marker-end="url(#dkArrow)" />
         <!-- Bajada crítica del Tablero al Gemba -->
-        <path d="M 600 136 L 600 164 L 154 164 L 154 214" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#dkArrow)" />
+        <path class="dk-board-drop" d="M 600 136 L 600 164 L 154 164 L 154 214" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#dkArrow)" />
         <line x1="264" y1="268" x2="298" y2="268" stroke="var(--accent-strong)" stroke-width="2.4" marker-end="url(#dkArrow)" />
         <line x1="522" y1="268" x2="556" y2="268" stroke="var(--accent-strong)" stroke-width="2.4" marker-end="url(#dkArrow)" />
         <!-- Retorno de Seguimiento hacia Observar KPI -->
@@ -172,10 +184,219 @@
       </div>
     </aside>
   </div>
+
+  <section class="dk-planes" id="dk-planes" aria-label="Lectura en tablero y verificación en el Gemba">
+    <article class="dk-plane-card" id="dk-card-tablero">
+      <figure class="dk-plane-well">
+        <picture>
+          <source type="image/avif" srcset="/images/page-09/kpi-plano-tablero.avif" />
+          <img
+            id="dk-tablero-img"
+            src="/images/page-09/kpi-plano-tablero.webp"
+            width="1200"
+            height="900"
+            alt="Operario señalando un semáforo verde, ámbar y rojo, con iconos de tarjeta y gráfica, sobre una plataforma azul noche."
+            decoding="async"
+          />
+        </picture>
+      </figure>
+      <div class="dk-plane-copy">
+        <span class="dk-plane-badge" data-dk-badge>Zona crítica</span>
+        <h3>Plano 1 · Lectura en Tablero</h3>
+        <p>El tablero muestra el síntoma. Aquí se lee el OTIF antes de bajar al terreno.</p>
+      </div>
+    </article>
+    <article class="dk-plane-card" id="dk-card-gemba">
+      <figure class="dk-plane-well">
+        <picture>
+          <source type="image/avif" srcset="/images/page-09/kpi-plano-gemba.avif" />
+          <img
+            id="dk-gemba-img"
+            src="/images/page-09/kpi-plano-gemba.webp"
+            width="1200"
+            height="900"
+            alt="Dos operarios revisan una máquina, con una lupa y un visto verde, sobre una plataforma azul noche."
+            decoding="async"
+          />
+        </picture>
+      </figure>
+      <div class="dk-plane-copy">
+        <span class="dk-plane-badge" data-dk-badge>Zona crítica</span>
+        <h3>Plano 2 · Verificación en Gemba</h3>
+        <p>El terreno muestra la causa. Aquí se verifica el hecho y se actúa sobre él.</p>
+      </div>
+    </article>
+  </section>
 </div>
+
+<style>
+  #daily-kpi-workbench {
+    --dk-zone: var(--status-red);
+  }
+
+  .dk-zone-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+  }
+
+  .dk-zone-btn {
+    min-height: 48px;
+    min-width: 48px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong, var(--line));
+    background: var(--surface-card);
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: var(--type-body);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .dk-zone-btn[data-dk-zone="meta"].is-active {
+    border-color: var(--status-green);
+    box-shadow: 0 0 0 1px var(--status-green);
+  }
+
+  .dk-zone-btn[data-dk-zone="alerta"].is-active {
+    border-color: var(--status-amber);
+    box-shadow: 0 0 0 1px var(--status-amber);
+  }
+
+  .dk-zone-btn[data-dk-zone="critica"].is-active {
+    border-color: var(--status-red);
+    box-shadow: 0 0 0 1px var(--status-red);
+  }
+
+  .dk-zone-btn:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+
+  .dk-zone-status,
+  .dk-zone-actions,
+  .dk-plane-copy p {
+    margin: 0 0 8px;
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: var(--type-body);
+    line-height: 1.45;
+  }
+
+  .dk-zone-actions {
+    margin: 0 0 12px;
+    padding-left: 1.2rem;
+  }
+
+  #daily-kpi-workbench[data-dk-zone] .svg-node-group {
+    opacity: 0.78;
+  }
+
+  #daily-kpi-workbench[data-dk-zone] .svg-node-group.is-on-route,
+  #daily-kpi-workbench[data-dk-zone] .svg-node-group.is-active {
+    opacity: 1;
+  }
+
+  #daily-kpi-workbench[data-dk-zone] .svg-node-group.is-on-route rect {
+    stroke: var(--dk-zone);
+    stroke-width: 2.4;
+  }
+
+  #daily-kpi-workbench[data-dk-zone="meta"] .dk-board-drop {
+    opacity: 0.35;
+  }
+
+  #daily-kpi-workbench[data-dk-zone="alerta"] .dk-board-drop,
+  #daily-kpi-workbench[data-dk-zone="critica"] .dk-board-drop {
+    stroke: var(--dk-zone);
+    opacity: 1;
+  }
+
+  .dk-planes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    width: min(100% - 32px, 1100px);
+    margin: 18px auto 8px;
+  }
+
+  .dk-plane-card {
+    min-width: 0;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--dk-zone);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 42%),
+      var(--card-bg);
+    box-shadow: 0 0 0 1px var(--dk-zone), 0 12px 28px rgba(0, 0, 0, 0.18);
+  }
+
+  .dk-plane-well {
+    margin: 0 0 10px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--accent-border);
+    background: #10182b;
+    aspect-ratio: 1200 / 900;
+    max-height: 390px;
+  }
+
+  .dk-plane-well picture,
+  .dk-plane-well img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 390px;
+    object-fit: contain;
+    background: #10182b;
+  }
+
+  .dk-plane-copy h3 {
+    margin: 6px 0;
+    color: var(--text-primary);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(22px, 2vw, 32px);
+    line-height: 1.15;
+  }
+
+  .dk-plane-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--dk-zone);
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 800px) {
+    .dk-planes {
+      grid-template-columns: minmax(0, 1fr);
+      width: min(100% - 28px, 1100px);
+      margin-inline: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dk-plane-well img,
+    .dk-plane-card,
+    .dk-zone-btn {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
 
 <script>
   import { animateFlipOpen, animateFlipClose, makeCardDraggable } from '../../lib/expandableCardEngine';
+  import { KPI_ZONES } from '../../lib/kpiZones';
 
   function initDailyKpiRoutineFlow() {
     const root = document.getElementById('daily-kpi-workbench');
@@ -410,6 +631,81 @@
         closeStage();
       }
     });
+
+    const DAILY: Record<string, { route: string[]; routeLabel: string; actions: string[] }> = {
+      meta: {
+        route: ['observar', 'seguimiento'],
+        routeLabel: 'Ruta activa: Observar el indicador y Seguimiento.',
+        actions: [
+          'Lee el tablero: el OTIF está en 96 % o más y el estándar se sostiene.',
+          'Confirma en el Gemba que la entrega completa y a tiempo sigue viva.',
+          'Cierra el acuerdo solo si el terreno coincide con el número.',
+        ],
+      },
+      alerta: {
+        route: ['detectar', 'verificar', 'coordinar'],
+        routeLabel: 'Ruta activa: Detectar la desviación, Verificar en Gemba y Coordinar acciones.',
+        actions: [
+          'Cuantifica la brecha que aún separa el resultado de los 192 pedidos de la meta.',
+          'En el terreno, mira qué pedidos fallan en hora o en contenido.',
+          'Coordina un ajuste concreto antes de cerrar la semana.',
+        ],
+      },
+      critica: {
+        route: ['detectar', 'verificar', 'coordinar', 'seguimiento'],
+        routeLabel: 'Ruta activa: Detectar, Verificar, Coordinar y Seguimiento.',
+        actions: [
+          'Lee en el tablero el OTIF bajo 92 %: el número solo muestra el síntoma.',
+          'Baja al Gemba y contiene hoy los pedidos que no salieron completos o a tiempo.',
+          'Al turno siguiente comprueba en el terreno que la acción recuperó el flujo.',
+        ],
+      },
+    };
+
+    const zoneButtons = root.querySelectorAll<HTMLButtonElement>('[data-dk-zone]');
+    const zoneStatus = document.getElementById('dk-zone-status');
+    const zoneActions = document.getElementById('dk-zone-actions');
+    const zoneBadges = root.querySelectorAll<HTMLElement>('[data-dk-badge]');
+    let shownZone = 'critica';
+
+    function applyZone(id: string) {
+      const zone = KPI_ZONES.find((item) => item.id === id);
+      const routine = DAILY[id];
+      if (!zone || !routine) return;
+      root.setAttribute('data-dk-zone', zone.id);
+      root.style.setProperty('--dk-zone', `var(${zone.token})`);
+      zoneButtons.forEach((button) => {
+        const active = button.getAttribute('data-dk-zone') === zone.id;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      nodes.forEach((node) => {
+        node.classList.toggle('is-on-route', routine.route.includes(node.getAttribute('data-dk-node') || ''));
+      });
+      if (zoneActions) {
+        zoneActions.replaceChildren(...routine.actions.map((text) => {
+          const item = document.createElement('li');
+          item.textContent = text;
+          return item;
+        }));
+      }
+      zoneBadges.forEach((badge) => {
+        badge.textContent = zone.label;
+      });
+      if (zoneStatus && zone.id !== shownZone) {
+        zoneStatus.textContent = `${zone.label}. ${zone.rangeLabel}. ${routine.routeLabel}`;
+        shownZone = zone.id;
+      }
+    }
+
+    zoneButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const id = button.getAttribute('data-dk-zone');
+        if (id) applyZone(id);
+      });
+    });
+
+    applyZone('critica');
   }
 
   initDailyKpiRoutineFlow();
