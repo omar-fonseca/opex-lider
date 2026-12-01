@@ -437,6 +437,43 @@
   </div>
 </div>
 
+<section class="gv-standup" id="gv-standup" aria-label="Lectura de cinco segundos frente al tablero">
+  <figure class="gv-standup-well">
+    <picture>
+      <source type="image/avif" srcset="/images/page-05/gv-standup-5s.avif" />
+      <img
+        id="gv-standup-img"
+        src="/images/page-05/gv-standup-5s.webp"
+        width="1200"
+        height="900"
+        alt="Dos operarios con casco blanco observan un tablero de semáforos verde, ámbar y rojo; un cronómetro queda a la izquierda y un visto verde a la derecha, sobre una plataforma azul noche."
+        decoding="async"
+      />
+    </picture>
+  </figure>
+  <div class="gv-readout">
+    <div class="gv-state-switch" role="radiogroup" aria-label="Condición que muestra el tablero">
+      <button type="button" class="gv-state-btn is-active" id="gv-state-normal" data-gv-state="normal" aria-pressed="true">Normal</button>
+      <button type="button" class="gv-state-btn" id="gv-state-desvio" data-gv-state="desvio" aria-pressed="false">Desvío</button>
+      <button type="button" class="gv-state-btn" id="gv-state-anomalia" data-gv-state="anomalia" aria-pressed="false">Anomalía</button>
+    </div>
+    <dl class="gv-read-lines">
+      <div>
+        <dt>Qué miro</dt>
+        <dd id="gv-look">El tablero SQDC y las zonas Z1 a Z5, de un vistazo.</dd>
+      </div>
+      <div>
+        <dt>Qué dice en 5 segundos</dt>
+        <dd id="gv-says">La condición es normal: ritmo, calidad y seguridad están dentro del estándar.</dd>
+      </div>
+      <div>
+        <dt>Qué hago</dt>
+        <dd id="gv-do">Confirmo el objetivo del turno en Z1 y sigo. No hace falta abrir una acción.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
 <style>
   .vm-expandable-workbench {
     display: flex;
@@ -1403,6 +1440,137 @@
       display: none;
     }
   }
+  .gv-standup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 22px;
+    min-width: 0;
+  }
+
+  @media (min-width: 960px) {
+    .gv-standup {
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      align-items: start;
+    }
+  }
+
+  .gv-standup-well {
+    width: min(100%, 900px);
+    max-width: min(100%, var(--pres-hero-max));
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--accent-border);
+    background: #10182b;
+    aspect-ratio: 1200 / 900;
+  }
+
+  .gv-standup-well picture,
+  .gv-standup-well img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #10182b;
+  }
+
+  .gv-readout {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .gv-state-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .gv-state-btn {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-card);
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .gv-state-btn:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+
+  .gv-state-btn[data-gv-state="normal"].is-active {
+    border-color: var(--status-green);
+    background: var(--status-green-glow);
+  }
+
+  .gv-state-btn[data-gv-state="desvio"].is-active {
+    border-color: var(--status-amber);
+    background: var(--status-amber-glow);
+  }
+
+  .gv-state-btn[data-gv-state="anomalia"].is-active {
+    border-color: var(--status-red);
+    background: var(--status-red-glow);
+  }
+
+  .gv-read-lines {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .gv-read-lines div {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card-bg);
+  }
+
+  .gv-read-lines dt {
+    margin: 0 0 4px;
+    color: var(--text-secondary);
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .gv-read-lines dd {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: var(--type-body);
+    line-height: 1.45;
+  }
+
+  .gv-standup[data-gv-reading="normal"] .gv-read-lines {
+    border-left: 4px solid var(--status-green);
+  }
+
+  .gv-standup[data-gv-reading="desvio"] .gv-read-lines {
+    border-left: 4px solid var(--status-amber);
+  }
+
+  .gv-standup[data-gv-reading="anomalia"] .gv-read-lines {
+    border-left: 4px solid var(--status-red);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gv-standup-well img {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 </style>
 
 <script>
@@ -1673,6 +1841,52 @@
         closeExpandedCard();
       }
     });
+
+    const READING: Record<string, { look: string; says: string; act: string }> = {
+      normal: {
+        look: 'El tablero SQDC y las zonas Z1 a Z5, de un vistazo.',
+        says: 'La condición es normal: ritmo, calidad y seguridad están dentro del estándar.',
+        act: 'Confirmo el objetivo del turno en Z1 y sigo. No hace falta abrir una acción.',
+      },
+      desvio: {
+        look: 'El semáforo en ámbar y la zona que lo explica: pulso, SQDC o anomalía.',
+        says: 'Hay un desvío en atención: el estándar se movió, pero ya tiene dueño.',
+        act: 'Verifico la causa en Z4 y el acuerdo de cierre en Z5 antes de que pase a bloqueo.',
+      },
+      anomalia: {
+        look: 'El semáforo en rojo y quién tiene la acción en el tablero.',
+        says: 'Hay una anomalía o un bloqueo: el trabajo no puede seguir con el estándar.',
+        act: 'Contengo el riesgo, nombro al responsable y dejo el seguimiento visible en Z4 y Z5.',
+      },
+    };
+
+    const standup = document.getElementById('gv-standup');
+    const lookEl = document.getElementById('gv-look');
+    const saysEl = document.getElementById('gv-says');
+    const doEl = document.getElementById('gv-do');
+    const stateButtons = standup?.querySelectorAll<HTMLButtonElement>('[data-gv-state]') ?? [];
+
+    function setReading(key: string) {
+      const copy = READING[key];
+      if (!copy || !standup) return;
+      standup.setAttribute('data-gv-reading', key);
+      stateButtons.forEach((button) => {
+        const active = button.getAttribute('data-gv-state') === key;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (lookEl) lookEl.textContent = copy.look;
+      if (saysEl) saysEl.textContent = copy.says;
+      if (doEl) doEl.textContent = copy.act;
+    }
+
+    stateButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const key = button.getAttribute('data-gv-state');
+        if (key) setReading(key);
+      });
+    });
+    setReading('normal');
   }
 
   initVisualManagementBoard();

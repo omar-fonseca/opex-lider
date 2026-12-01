@@ -869,3 +869,66 @@ describe('13. Ilustraciones estáticas de la página 06 (OL-14)', () => {
     assert.doesNotMatch(src, /is:inline/);
   });
 });
+
+describe('14. Ilustración de la página 05 (OL-15)', () => {
+  const PAGE05_DIR = 'images/page-05';
+  const PAGE05_COMMIT = [
+    ['gv-standup-5s.avif', '911c30a1522e45cbe84c5759d2ec0c535270eae057bde4936c90369ac530530d', 46989],
+    ['gv-standup-5s.webp', 'de67cacbbe8def9ccccba349bfcf0f4642ab2377d8780e873ffb4f8d1e7424f7', 61744],
+  ];
+
+  function listFiles(dir) {
+    assert.ok(fs.existsSync(dir), `Falta el directorio ${dir}`);
+    return fs.readdirSync(dir).filter((name) => fs.statSync(path.join(dir, name)).isFile()).sort();
+  }
+
+  function assertPage05Tree(dir) {
+    const names = listFiles(dir);
+    assert.deepEqual(names, PAGE05_COMMIT.map(([name]) => name).sort());
+    const digests = PAGE05_COMMIT.map(([, sha]) => sha);
+    assert.equal(new Set(digests).size, digests.length);
+    for (const [name, sha, bytes] of PAGE05_COMMIT) {
+      const buf = fs.readFileSync(path.join(dir, name));
+      assert.equal(buf.length, bytes, `Tamaño inesperado de ${name}`);
+      assert.equal(crypto.createHash('sha256').update(buf).digest('hex'), sha, `SHA-256 inesperado de ${name}`);
+    }
+  }
+
+  test('public/images/page-05 contiene WebP y AVIF con SHA único frente al resto', () => {
+    assertPage05Tree(path.join(ROOT_DIR, 'public', PAGE05_DIR));
+    const own = new Set(PAGE05_COMMIT.map(([, sha]) => sha));
+    const imagesRoot = path.join(ROOT_DIR, 'public', 'images');
+    for (const dir of fs.readdirSync(imagesRoot)) {
+      const abs = path.join(imagesRoot, dir);
+      if (!fs.statSync(abs).isDirectory() || dir === 'page-05') continue;
+      for (const name of fs.readdirSync(abs)) {
+        const filePath = path.join(abs, name);
+        if (!fs.statSync(filePath).isFile()) continue;
+        const digest = crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+        assert.equal(own.has(digest), false, `El SHA de ${dir}/${name} choca con P05`);
+      }
+    }
+  });
+
+  test('dist/images/page-05 repite esos 2 archivos', () => {
+    assert.ok(fs.existsSync(DIST_DIR), 'El directorio dist/ debe existir (ejecutar npm run build antes)');
+    assertPage05Tree(path.join(DIST_DIR, PAGE05_DIR));
+  });
+
+  test('La página declara picture AVIF + WebP 1200×900 y el selector de condición', () => {
+    const src = fs.readFileSync(
+      path.join(ROOT_DIR, 'src/components/diagrams/VisualManagementBoard.astro'),
+      'utf8'
+    );
+    assert.match(src, /\/images\/page-05\/gv-standup-5s\.avif/);
+    assert.match(src, /\/images\/page-05\/gv-standup-5s\.webp/);
+    assert.match(src, /width="1200"/);
+    assert.match(src, /height="900"/);
+    assert.match(src, /id="gv-state-normal"/);
+    assert.match(src, /id="gv-state-desvio"/);
+    assert.match(src, /id="gv-state-anomalia"/);
+    assert.match(src, /data-vm-zone="objetivos"/);
+    assert.match(src, /data-vm-zone="seguimiento"/);
+    assert.doesNotMatch(src, /is:inline/);
+  });
+});
