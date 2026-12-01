@@ -10,6 +10,21 @@
   data-expanded="false"
   data-focus-mode="false"
 >
+  <header class="lp-presentation-header" id="pa-pres-header" aria-label="Controles superiores de presentación">
+    <div class="lp-pres-header-left">
+      <span class="lp-pres-kicker">Modo Presentación</span>
+      <span class="lp-pres-scene-badge" id="pa-pres-badge">01 · Entrada</span>
+    </div>
+    <div class="lp-pres-header-actions">
+      <button type="button" class="lp-pres-btn" id="pa-pres-fs-btn" title="Alternar pantalla completa (F)">
+        <span aria-hidden="true" id="pa-pres-fs-icon">⛶</span> <span id="pa-pres-fs-text">Pantalla completa</span>
+      </button>
+      <button type="button" class="lp-pres-btn lp-pres-btn-close" id="pa-pres-close-btn" title="Salir de la presentación (Esc)">
+        <span aria-hidden="true">✕</span> Salir
+      </button>
+    </div>
+  </header>
+
   <div class="expandable-stage" id="pa-stage">
     <!-- Lienzo principal de ancho completo -->
     <div class="workbench-canvas expandable-canvas-wrap" id="pa-canvas-wrap">
@@ -26,6 +41,9 @@
           </button>
           <button type="button" class="focus-mode-toggle-btn" id="pa-focus-mode-btn" aria-pressed="false">
             <span aria-hidden="true">⤢</span> Modo Enfoque
+          </button>
+          <button type="button" class="lp-present-btn" id="pa-present-btn" aria-haspopup="dialog" aria-expanded="false" title="Iniciar Modo Presentación Inmersivo (para proyectar o explicar en reuniones)">
+            <span aria-hidden="true">🖥️</span> Presentar
           </button>
         </div>
       </div>
@@ -184,6 +202,44 @@
       </svg>
     </div>
 
+    <aside class="lp-presentation-teleprompter" id="pa-pres-teleprompter" aria-label="Notas del presentador y síntesis didáctica">
+      <figure class="pa-pres-hero" id="pa-pres-hero" aria-label="Operario con overol azul marino y casco blanco junto a una estación de entrada isométrica, con tarima de cajas, máquina y banda transportadora sobre una plataforma de borde luminoso.">
+        <picture>
+          <source id="pa-pres-source" type="image/avif" srcset="/images/page-04/pa-entrada.avif" />
+          <img
+            id="pa-pres-img"
+            src="/images/page-04/pa-entrada.webp"
+            width="960"
+            height="720"
+            alt="Operario con overol azul marino y casco blanco junto a una estación de entrada isométrica, con tarima de cajas, máquina y banda transportadora sobre una plataforma de borde luminoso."
+            decoding="async"
+          />
+        </picture>
+      </figure>
+      <div class="lp-pres-prompt-header">
+        <span class="lp-pres-tag" id="pa-pres-tag">ETAPA 01 · ENTRADA</span>
+        <span class="lp-pres-scene-badge" id="pa-pres-counter">Escena 1 de 5</span>
+      </div>
+      <div>
+        <h3 class="lp-pres-title" id="pa-pres-title">Entrada: condiciones para iniciar bien</h3>
+        <p class="lp-pres-summary" id="pa-pres-summary">
+          Todo proceso comienza con lo que recibe: materias primas, repuestos, órdenes de trabajo, solicitudes de clientes o información técnica. Si la entrada llega incompleta o con errores, el proceso entero trabajará corrigiendo defectos de origen.
+        </p>
+      </div>
+      <div class="lp-pres-detail-block">
+        <span>CONEXIÓN CON LA SIGUIENTE ETAPA</span>
+        <p id="pa-pres-relation">
+          Una entrada verificada habilita que las Actividades se ejecuten al primer intento sin interrupciones ni búsquedas de información faltante.
+        </p>
+      </div>
+      <div class="lp-pres-detail-block">
+        <span>¿QUÉ NECESITA ESTA ETAPA?</span>
+        <p id="pa-pres-needs">
+          Especificaciones claras, disponibilidad a tiempo y criterios definidos de aceptación antes de liberar el trabajo.
+        </p>
+      </div>
+    </aside>
+
     <!-- Velo de enfoque contextual -->
     <div class="expandable-scrim" id="pa-stage-scrim" aria-hidden="true"></div>
 
@@ -297,6 +353,47 @@
       </div>
     </aside>
   </div>
+
+  <footer class="lp-presentation-hud" id="pa-pres-hud" aria-label="Controles de navegación de la presentación">
+    <div class="lp-pres-hud-left">
+      <button type="button" class="lp-pres-btn" id="pa-pres-prev-btn" title="Escena anterior (Flecha Izq / PageUp)">
+        <span aria-hidden="true">←</span> Anterior
+      </button>
+      <button type="button" class="lp-pres-btn" id="pa-pres-play-btn" title="Pausar / Reanudar avance automático (P)">
+        <span aria-hidden="true" id="pa-pres-play-icon">▶</span> <span id="pa-pres-play-text">Auto</span>
+      </button>
+      <button type="button" class="lp-pres-btn" id="pa-pres-next-btn" title="Siguiente escena (Espacio / Flecha Der / PageDown)">
+        Siguiente <span aria-hidden="true">→</span>
+      </button>
+    </div>
+    <div class="lp-pres-hud-center" role="tablist" aria-label="Escenas de la presentación">
+      <button type="button" class="lp-pres-pill-btn is-active" data-pres-target="0" role="tab" aria-selected="true">
+        <span>01</span> <span class="pill-label">Entrada</span>
+      </button>
+      <button type="button" class="lp-pres-pill-btn" data-pres-target="1" role="tab" aria-selected="false">
+        <span>02</span> <span class="pill-label">Actividades</span>
+      </button>
+      <button type="button" class="lp-pres-pill-btn" data-pres-target="2" role="tab" aria-selected="false">
+        <span>03</span> <span class="pill-label">Transformación</span>
+      </button>
+      <button type="button" class="lp-pres-pill-btn" data-pres-target="3" role="tab" aria-selected="false">
+        <span>04</span> <span class="pill-label">Salida</span>
+      </button>
+      <button type="button" class="lp-pres-pill-btn" data-pres-target="4" role="tab" aria-selected="false">
+        <span>05</span> <span class="pill-label">Retroalimentación</span>
+      </button>
+      <button type="button" class="lp-pres-pill-btn" id="pa-pres-overview-btn" role="tab" aria-selected="false" title="Vista completa del flujo (Home u O)">
+        <span>⬡</span> <span class="pill-label">Flujo completo</span>
+      </button>
+    </div>
+    <div class="lp-pres-hud-right" aria-hidden="true">
+      <span>Atajos:</span>
+      <kbd>Espacio</kbd> avanzar
+      <kbd>←</kbd> retroceder
+      <kbd>O</kbd> flujo
+      <kbd>Esc</kbd> salir
+    </div>
+  </footer>
 </div>
 
 <script>
@@ -308,6 +405,10 @@
     resetCardDragOffset,
     prefersReducedMotion,
   } from '../../lib/expandableCardEngine';
+  import {
+    createPresentationController,
+    type PresentationScene,
+  } from '../../lib/presentationEngine';
 
   function initProcessAnatomyFlow() {
     const root = document.getElementById('process-anatomy-workbench');
@@ -455,12 +556,21 @@
       const source = document.getElementById('pa-hero-source') as HTMLSourceElement | null;
       const img = document.getElementById('pa-hero-img') as HTMLImageElement | null;
       const figure = document.getElementById('pa-hero-art');
+      const presSource = document.getElementById('pa-pres-source') as HTMLSourceElement | null;
+      const presImg = document.getElementById('pa-pres-img') as HTMLImageElement | null;
+      const presFigure = document.getElementById('pa-pres-hero');
       if (source) source.srcset = `/images/page-04/pa-${key}.avif`;
+      if (presSource) presSource.srcset = `/images/page-04/pa-${key}.avif`;
       if (img) {
         img.src = `/images/page-04/pa-${key}.webp`;
         img.alt = alt;
       }
+      if (presImg) {
+        presImg.src = `/images/page-04/pa-${key}.webp`;
+        presImg.alt = alt;
+      }
       if (figure) figure.setAttribute('aria-label', alt);
+      if (presFigure) presFigure.setAttribute('aria-label', alt);
     }
 
     function preloadHeroArt() {
@@ -479,6 +589,7 @@
     let idx = 0;
     let isExpanded = false;
     let lastOriginNode: HTMLElement | SVGElement | null = null;
+    let presController: ReturnType<typeof createPresentationController> | null = null;
 
     const pills = root.querySelectorAll<HTMLButtonElement>('[data-proc-stage]');
     const nodes = root.querySelectorAll<SVGGElement>('[data-proc-node]');
@@ -564,9 +675,12 @@
         p.setAttribute('aria-selected', active ? 'true' : 'false');
       });
 
+      const presenting = root?.getAttribute('data-presentation-mode') === 'true';
+      const overview = root?.getAttribute('data-presentation-overview') === 'true';
       nodes.forEach((n) => {
         const active = key !== null && n.getAttribute('data-proc-node') === key;
-        n.classList.toggle('is-active', active);
+        n.classList.toggle('is-active', overview || active);
+        n.classList.toggle('is-dimmed-node', Boolean(presenting && !overview && !active));
         n.setAttribute('aria-expanded', active && isExpanded ? 'true' : 'false');
       });
 
@@ -656,6 +770,10 @@
     }
 
     sequenceBtn?.addEventListener('click', () => {
+      if (presController?.isPresented()) {
+        presController.next();
+        return;
+      }
       const nextIdx = (idx + 1) % order.length;
       openStage(order[nextIdx], false);
     });
@@ -670,20 +788,38 @@
     pills.forEach((p) => {
       p.addEventListener('click', () => {
         const k = p.getAttribute('data-proc-stage');
-        if (k) openStage(k, false);
+        if (!k) return;
+        if (presController?.isPresented()) {
+          const found = order.indexOf(k);
+          if (found !== -1) presController.goToScene(found);
+          return;
+        }
+        openStage(k, false);
       });
     });
 
     nodes.forEach((n) => {
       n.addEventListener('click', () => {
         const k = n.getAttribute('data-proc-node');
-        if (k) openStage(k, true);
+        if (!k) return;
+        if (presController?.isPresented()) {
+          const found = order.indexOf(k);
+          if (found !== -1) presController.goToScene(found);
+          return;
+        }
+        openStage(k, true);
       });
       n.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           const k = n.getAttribute('data-proc-node');
-          if (k) openStage(k, true);
+          if (!k) return;
+          if (presController?.isPresented()) {
+            const found = order.indexOf(k);
+            if (found !== -1) presController.goToScene(found);
+            return;
+          }
+          openStage(k, true);
         }
       });
     });
@@ -707,6 +843,166 @@
         e.stopPropagation();
         closeStage();
       }
+    });
+
+    const presentationScenes: PresentationScene[] = order.map((key, i) => {
+      const data = STAGES[key];
+      return {
+        id: key,
+        number: `0${i + 1}`,
+        tag: data.tag,
+        title: data.title,
+        summary: data.summary,
+        relation: data.connection,
+        application: data.needs,
+        cameraTransform: data.cameraTransform,
+      };
+    });
+
+    const overviewContent = {
+      tag: 'SECUENCIA SISTÉMICA DE PROCESO · ANATOMÍA EN 5 ETAPAS',
+      title: 'Todo trabajo repetible tiene una anatomía visible.',
+      summary:
+        'Ya sea en una planta industrial, un taller de mantenimiento, un centro de distribución o un equipo de servicios, cualquier proceso cumple una misma ley estructural: recibe entradas, ejecuta una secuencia de actividades para transformarlas en una salida de valor y aprende mediante retroalimentación.',
+      relation:
+        'Distinguir las cinco etapas esenciales de un proceso y comprender por qué ninguna salida puede estabilizarse si no se cuidan sus entradas, su secuencia de transformación y su bucle de retroalimentación.',
+      application:
+        'Recibe entradas, ejecuta una secuencia de actividades para transformarlas en una salida de valor y aprende mediante retroalimentación.',
+    };
+
+    const presentBtn = document.getElementById('pa-present-btn');
+    const presBadge = document.getElementById('pa-pres-badge');
+    const presTag = document.getElementById('pa-pres-tag');
+    const presCounter = document.getElementById('pa-pres-counter');
+    const presTitle = document.getElementById('pa-pres-title');
+    const presSummary = document.getElementById('pa-pres-summary');
+    const presRelation = document.getElementById('pa-pres-relation');
+    const presNeeds = document.getElementById('pa-pres-needs');
+    const presFsIcon = document.getElementById('pa-pres-fs-icon');
+    const presFsText = document.getElementById('pa-pres-fs-text');
+    const presPlayIcon = document.getElementById('pa-pres-play-icon');
+    const presPlayText = document.getElementById('pa-pres-play-text');
+    const presPills = root.querySelectorAll<HTMLButtonElement>('[data-pres-target]');
+    const presOverviewBtn = document.getElementById('pa-pres-overview-btn');
+
+    function fillPrompter(tag: string, counter: string, title: string, summary: string, relation: string, needs: string) {
+      if (presTag) presTag.textContent = tag;
+      if (presCounter) presCounter.textContent = counter;
+      if (presTitle) presTitle.textContent = title;
+      if (presSummary) presSummary.textContent = summary;
+      if (presRelation) presRelation.textContent = relation;
+      if (presNeeds) presNeeds.textContent = needs;
+    }
+
+    let presentationAnchor: Comment | null = null;
+
+    function parkPresentationOnBody() {
+      if (!root.parentNode || root.parentNode === document.body) return;
+      presentationAnchor = document.createComment('pa-presentation-anchor');
+      root.parentNode.insertBefore(presentationAnchor, root);
+      document.body.appendChild(root);
+    }
+
+    function restorePresentationPlace() {
+      if (!presentationAnchor?.parentNode) return;
+      presentationAnchor.parentNode.insertBefore(root, presentationAnchor);
+      presentationAnchor.remove();
+      presentationAnchor = null;
+    }
+
+    presController = createPresentationController({
+      containerEl: root,
+      scenes: presentationScenes,
+      autoPlayIntervalMs: 6500,
+      onEnter: () => {
+        if (isExpanded) closeStage();
+        parkPresentationOnBody();
+        presentBtn?.setAttribute('aria-expanded', 'true');
+      },
+      onExit: () => {
+        restorePresentationPlace();
+        presentBtn?.setAttribute('aria-expanded', 'false');
+        if (cameraGroup) cameraGroup.style.transform = 'translate(0px, 0px) scale(1)';
+        syncVisualSelection(order[idx]);
+        syncHeroArt(order[idx]);
+      },
+      onSceneChange: (scene, sceneIndex, isOverview) => {
+        presPills.forEach((pill) => {
+          const target = parseInt(pill.getAttribute('data-pres-target') || '-1', 10);
+          const active = !isOverview && target === sceneIndex;
+          pill.classList.toggle('is-active', active);
+          pill.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        if (presOverviewBtn) {
+          presOverviewBtn.classList.toggle('is-active', isOverview);
+          presOverviewBtn.setAttribute('aria-selected', isOverview ? 'true' : 'false');
+        }
+
+        if (isOverview) {
+          if (presBadge) presBadge.textContent = 'Flujo completo';
+          fillPrompter(
+            overviewContent.tag,
+            'Vista del flujo',
+            overviewContent.title,
+            overviewContent.summary,
+            overviewContent.relation,
+            overviewContent.application
+          );
+          if (cameraGroup) cameraGroup.style.transform = 'translate(0px, 0px) scale(1)';
+          syncVisualSelection(null);
+          animateProgressiveConnections([...connectors], 45);
+          return;
+        }
+
+        if (!scene) return;
+        idx = sceneIndex;
+        const key = scene.id;
+        if (presBadge) presBadge.textContent = `${scene.number} · ${STAGES[key].badge.replace(/^\d+\s·\s/, '')}`;
+        fillPrompter(
+          scene.tag,
+          `Escena ${sceneIndex + 1} de ${order.length}`,
+          scene.title,
+          scene.summary,
+          scene.relation || '',
+          scene.application || ''
+        );
+        if (sequenceBtn) {
+          sequenceBtn.innerHTML = `<span aria-hidden="true">▶</span> Recorrer flujo (${sceneIndex + 1}/5)`;
+        }
+        if (cameraGroup && !prefersReducedMotion()) {
+          cameraGroup.style.transform = scene.cameraTransform || 'translate(0px, 0px) scale(1)';
+        }
+        syncVisualSelection(key);
+        syncHeroArt(key);
+      },
+    });
+
+    presentBtn?.addEventListener('click', () => {
+      presController?.enter(idx);
+    });
+    document.getElementById('pa-pres-close-btn')?.addEventListener('click', () => presController?.exit());
+    document.getElementById('pa-pres-fs-btn')?.addEventListener('click', () => {
+      void presController?.toggleFullscreen();
+    });
+    document.getElementById('pa-pres-prev-btn')?.addEventListener('click', () => presController?.prev());
+    document.getElementById('pa-pres-next-btn')?.addEventListener('click', () => presController?.next());
+    document.getElementById('pa-pres-play-btn')?.addEventListener('click', () => {
+      if (!presController) return;
+      const playing = presController.togglePlayPause();
+      if (presPlayIcon) presPlayIcon.textContent = playing ? '⏸' : '▶';
+      if (presPlayText) presPlayText.textContent = playing ? 'Pausar' : 'Auto';
+    });
+    presPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = parseInt(pill.getAttribute('data-pres-target') || '0', 10);
+        presController?.goToScene(target);
+      });
+    });
+    presOverviewBtn?.addEventListener('click', () => presController?.showOverview());
+    document.addEventListener('fullscreenchange', () => {
+      const isFs = presController?.isFullscreen() ?? false;
+      if (presFsIcon) presFsIcon.textContent = isFs ? '⤓' : '⛶';
+      if (presFsText) presFsText.textContent = isFs ? 'Ventana' : 'Pantalla completa';
     });
 
     syncHeroArt('entrada');
@@ -788,6 +1084,10 @@
 
   /* A 390 px el lienzo compartido se oculta al abrir la ficha. En esta página el mapa sigue visible. */
   @media (max-width: 820px) {
+    #process-anatomy-workbench[data-presentation-mode="true"] {
+      overflow-y: auto !important;
+    }
+
     #process-anatomy-workbench {
       max-width: 100%;
       min-width: 0;
@@ -810,5 +1110,60 @@
     #process-anatomy-workbench[data-expanded="true"] .expandable-canvas-wrap {
       display: block;
     }
+
+    #process-anatomy-workbench[data-presentation-mode="true"] .expandable-canvas-wrap {
+      overflow: hidden;
+      min-height: 0;
+      align-self: start;
+    }
+
+    #process-anatomy-workbench[data-presentation-mode="true"] .interactive-svg {
+      width: 100%;
+      height: auto;
+      max-height: 34vh;
+    }
+
+    #process-anatomy-workbench[data-presentation-mode="true"] .lp-presentation-teleprompter {
+      align-self: stretch;
+      min-height: 0;
+      max-height: none;
+      overflow: visible;
+    }
+  }
+
+  #process-anatomy-workbench[data-presentation-mode="true"] .expandable-stage {
+    align-items: stretch;
+    min-height: 0;
+  }
+
+  #process-anatomy-workbench[data-presentation-mode="true"] .lp-presentation-teleprompter {
+    justify-content: flex-start;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+
+  #process-anatomy-workbench .pa-pres-hero {
+    flex: 0 0 auto;
+    margin: 0 0 8px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--accent-border);
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    background: #10182b;
+  }
+
+  #process-anatomy-workbench .pa-pres-hero picture,
+  #process-anatomy-workbench .pa-pres-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: min(42vh, 420px);
+    aspect-ratio: 960 / 720;
+    object-fit: contain;
+    object-position: center;
+    filter: none;
   }
 </style>

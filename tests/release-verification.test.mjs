@@ -707,3 +707,27 @@ describe('10. Ilustraciones estáticas de la página 04 (OPEX-P04-ART-INTEGRATIO
     assert.doesNotMatch(src, /hue-rotate|sepia/);
   });
 });
+
+describe('11. Modo presentación de la página 04', () => {
+  const src = fs.readFileSync(
+    path.join(ROOT_DIR, 'src/components/diagrams/ProcessAnatomyFlow.astro'),
+    'utf8'
+  );
+
+  test('Reutiliza createPresentationController sin script inline y conserva el viewBox', () => {
+    assert.match(src, /createPresentationController/);
+    assert.match(src, /from '\.\.\/\.\.\/lib\/presentationEngine'/);
+    assert.match(src, /id="pa-present-btn"/);
+    assert.match(src, /id="pa-pres-teleprompter"/);
+    assert.match(src, /id="pa-pres-hud"/);
+    assert.match(src, /id="pa-pres-hero"/);
+    assert.match(src, /viewBox="0 0 820 452"/);
+    assert.match(src, /data-initialized/);
+    assert.match(src, /id: key/);
+    assert.doesNotMatch(src, /is:inline/);
+    assert.match(
+      src,
+      /const order = \['entrada', 'actividades', 'transformacion', 'salida', 'retroalimentacion'\]/
+    );
+  });
+});
