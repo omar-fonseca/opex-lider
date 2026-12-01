@@ -112,6 +112,73 @@
           Aplica tanto a contenedores físicos en planta/almacén como a tarjetas de órdenes en servicios e ingeniería.
         </text>
       </svg>
+
+      <div class="kb-pull-switch" role="group" aria-label="Comparar la planta con señal Pull y sin señal">
+        <button type="button" class="kb-pull-btn is-active" id="kb-pull-on" aria-pressed="true">Con Pull</button>
+        <button type="button" class="kb-pull-btn" id="kb-pull-off" aria-pressed="false">Sin Pull</button>
+        <p id="kb-pull-note">Con Pull solo se repone lo que el proceso cliente ya consumió. Sin tarjeta o cupo libre, no sale un lote nuevo.</p>
+      </div>
+
+      <figure class="kb-hero-well" id="kb-hero-well">
+        <picture>
+          <source id="kb-hero-source" type="image/avif" srcset="/images/page-06/kb-necesidad-real.avif" />
+          <img
+            id="kb-hero-img"
+            src="/images/page-06/kb-necesidad-real.webp"
+            width="1200"
+            height="900"
+            alt="Operario con casco blanco retira una caja de un estante con baliza ámbar y un aviso de atención, sobre una plataforma azul noche."
+            decoding="async"
+          />
+        </picture>
+      </figure>
+
+      <div class="kb-trigger-list">
+        <div class="kb-trigger" data-kb-trigger="consumo">
+          <button type="button" class="kb-trigger-btn" aria-expanded="false" aria-controls="kb-trigger-panel-consumo">
+            <img src="/images/page-06/kb-necesidad-real-card.webp" width="416" height="272" alt="" />
+            <span>01 · ¿Qué dispara esta etapa?</span>
+          </button>
+          <div id="kb-trigger-panel-consumo" class="kb-trigger-panel" hidden>
+            <p><strong>La señal.</strong> El espacio que deja un ítem o una actividad que ya se consumió.</p>
+            <p><strong>Quién la emite.</strong> El proceso cliente, al retirar solo lo que realmente necesita.</p>
+            <p><strong>Qué activa.</strong> El jalón hacia la etapa anterior. Sin ese consumo no hay autorización nueva.</p>
+          </div>
+        </div>
+        <div class="kb-trigger" data-kb-trigger="senal">
+          <button type="button" class="kb-trigger-btn" aria-expanded="false" aria-controls="kb-trigger-panel-senal">
+            <img src="/images/page-06/kb-senal-kanban-card.webp" width="416" height="272" alt="" />
+            <span>02 · ¿Qué dispara esta etapa?</span>
+          </button>
+          <div id="kb-trigger-panel-senal" class="kb-trigger-panel" hidden>
+            <p><strong>La señal.</strong> La tarjeta, el contenedor vacío o el cupo de capacidad que queda libre.</p>
+            <p><strong>Quién la emite.</strong> El punto de consumo, cuando se vacía el contenedor o se libera un cupo.</p>
+            <p><strong>Qué activa.</strong> La orden de reponer un lote exacto: ítem, cantidad y destino.</p>
+          </div>
+        </div>
+        <div class="kb-trigger" data-kb-trigger="produccion">
+          <button type="button" class="kb-trigger-btn" aria-expanded="false" aria-controls="kb-trigger-panel-produccion">
+            <img src="/images/page-06/kb-reposicion-card.webp" width="416" height="272" alt="" />
+            <span>03 · ¿Qué dispara esta etapa?</span>
+          </button>
+          <div id="kb-trigger-panel-produccion" class="kb-trigger-panel" hidden>
+            <p><strong>La señal.</strong> La tarjeta Kanban que llega a la etapa proveedora.</p>
+            <p><strong>Quién la emite.</strong> El proceso cliente, al devolver la tarjeta aguas arriba.</p>
+            <p><strong>Qué activa.</strong> Producir o abastecer solo la cantidad autorizada. Sin tarjeta, no se adelanta lote.</p>
+          </div>
+        </div>
+        <div class="kb-trigger" data-kb-trigger="aplicacion">
+          <button type="button" class="kb-trigger-btn" aria-expanded="false" aria-controls="kb-trigger-panel-aplicacion">
+            <img src="/images/page-06/kb-fisico-vs-flujo-card.webp" width="416" height="272" alt="" />
+            <span>04 · ¿Qué dispara esta etapa?</span>
+          </button>
+          <div id="kb-trigger-panel-aplicacion" class="kb-trigger-panel" hidden>
+            <p><strong>La señal.</strong> En planta, la tarjeta o la caja vacía; en flujo de trabajo, el cupo liberado dentro del límite de WIP.</p>
+            <p><strong>Quién la emite.</strong> Quien retira el material o quien termina la actividad y libera capacidad.</p>
+            <p><strong>Qué activa.</strong> Reponer el supermercado o jalar la siguiente orden. Sin esa señal, no entra trabajo nuevo.</p>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="expandable-scrim" id="kb-scrim" aria-hidden="true"></div>
@@ -135,6 +202,20 @@
           <span aria-hidden="true">✕</span> Cerrar
         </button>
       </div>
+
+      <figure class="kb-inspector-art">
+        <picture>
+          <source id="kb-inspector-source" type="image/avif" srcset="/images/page-06/kb-necesidad-real.avif" />
+          <img
+            id="kb-inspector-img"
+            src="/images/page-06/kb-necesidad-real.webp"
+            width="1200"
+            height="900"
+            alt=""
+            decoding="async"
+          />
+        </picture>
+      </figure>
 
       <div>
         <h3 class="inspector-title" id="kb-title">Todo comienza con una necesidad real</h3>
@@ -245,6 +326,38 @@
       },
     };
 
+    const ART: Record<string, { avif: string; webp: string; card: string; alt: string }> = {
+      consumo: {
+        avif: '/images/page-06/kb-necesidad-real.avif',
+        webp: '/images/page-06/kb-necesidad-real.webp',
+        card: '/images/page-06/kb-necesidad-real-card.webp',
+        alt: 'Operario con casco blanco retira una caja de un estante con baliza ámbar y un aviso de atención, sobre una plataforma azul noche.',
+      },
+      senal: {
+        avif: '/images/page-06/kb-senal-kanban.avif',
+        webp: '/images/page-06/kb-senal-kanban.webp',
+        card: '/images/page-06/kb-senal-kanban-card.webp',
+        alt: 'Contenedor vacío con una tarjeta luminosa y una flecha de retorno junto a un lector, sobre una plataforma azul noche.',
+      },
+      produccion: {
+        avif: '/images/page-06/kb-reposicion.avif',
+        webp: '/images/page-06/kb-reposicion.webp',
+        card: '/images/page-06/kb-reposicion-card.webp',
+        alt: 'Operario con casco blanco lleva una caja azul en un carro frente a un estante con pantalla, sobre una plataforma azul noche.',
+      },
+      aplicacion: {
+        avif: '/images/page-06/kb-fisico-vs-flujo.avif',
+        webp: '/images/page-06/kb-fisico-vs-flujo.webp',
+        card: '/images/page-06/kb-fisico-vs-flujo-card.webp',
+        alt: 'Cajas en una banda con flechas verdes y tarjetas de flujo suspendidas, sobre una plataforma azul noche.',
+      },
+    };
+
+    const PULL_NOTE = {
+      con: 'Con Pull solo se repone lo que el proceso cliente ya consumió. Sin tarjeta o cupo libre, no sale un lote nuevo.',
+      sin: 'Sin Pull cada etapa empuja a su ritmo. El inventario y las órdenes se acumulan aunque nadie haya pedido el siguiente lote.',
+    };
+
     const order = ['consumo', 'senal', 'produccion', 'aplicacion'];
     let idx = 0;
     let isExpanded = false;
@@ -310,6 +423,24 @@
       if (summaryEl) summaryEl.textContent = item.summary;
       if (obsEl) obsEl.textContent = item.observe;
       if (purpEl) purpEl.textContent = item.purpose;
+
+      const art = ART[key];
+      const hero = document.getElementById('kb-hero-img') as HTMLImageElement | null;
+      const heroSource = document.getElementById('kb-hero-source') as HTMLSourceElement | null;
+      const inspectorImg = document.getElementById('kb-inspector-img') as HTMLImageElement | null;
+      const inspectorSource = document.getElementById('kb-inspector-source') as HTMLSourceElement | null;
+      if (art && hero && heroSource) {
+        heroSource.srcset = art.avif;
+        hero.src = art.webp;
+        hero.alt = art.alt;
+      }
+      if (art && inspectorImg && inspectorSource) {
+        inspectorSource.srcset = art.avif;
+        inspectorImg.src = art.webp;
+      }
+      root.querySelectorAll<HTMLElement>('[data-kb-trigger]').forEach((block) => {
+        block.classList.toggle('is-current', block.getAttribute('data-kb-trigger') === key);
+      });
     }
 
     function openStage(key: string, originEl?: Element | null) {
@@ -408,8 +539,177 @@
         closeStage();
       }
     });
+
+    function setPull(mode: 'con' | 'sin') {
+      root.setAttribute('data-kb-pull', mode);
+      const onBtn = document.getElementById('kb-pull-on');
+      const offBtn = document.getElementById('kb-pull-off');
+      const note = document.getElementById('kb-pull-note');
+      onBtn?.setAttribute('aria-pressed', mode === 'con' ? 'true' : 'false');
+      offBtn?.setAttribute('aria-pressed', mode === 'sin' ? 'true' : 'false');
+      onBtn?.classList.toggle('is-active', mode === 'con');
+      offBtn?.classList.toggle('is-active', mode === 'sin');
+      if (note) note.textContent = PULL_NOTE[mode];
+    }
+
+    setPull('con');
+    document.getElementById('kb-pull-on')?.addEventListener('click', () => setPull('con'));
+    document.getElementById('kb-pull-off')?.addEventListener('click', () => setPull('sin'));
+
+    root.querySelectorAll<HTMLButtonElement>('.kb-trigger-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panelId = btn.getAttribute('aria-controls') || '';
+        const panel = document.getElementById(panelId);
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        if (panel) panel.hidden = open;
+      });
+    });
   }
 
   initKanbanPullSystem();
   document.addEventListener('astro:page-load', initKanbanPullSystem);
 </script>
+
+<style>
+  #kanban-pull-workbench .kb-pull-switch {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  #kanban-pull-workbench .kb-pull-btn {
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-card);
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  #kanban-pull-workbench .kb-pull-btn.is-active {
+    border-color: var(--accent-border);
+    background: var(--accent-subtle);
+    color: var(--text-primary);
+  }
+
+  #kanban-pull-workbench .kb-pull-btn:focus-visible,
+  #kanban-pull-workbench .kb-trigger-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  #kanban-pull-workbench #kb-pull-note {
+    flex: 1 1 220px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-family: "DM Sans", sans-serif;
+    font-size: var(--type-body);
+    line-height: 1.45;
+  }
+
+  #kanban-pull-workbench[data-kb-pull="sin"] #kb-pull-note {
+    color: var(--text-primary);
+  }
+
+  #kanban-pull-workbench .kb-hero-well,
+  #kanban-pull-workbench .kb-inspector-art {
+    width: min(100%, 900px);
+    max-width: min(100%, var(--pres-hero-max));
+    margin: 16px auto 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--accent-border);
+    background: #10182b;
+    aspect-ratio: 1200 / 900;
+  }
+
+  #kanban-pull-workbench .kb-hero-well picture,
+  #kanban-pull-workbench .kb-hero-well img,
+  #kanban-pull-workbench .kb-inspector-art picture,
+  #kanban-pull-workbench .kb-inspector-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #10182b;
+  }
+
+  #kanban-pull-workbench .kb-trigger-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  @media (min-width: 800px) {
+    #kanban-pull-workbench .kb-trigger-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  #kanban-pull-workbench .kb-trigger-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: var(--touch-min);
+    padding: 6px 12px 6px 6px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--card-bg);
+    color: var(--text-primary);
+    text-align: left;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  #kanban-pull-workbench .kb-trigger.is-current .kb-trigger-btn {
+    border-color: var(--accent-border);
+  }
+
+  #kanban-pull-workbench .kb-trigger-btn img {
+    width: 72px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #10182b;
+    flex: 0 0 auto;
+  }
+
+  #kanban-pull-workbench .kb-trigger-panel {
+    margin-top: 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--accent-border);
+    background: var(--surface-card);
+    color: var(--text-primary);
+  }
+
+  #kanban-pull-workbench .kb-trigger-panel p {
+    margin: 0 0 6px;
+    font-size: var(--type-body);
+    line-height: 1.45;
+  }
+
+  #kanban-pull-workbench .kb-trigger-panel p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #kanban-pull-workbench .kb-hero-well img,
+    #kanban-pull-workbench .kb-inspector-art img,
+    #kanban-pull-workbench .kb-trigger-btn img {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>

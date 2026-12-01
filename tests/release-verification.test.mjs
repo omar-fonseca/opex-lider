@@ -795,3 +795,77 @@ describe('12. Ilustración hero de la página 01', () => {
     assert.doesNotMatch(src, /is:inline/);
   });
 });
+
+describe('13. Ilustraciones estáticas de la página 06 (OL-14)', () => {
+  const PAGE06_DIR = 'images/page-06';
+  const PAGE06_COMMIT = [
+    ['kb-fisico-vs-flujo-card.webp', '037f5b40116d34f78e4fc005abc457eb6dd4d938c76ba43d5978375b4215a018', 14552],
+    ['kb-fisico-vs-flujo.avif', 'b18c84999d741a22c5de1b1b0e9e2287c25b5b5e09fe9eaeb04f8acdc1abf043', 50650],
+    ['kb-fisico-vs-flujo.webp', '4eacd0538cdb94467023fc9eea8810f421e0c991558c59284eb8359907a052a1', 66882],
+    ['kb-necesidad-real-card.webp', '6c2904ad1cf83767401c127c72777c1e3ccb290848e9269bb74d3827fda3fa29', 12388],
+    ['kb-necesidad-real.avif', '96ac250612b62df8979fce423e6853b29d415bced069f6e98ac2beb1831e1b97', 40967],
+    ['kb-necesidad-real.webp', '18418668303e9240348ef71da7cd03a4a40f00813d7083652b47f65eba45e726', 52612],
+    ['kb-reposicion-card.webp', '378eb2b762a58a06422557cbb7902f92f2302d189d7a10cf16f3e9218c8adb33', 10948],
+    ['kb-reposicion.avif', '48a325b936002e37d261a121c45b1c0067aa82a083544553c1dc48523f963724', 35933],
+    ['kb-reposicion.webp', '48dc2d52b02dfb870baf5dd1c6fb9ba99613485beed0b029698f66023db706f0', 47422],
+    ['kb-senal-kanban-card.webp', '00ddf26cb8285fce029e7f298444a73043f52d09bed6ee0dbfaf0b35a7fc5fd5', 8428],
+    ['kb-senal-kanban.avif', '72effeebdc3b3fefe790e58eeb4257f8ebe55f85a75211bf2cb05482b52b8fc1', 26782],
+    ['kb-senal-kanban.webp', 'a0fe9e75b7fa110d21d1f05a59f278549df1917503bb9e474abd0183bc09b5a3', 37852],
+  ];
+
+  function listFiles(dir) {
+    assert.ok(fs.existsSync(dir), `Falta el directorio ${dir}`);
+    return fs.readdirSync(dir).filter((name) => fs.statSync(path.join(dir, name)).isFile()).sort();
+  }
+
+  function assertPage06Tree(dir) {
+    const names = listFiles(dir);
+    const expected = PAGE06_COMMIT.map(([name]) => name).sort();
+    assert.deepEqual(names, expected, `${dir} debe contener exactamente los 12 archivos`);
+    const digests = PAGE06_COMMIT.map(([, sha]) => sha);
+    assert.equal(new Set(digests).size, digests.length, 'Los 12 SHA de P06 deben ser únicos entre sí');
+    for (const [name, sha, bytes] of PAGE06_COMMIT) {
+      const buf = fs.readFileSync(path.join(dir, name));
+      assert.equal(buf.length, bytes, `Tamaño inesperado de ${name}`);
+      const digest = crypto.createHash('sha256').update(buf).digest('hex');
+      assert.equal(digest, sha, `SHA-256 inesperado de ${name}`);
+    }
+  }
+
+  test('public/images/page-06 contiene los 12 archivos con SHA y tamaño únicos', () => {
+    assertPage06Tree(path.join(ROOT_DIR, 'public', PAGE06_DIR));
+    const own = new Set(PAGE06_COMMIT.map(([, sha]) => sha));
+    const imagesRoot = path.join(ROOT_DIR, 'public', 'images');
+    for (const dir of fs.readdirSync(imagesRoot)) {
+      const abs = path.join(imagesRoot, dir);
+      if (!fs.statSync(abs).isDirectory() || dir === 'page-06') continue;
+      for (const name of fs.readdirSync(abs)) {
+        const filePath = path.join(abs, name);
+        if (!fs.statSync(filePath).isFile()) continue;
+        const digest = crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+        assert.equal(own.has(digest), false, `El SHA de ${dir}/${name} choca con un asset de P06`);
+      }
+    }
+  });
+
+  test('dist/images/page-06 repite esos 12 archivos', () => {
+    assert.ok(fs.existsSync(DIST_DIR), 'El directorio dist/ debe existir (ejecutar npm run build antes)');
+    assertPage06Tree(path.join(DIST_DIR, PAGE06_DIR));
+  });
+
+  test('El circuito declara picture AVIF + WebP y las tarjetas 416×272', () => {
+    const src = fs.readFileSync(path.join(ROOT_DIR, 'src/components/diagrams/KanbanPullSystem.astro'), 'utf8');
+    for (const name of ['kb-necesidad-real', 'kb-senal-kanban', 'kb-reposicion', 'kb-fisico-vs-flujo']) {
+      assert.match(src, new RegExp(`/images/page-06/${name}\\.avif`));
+      assert.match(src, new RegExp(`/images/page-06/${name}\\.webp`));
+      assert.match(src, new RegExp(`/images/page-06/${name}-card\\.webp`));
+    }
+    assert.match(src, /width="1200"/);
+    assert.match(src, /height="900"/);
+    assert.match(src, /width="416"/);
+    assert.match(src, /height="272"/);
+    assert.match(src, /id="kb-pull-on"/);
+    assert.match(src, /id="kb-pull-off"/);
+    assert.doesNotMatch(src, /is:inline/);
+  });
+});
