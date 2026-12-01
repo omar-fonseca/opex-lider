@@ -93,4 +93,47 @@ test.describe('Base responsive compartida', () => {
       await expect(page.locator('html')).not.toHaveAttribute('data-presentation-active');
     }
   });
+
+  test('P01 conserva el hero dentro del marco', async ({ page }) => {
+    test.setTimeout(90_000);
+    for (const viewport of VIEWPORTS) {
+      await page.setViewportSize(viewport);
+      await page.goto('/introduccion/', { waitUntil: 'networkidle' });
+      await expectFrameIntact(page, `P01 ${viewport.width}`);
+      const hero = page.locator('#intro-hero-img');
+      const place = await hero.evaluate((img: HTMLImageElement) => {
+        const well = img.closest('figure')!.getBoundingClientRect();
+        const deck = document.getElementById('intro-cards-workbench')!.getBoundingClientRect();
+        const style = getComputedStyle(img);
+        return {
+          complete: img.complete,
+          naturalWidth: img.naturalWidth,
+          naturalHeight: img.naturalHeight,
+          objectFit: style.objectFit,
+          wellWidth: well.width,
+          wellRight: well.right,
+          wellTop: well.top,
+          wellLeft: well.left,
+          deckRight: deck.right,
+          deckBottom: deck.bottom,
+          deckLeft: deck.left,
+          viewport: window.innerWidth,
+        };
+      });
+      expect(place.complete).toBe(true);
+      expect(place.naturalWidth).toBe(1200);
+      expect(place.naturalHeight).toBe(900);
+      expect(place.objectFit).toBe('contain');
+      expect(place.wellWidth).toBeLessThanOrEqual(900.5);
+      expect(place.wellRight).toBeLessThanOrEqual(place.viewport + 1);
+      expect(place.wellLeft).toBeGreaterThanOrEqual(-1);
+      if (viewport.width >= 1200) {
+        expect(place.wellLeft).toBeGreaterThanOrEqual(place.deckRight - 2);
+      }
+      if (viewport.width <= 480) {
+        expect(place.wellTop).toBeGreaterThanOrEqual(place.deckBottom - 2);
+        expect(Math.abs(place.wellLeft - place.deckLeft)).toBeLessThan(24);
+      }
+    }
+  });
 });

@@ -1436,3 +1436,86 @@ html[data-presentation-active="true"] .reader-footer {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* Ilustración de estudio a la derecha de las cuatro tarjetas. El pozo no recorta la foto. */
+.intro-concepts-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  min-width: 0;
+}
+
+.intro-hero-well {
+  margin: 16px 0 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--accent-border);
+  background: #10182b;
+  width: min(100%, var(--pres-hero-max));
+  max-width: min(100%, var(--pres-hero-max));
+  aspect-ratio: 1200 / 900;
+  justify-self: stretch;
+  align-self: start;
+}
+
+.intro-hero-well picture,
+.intro-hero-well img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.intro-hero-well img {
+  object-fit: contain;
+  object-position: center;
+  background: #10182b;
+}
+
+html[data-presentation-active="true"] .intro-hero-well {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .intro-concepts-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 240px);
+    gap: 16px;
+  }
+
+  .intro-hero-well {
+    margin-top: clamp(10px, 1.5vh, 18px);
+    justify-self: end;
+  }
+
+  .intro-concepts-layout .intro-card-main-grid {
+    grid-template-columns: minmax(128px, 0.3fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .intro-concepts-layout .intro-card-3d[data-card-state="active"] {
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+
+  .intro-concepts-layout .intro-edu-svg {
+    max-height: 96px;
+  }
+}
+
+@media (max-height: 820px) and (min-width: 1200px) {
+  .intro-concepts-layout .intro-edu-svg {
+    max-height: 72px;
+  }
+
+  .intro-concepts-layout .intro-deck-workbench {
+    margin-top: 0;
+    padding-top: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-hero-well,
+  .intro-hero-well img {
+    animation: none !important;
+    transition: none !important;
+  }
+}

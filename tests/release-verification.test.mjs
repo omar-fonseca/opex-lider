@@ -731,3 +731,67 @@ describe('11. Modo presentación de la página 04', () => {
     );
   });
 });
+
+describe('12. Ilustración hero de la página 01', () => {
+  const PAGE01_DIR = 'images/page-01';
+  const PAGE01_COMMIT = [
+    ['opex-hero.avif', '30a2da07c221d35d247dc9e230d50593a1486b231c0f9ac4f3cdc2fe4aa42388', 40360],
+    ['opex-hero.webp', '20a20505862b683cf918d7bf78dc2d48a41d28dab1786eebcb8395630d506560', 53134],
+  ];
+
+  function listFiles(dir) {
+    assert.ok(fs.existsSync(dir), `Falta el directorio ${dir}`);
+    return fs.readdirSync(dir).filter((name) => fs.statSync(path.join(dir, name)).isFile()).sort();
+  }
+
+  function assertPage01Tree(dir) {
+    const names = listFiles(dir);
+    const expected = PAGE01_COMMIT.map(([name]) => name).sort();
+    assert.deepEqual(names, expected, `${dir} debe contener exactamente los 2 archivos del hero`);
+    for (const [name, sha, bytes] of PAGE01_COMMIT) {
+      const buf = fs.readFileSync(path.join(dir, name));
+      assert.equal(buf.length, bytes, `Tamaño inesperado de ${name}`);
+      const digest = crypto.createHash('sha256').update(buf).digest('hex');
+      assert.equal(digest, sha, `SHA-256 inesperado de ${name}`);
+    }
+  }
+
+  test('public/images/page-01 contiene el WebP y el AVIF con SHA y tamaño únicos', () => {
+    assertPage01Tree(path.join(ROOT_DIR, 'public', PAGE01_DIR));
+    const own = new Set(PAGE01_COMMIT.map(([, sha]) => sha));
+    assert.equal(own.size, PAGE01_COMMIT.length);
+    const imagesRoot = path.join(ROOT_DIR, 'public', 'images');
+    const seen = new Set();
+    for (const dir of fs.readdirSync(imagesRoot)) {
+      const abs = path.join(imagesRoot, dir);
+      if (!fs.statSync(abs).isDirectory() || dir === 'page-01') continue;
+      for (const name of fs.readdirSync(abs)) {
+        const filePath = path.join(abs, name);
+        if (!fs.statSync(filePath).isFile()) continue;
+        const digest = crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+        seen.add(digest);
+      }
+    }
+    for (const sha of own) {
+      assert.equal(seen.has(sha), false, `El SHA ${sha} ya existe en otro asset`);
+    }
+  });
+
+  test('dist/images/page-01 repite esos 2 archivos', () => {
+    assert.ok(fs.existsSync(DIST_DIR), 'El directorio dist/ debe existir (ejecutar npm run build antes)');
+    assertPage01Tree(path.join(DIST_DIR, PAGE01_DIR));
+  });
+
+  test('La página declara picture AVIF + WebP 1200×900 sin alfa ni animación', () => {
+    const src = fs.readFileSync(path.join(ROOT_DIR, 'src/pages/introduccion.astro'), 'utf8');
+    assert.match(src, /<picture>/);
+    assert.match(src, /type="image\/avif"/);
+    assert.match(src, /srcset="\/images\/page-01\/opex-hero\.avif"/);
+    assert.match(src, /src="\/images\/page-01\/opex-hero\.webp"/);
+    assert.match(src, /width="1200"/);
+    assert.match(src, /height="900"/);
+    assert.match(src, /id="intro-hero-img"/);
+    assert.doesNotMatch(src, /loading="lazy"/);
+    assert.doesNotMatch(src, /is:inline/);
+  });
+});
