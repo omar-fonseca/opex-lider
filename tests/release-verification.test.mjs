@@ -564,21 +564,21 @@ describe('8. Estado funcional único de la página 02', () => {
 describe('9. Ilustraciones estáticas de la página 03 (OPEX-P03-ART-INTEGRATION-03)', () => {
   const PAGE03_DIR = 'images/page-03';
   const PAGE03_COMMIT = [
-    ['lp-actividades-card.webp', '0b36dacbfd3a112814ffbc0e4b0aa9b7ce83b91133d675a5fcdaec22fff0dade', 22132],
-    ['lp-actividades.avif', '7fcf215a4bab2845d542d016c08c1f397b2b50fa2c0f5c34073682ab2e8818e8', 71024],
-    ['lp-actividades.webp', 'c394d5096df4efe2ccdb14747d47e975e42fb91693aaf5b074fcbd55d1cc29a2', 80500],
-    ['lp-decisiones-card.webp', 'c76d221182e8fe998f31281fb0d57a687d21b83b49d8c6b782fa66c920b0d271', 20044],
-    ['lp-decisiones.avif', '3688df48ee5657e0fe48eb3ff804bcf2c1d0ef11f9c7d90467fd2f156f3019e9', 63542],
-    ['lp-decisiones.webp', 'b7d3e6ebcc5339827e58500872e6602f5d2ca905e9bd06d7a95c178793b56dfd', 67524],
-    ['lp-lider-card.webp', '43c10595511332273f4fc7f2e9f6951e6f665807f0a6a06b21a057604f31e4af', 12684],
-    ['lp-lider.avif', 'ea4261b0f9629b4a9bf1ebf200ffdbb2ce54f21cd5900388b4ea9d71b6ad343d', 60641],
-    ['lp-lider.webp', '7572c105e4de5cdd21209f9cf63cb0536c04df18772e70e98160838cc495ab6b', 62046],
-    ['lp-personas-card.webp', '2998f5790ab15c13c65fa7633c3e278fde3f900aa4b62d7184ba031a0886c7d8', 18840],
-    ['lp-personas.avif', '91c08d0e5eda129298c4664da5c011c12fe6c9e7655639078a570315bef2f4a6', 56287],
-    ['lp-personas.webp', '4911f740356eb7ee497547877cb495b7e16181184b88e6a913e0d3701196e04e', 66084],
-    ['lp-resultados-card.webp', 'f073691da8172baa5f0bbd0908ac04a9c8195f1c41f3a3d63e0132e0e91d4a5e', 19634],
-    ['lp-resultados.avif', '63635b52876134e605ae2c1aa819f7207881351440c192c21929d803db80cb91', 66907],
-    ['lp-resultados.webp', 'e0d7c63f3176a18c88e74b777b0a23113cc1a8a0a95dfd1ca1234fb13f1a04b6', 73676],
+    ['lp-actividades-card.webp', 'f256fb586ded0622b43304baf9cf8539da6b5901fd39057a948d8db6f63d92ec', 14170],
+    ['lp-actividades.avif', '59a66654bc39b0a600de0a6008b56df5ae6dbb53266b26150fc7101cdbaa4748', 93029],
+    ['lp-actividades.webp', '95efd46ddf6010c30915486ae7ea4e1d1e426d48377423b9e4b56cefa281b6e4', 58626],
+    ['lp-decisiones-card.webp', 'c4dce72b83b92256dc89e428d7be617606807e94fdfac302d7f38f760a7593a2', 13970],
+    ['lp-decisiones.avif', 'd39e8a82e88c93434ae3fa603d97d00e550f2f3d113b1a44f4477ed43874c895', 88579],
+    ['lp-decisiones.webp', '41f06396edde603640388a2df613e57c0dd18312bd9387f74152c9908dd19118', 56170],
+    ['lp-lider-card.webp', '8586adfdbb32ebaa4432640f5522f0af23fd71ac1d42fbf64532305e41fb5e8d', 13670],
+    ['lp-lider.avif', '063defb03eb982e9f0f87d11545afea9f3880b0d491833623d2472dd89823aa4', 85506],
+    ['lp-lider.webp', '53acaec28ea839c49e5b6fa7091d3387ae9fe7638709b4c5ad7e1b8c6e639f04', 55938],
+    ['lp-personas-card.webp', 'f6e82a443682cd73083af4e29e1590c59bea8c13a7ad0dd5c6ee5b6eeda1d205', 13274],
+    ['lp-personas.avif', '1c46e6780097fe2f10b445b7b6e5a04e0b63839a983364b0805e8fc3bb84eeaa', 88545],
+    ['lp-personas.webp', '31b82ac0e2ea105b720e2385465ca7c1b72d97a120d67d912d6133cf64d3a46b', 55502],
+    ['lp-resultados-card.webp', 'e661eae88bf72e91fbd779ca5f8f916fc4b8d0261490b48f45f9dab6e606eb5e', 13102],
+    ['lp-resultados.avif', 'cd3c40dfe97814c74f1fc1efd366c8a2b5c34c8cf01405cea4b101425382e194', 85467],
+    ['lp-resultados.webp', '8eb672ab8da036b724357a43f9f4d56de35df19e6bbd97a8c9f454d973154c8b', 54084],
   ];
 
   function listFiles(dir) {
