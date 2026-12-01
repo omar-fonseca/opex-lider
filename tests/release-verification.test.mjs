@@ -932,3 +932,65 @@ describe('14. Ilustración de la página 05 (OL-15)', () => {
     assert.doesNotMatch(src, /is:inline/);
   });
 });
+
+describe('15. Ilustraciones de la página 07 (OL-16)', () => {
+  const PAGE07_DIR = 'images/page-07';
+  const PAGE07_COMMIT = [
+    ['kb-cuello-botella.avif', 'c628b2db00a85e0e7d372aba6808f0d3b4080d86ac1726487fb6df763391fe37', 49269],
+    ['kb-cuello-botella.webp', '876ebdc6067b03b6b94f1b56a8e1176d85f63ba0a80ad87212fbe1b4ebfe4a00', 61010],
+    ['kb-flujo-nivelado.avif', 'b97ac358920894d9583d6e5d3d85ea6fa55795d2da2c2d6858ce15447874f4a9', 41031],
+    ['kb-flujo-nivelado.webp', '929f5ee8d673d36d0bf5afd3c74fd1462df9b041eb72a84ae8ceda043c4383fe', 52886],
+  ];
+
+  function listFiles(dir) {
+    assert.ok(fs.existsSync(dir), `Falta el directorio ${dir}`);
+    return fs.readdirSync(dir).filter((name) => fs.statSync(path.join(dir, name)).isFile()).sort();
+  }
+
+  function assertPage07Tree(dir) {
+    const names = listFiles(dir);
+    assert.deepEqual(names, PAGE07_COMMIT.map(([name]) => name).sort());
+    const digests = PAGE07_COMMIT.map(([, sha]) => sha);
+    assert.equal(new Set(digests).size, digests.length, 'Los SHA de P07 deben ser únicos entre sí');
+    for (const [name, sha, bytes] of PAGE07_COMMIT) {
+      const buf = fs.readFileSync(path.join(dir, name));
+      assert.equal(buf.length, bytes, `Tamaño inesperado de ${name}`);
+      assert.equal(crypto.createHash('sha256').update(buf).digest('hex'), sha);
+    }
+  }
+
+  test('public/images/page-07 contiene 4 archivos con SHA único frente al resto', () => {
+    assertPage07Tree(path.join(ROOT_DIR, 'public', PAGE07_DIR));
+    const own = new Set(PAGE07_COMMIT.map(([, sha]) => sha));
+    const imagesRoot = path.join(ROOT_DIR, 'public', 'images');
+    for (const dir of fs.readdirSync(imagesRoot)) {
+      const abs = path.join(imagesRoot, dir);
+      if (!fs.statSync(abs).isDirectory() || dir === 'page-07') continue;
+      for (const name of fs.readdirSync(abs)) {
+        const filePath = path.join(abs, name);
+        if (!fs.statSync(filePath).isFile()) continue;
+        const digest = crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+        assert.equal(own.has(digest), false, `El SHA de ${dir}/${name} choca con P07`);
+      }
+    }
+  });
+
+  test('dist/images/page-07 repite esos 4 archivos', () => {
+    assert.ok(fs.existsSync(DIST_DIR));
+    assertPage07Tree(path.join(DIST_DIR, PAGE07_DIR));
+  });
+
+  test('El simulador declara las dos escenas y conserva WIP = 2 como política base', () => {
+    const src = fs.readFileSync(
+      path.join(ROOT_DIR, 'src/components/diagrams/KanbanWipSimulator.astro'),
+      'utf8'
+    );
+    assert.match(src, /const WIP_LIMIT = 2;/);
+    assert.match(src, /\/images\/page-07\/kb-flujo-nivelado\.webp/);
+    assert.match(src, /\/images\/page-07\/kb-flujo-nivelado\.avif/);
+    assert.match(src, /\/images\/page-07\/kb-cuello-botella\.webp/);
+    assert.match(src, /\/images\/page-07\/kb-cuello-botella\.avif/);
+    assert.match(src, /data-kb-limit="4"/);
+    assert.doesNotMatch(src, /is:inline/);
+  });
+});

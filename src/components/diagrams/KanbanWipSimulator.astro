@@ -57,6 +57,19 @@
           <strong class="kb-telemetry-val kb-val-success" id="telemetry-done-bars">50 barras</strong>
           <span class="kb-telemetry-sub" id="telemetry-done-lots">1 lote entregado</span>
         </div>
+        <div class="kb-telemetry-divider" aria-hidden="true"></div>
+        <div class="kb-telemetry-item">
+          <span class="kb-telemetry-label">BLOQUEOS</span>
+          <strong class="kb-telemetry-val" id="kb-block-count">0</strong>
+          <span class="kb-telemetry-sub">intentos sobre el tope</span>
+        </div>
+      </div>
+      <div class="kb-wip-limit-bar" role="group" aria-label="Elegir el límite de trabajo en curso">
+        <span class="kb-telemetry-label">LÍMITE WIP</span>
+        <button type="button" class="kb-limit-btn" data-kb-limit="1" aria-pressed="false">1</button>
+        <button type="button" class="kb-limit-btn is-active" data-kb-limit="2" aria-pressed="true">2</button>
+        <button type="button" class="kb-limit-btn" data-kb-limit="3" aria-pressed="false">3</button>
+        <button type="button" class="kb-limit-btn" data-kb-limit="4" aria-pressed="false">4</button>
       </div>
 
       <!-- Alerta visual de límite WIP (solo se muestra cuando se intenta sobrepasar 2/2) -->
@@ -106,7 +119,7 @@
             <span class="kb-wip-tag" id="col-wip-tag">WIP: 0 / 2 MÁX</span>
           </div>
           <p class="kb-col-policy-cue">
-            Política explícita de esta celda: <strong>máx. 2 lotes activos</strong> (2 estaciones CNC) para evitar colas ocultas.
+            Política explícita de esta celda: <strong id="kb-wip-policy">máx. 2 lotes activos</strong> para evitar colas ocultas.
           </p>
           <div class="kb-cards-stack-slot" id="slot-process" aria-label="Ranura de trabajos en proceso">
             <!-- 2 Ranuras fijas para notas en proceso o espacios disponibles -->
@@ -371,6 +384,51 @@
 
   </div>
 </div>
+
+<section class="kb-flow-compare" id="kb-flow-compare" aria-live="polite">
+  <p class="kb-flow-status" id="kb-flow-status">Estado del tablero: flujo nivelado. En proceso está por debajo del límite.</p>
+  <article class="kb-flow-card is-active" id="kb-card-nivelado" data-flow="nivelado">
+    <figure class="kb-flow-well">
+      <picture>
+        <source type="image/avif" srcset="/images/page-07/kb-flujo-nivelado.avif" />
+        <img
+          id="kb-flow-nivelado-img"
+          src="/images/page-07/kb-flujo-nivelado.webp"
+          width="1200"
+          height="900"
+          alt="Operario junto a una cinta con dos cajas, flechas verdes y los iconos de visto y onda, sobre una plataforma azul noche."
+          decoding="async"
+        />
+      </picture>
+    </figure>
+    <div class="kb-flow-copy">
+      <span class="kb-flow-badge" id="kb-badge-nivelado">Estado actual</span>
+      <h3>Flujo nivelado</h3>
+      <p id="kb-copy-nivelado">En proceso está por debajo del límite. Cada lote que termina libera un cupo para jalar el siguiente.</p>
+    </div>
+  </article>
+  <article class="kb-flow-card" id="kb-card-cuello" data-flow="cuello">
+    <figure class="kb-flow-well">
+      <picture>
+        <source type="image/avif" srcset="/images/page-07/kb-cuello-botella.avif" />
+        <img
+          id="kb-flow-cuello-img"
+          src="/images/page-07/kb-cuello-botella.webp"
+          width="1200"
+          height="900"
+          alt="Una pila de cajas satura la cinta mientras dos operarios levantan los brazos entre triángulos de alerta, sobre una plataforma azul noche."
+          decoding="async"
+        />
+      </picture>
+    </figure>
+    <div class="kb-flow-copy">
+      <span class="kb-flow-badge" id="kb-badge-cuello">En espera</span>
+      <h3>Cuello de botella · WIP saturado</h3>
+      <p id="kb-copy-cuello">Aparece cuando En proceso llega al límite o un jale queda bloqueado.</p>
+      <p id="kb-copy-cuello-accion">La acción es terminar un lote antes de meter trabajo nuevo.</p>
+    </div>
+  </article>
+</section>
 
 <style is:global>
   /* =========================================================================
@@ -1588,6 +1646,164 @@
       width: calc(100% - 24px);
     }
   }
+  .kb-wip-limit-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .kb-limit-btn {
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-card);
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .kb-limit-btn.is-active {
+    border-color: var(--accent-border);
+    background: var(--accent-subtle);
+  }
+
+  .kb-limit-btn:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+  }
+
+  .kb-flow-compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    width: min(100% - 32px, 1100px);
+    margin: 22px auto 8px;
+  }
+
+  .kb-flow-status {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: var(--type-body);
+    line-height: 1.45;
+  }
+
+  .kb-flow-card {
+    min-width: 0;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--card-bg);
+    opacity: 0.78;
+  }
+
+  .kb-flow-card.is-active {
+    opacity: 1;
+  }
+
+  .kb-flow-card.is-active[data-flow="nivelado"] {
+    border-color: var(--status-green);
+    box-shadow: 0 0 0 1px var(--status-green);
+  }
+
+  .kb-flow-card.is-active[data-flow="cuello"] {
+    border-color: var(--status-amber);
+    box-shadow: 0 0 0 1px var(--status-amber);
+  }
+
+  .kb-flow-card.is-active[data-flow="cuello"].is-over {
+    border-color: var(--status-red);
+    box-shadow: 0 0 0 1px var(--status-red);
+  }
+
+  .kb-flow-well {
+    margin: 0 0 10px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--accent-border);
+    background: #10182b;
+    aspect-ratio: 1200 / 900;
+  }
+
+  .kb-flow-well picture,
+  .kb-flow-well img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #10182b;
+  }
+
+  .kb-flow-copy h3 {
+    margin: 6px 0;
+    color: var(--text-primary);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(22px, 2vw, 32px);
+    line-height: 1.15;
+  }
+
+  .kb-flow-copy p {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: "DM Sans", sans-serif;
+    font-size: var(--type-body);
+    line-height: 1.45;
+  }
+
+  .kb-flow-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--text-secondary);
+    font-family: "DM Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .kb-flow-card.is-active .kb-flow-badge {
+    color: var(--text-primary);
+    border-color: var(--status-green);
+  }
+
+  .kb-flow-card.is-active[data-flow="cuello"] .kb-flow-badge {
+    border-color: var(--status-amber);
+  }
+
+  .kb-flow-card.is-active[data-flow="cuello"].is-over .kb-flow-badge {
+    border-color: var(--status-red);
+  }
+
+  @media (max-width: 800px) {
+    .kb-flow-compare {
+      grid-template-columns: minmax(0, 1fr);
+      width: min(100% - 28px, 1100px);
+      margin-inline: 14px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .kb-flow-well {
+      aspect-ratio: auto;
+      height: 156px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kb-flow-well img {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
 </style>
 
 <script>
@@ -1617,6 +1833,8 @@
   const TOTAL_LOTS = 20;
   const BARS_PER_LOT = 50;
   const WIP_LIMIT = 2;
+  let wipLimit = WIP_LIMIT;
+  let blockedPulls = 0;
 
   // Catálogo de 3 familias operacionales y sus 3 colores de papel físico (Amarillo, Rosado, Cian)
   const WORK_TYPES = [
@@ -1933,8 +2151,8 @@
       if (pendingLotsEl) pendingLotsEl.textContent = `${pendingLotsCount} lote${pendingLotsCount === 1 ? '' : 's'} pendiente${pendingLotsCount === 1 ? '' : 's'}`;
       if (wipBarsEl) wipBarsEl.textContent = `${wipBars} barras`;
       if (wipBadgeEl) {
-        wipBadgeEl.textContent = `${processLots.length} / ${WIP_LIMIT} lotes MÁX`;
-        wipBadgeEl.style.color = processLots.length >= WIP_LIMIT ? '#ef4444' : 'var(--accent-text)';
+        wipBadgeEl.textContent = `${processLots.length} / ${wipLimit} lotes MÁX`;
+        wipBadgeEl.style.color = processLots.length >= wipLimit ? '#ef4444' : 'var(--accent-text)';
       }
       if (doneBarsEl) doneBarsEl.textContent = `${doneBars.toLocaleString('es-CO')} barras`;
       if (doneLotsEl) {
@@ -1946,11 +2164,11 @@
         colPendingCounter.textContent = `${pendingLotsCount} por iniciar (${pendingBars} barras)`;
       }
       if (colProcessEl) {
-        colProcessEl.classList.toggle('is-wip-full', processLots.length >= WIP_LIMIT);
+        colProcessEl.classList.toggle('is-wip-full', processLots.length >= wipLimit);
       }
       if (colWipTag) {
-        colWipTag.textContent = `WIP: ${processLots.length} / ${WIP_LIMIT} MÁX`;
-        if (processLots.length >= WIP_LIMIT) {
+        colWipTag.textContent = `WIP: ${processLots.length} / ${wipLimit} MÁX`;
+        if (processLots.length >= wipLimit) {
           colWipTag.style.borderColor = '#ef4444';
           colWipTag.style.color = '#ef4444';
         } else {
@@ -2014,13 +2232,13 @@
         });
 
         // Ranuras libres hasta completar WIP_LIMIT = 2
-        const freeSlots = WIP_LIMIT - processLots.length;
+        const freeSlots = wipLimit - processLots.length;
         for (let i = 0; i < freeSlots; i++) {
           const stationIdx = processLots.length + i + 1;
           const emptySlot = document.createElement('div');
           emptySlot.className = 'kb-empty-wip-slot';
           emptySlot.innerHTML = `
-            <span>Estación CNC 0${stationIdx} · Cupo WIP disponible (${stationIdx} de ${WIP_LIMIT})</span>
+            <span>Estación CNC 0${stationIdx} · Cupo WIP disponible (${stationIdx} de ${wipLimit})</span>
             <small>Señal Pull activa: listo para jalar 1 lote de 50 barras</small>
           `;
           slotProcess.appendChild(emptySlot);
@@ -2047,6 +2265,52 @@
       if (btnFinishLot) {
         (btnFinishLot as HTMLButtonElement).disabled = processLots.length === 0;
       }
+
+      const policy = document.getElementById('kb-wip-policy');
+      if (policy) policy.textContent = `máx. ${wipLimit} lotes activos`;
+      const blocks = document.getElementById('kb-block-count');
+      if (blocks) blocks.textContent = String(blockedPulls);
+      const saturated = processLots.length >= wipLimit;
+      const overLimit = processLots.length > wipLimit;
+      const nivelado = document.getElementById('kb-card-nivelado');
+      const cuello = document.getElementById('kb-card-cuello');
+      const status = document.getElementById('kb-flow-status');
+      const badgeNivelado = document.getElementById('kb-badge-nivelado');
+      const badgeCuello = document.getElementById('kb-badge-cuello');
+      const copyNivelado = document.getElementById('kb-copy-nivelado');
+      const copyCuello = document.getElementById('kb-copy-cuello');
+      const copyAccion = document.getElementById('kb-copy-cuello-accion');
+      nivelado?.classList.toggle('is-active', !saturated);
+      cuello?.classList.toggle('is-active', saturated);
+      cuello?.classList.toggle('is-over', overLimit);
+      nivelado?.setAttribute('aria-current', !saturated ? 'true' : 'false');
+      cuello?.setAttribute('aria-current', saturated ? 'true' : 'false');
+      if (badgeNivelado) badgeNivelado.textContent = saturated ? 'En espera' : 'Estado actual';
+      if (badgeCuello) badgeCuello.textContent = saturated ? 'Estado actual' : 'En espera';
+      if (copyNivelado) {
+        copyNivelado.textContent = saturated
+          ? 'El flujo está nivelado cuando En proceso queda por debajo del límite.'
+          : `En proceso va en ${processLots.length} de ${wipLimit}. Cada lote que termina libera un cupo.`;
+      }
+      if (copyCuello) {
+        copyCuello.textContent = !saturated
+          ? 'Aparece cuando En proceso llega al límite o un jale queda bloqueado.'
+          : overLimit
+            ? `En proceso va en ${processLots.length} y el límite quedó en ${wipLimit}: hay más lotes que estaciones.`
+            : `En proceso está en ${processLots.length} de ${wipLimit}: el cupo de la cinta está lleno.`;
+      }
+      if (copyAccion) {
+        copyAccion.textContent = !saturated
+          ? 'La acción es terminar un lote antes de meter trabajo nuevo.'
+          : blockedPulls > 0
+            ? `Ya hubo ${blockedPulls} jale${blockedPulls === 1 ? '' : 's'} bloqueado${blockedPulls === 1 ? '' : 's'}. Termina un lote antes de jalar otro.`
+            : 'Termina un lote en proceso antes de jalar el siguiente.';
+      }
+      if (status) {
+        status.textContent = saturated
+          ? `Estado del tablero: cuello de botella. En proceso está en ${processLots.length} de ${wipLimit}.`
+          : `Estado del tablero: flujo nivelado. En proceso va en ${processLots.length} de ${wipLimit}.`;
+      }
     }
 
     // =========================================================================
@@ -2058,9 +2322,16 @@
       alertToast.hidden = false;
       alertToast.setAttribute('aria-hidden', 'false');
 
+      blockedPulls += 1;
+      const blocksNow = document.getElementById('kb-block-count');
+      if (blocksNow) blocksNow.textContent = String(blockedPulls);
+      const headline = document.querySelector('.kb-alert-headline');
+      if (headline) {
+        headline.textContent = `RESTRICCIÓN DE CAPACIDAD: TOPE WIP ALCANZADO (${processLots.length} / ${wipLimit} LOTES MÁX)`;
+      }
       if (feedbackBanner) {
         feedbackBanner.textContent =
-          '⛔ Límite WIP alcanzado (2 / 2 lotes). La política de la celda bloquea un 3.er lote: termina primero un lote activo.';
+          `⛔ Límite WIP alcanzado (${processLots.length} / ${wipLimit} lotes). La política de la celda bloquea otro lote: termina primero un lote activo.`;
       }
 
       if (alertTimer) window.clearTimeout(alertTimer);
@@ -2081,7 +2352,7 @@
 
     function startNextLot() {
       // 1. Comprobar si se excede el límite WIP = 2
-      if (processLots.length >= WIP_LIMIT) {
+      if (processLots.length >= wipLimit) {
         showWipAlert();
         return;
       }
@@ -2107,7 +2378,7 @@
 
       const remainingPending = TOTAL_LOTS - completedLots.length - processLots.length;
       if (feedbackBanner) {
-        feedbackBanner.textContent = `Señal Pull ejecutada: ${newLot.id} (Nota ${newLot.colorLabel}) ingresa a En Proceso (${processLots.length}/${WIP_LIMIT} WIP). Quedan ${remainingPending} lotes en cola.`;
+        feedbackBanner.textContent = `Señal Pull ejecutada: ${newLot.id} (Nota ${newLot.colorLabel}) ingresa a En Proceso (${processLots.length}/${wipLimit} WIP). Quedan ${remainingPending} lotes en cola.`;
       }
 
       renderBoardState();
@@ -2141,7 +2412,7 @@
       completedLots.push(finishedLot);
 
       if (feedbackBanner) {
-        feedbackBanner.textContent = `✓ ${finishedLot.id} (Nota ${finishedLot.colorLabel}) terminado y registrado en Archivo (${completedLots.length * BARS_PER_LOT} barras listas). Se liberó 1 cupo WIP (${processLots.length}/${WIP_LIMIT}).`;
+        feedbackBanner.textContent = `✓ ${finishedLot.id} (Nota ${finishedLot.colorLabel}) terminado y registrado en Archivo (${completedLots.length * BARS_PER_LOT} barras listas). Se liberó 1 cupo WIP (${processLots.length}/${wipLimit}).`;
       }
 
       renderBoardState();
@@ -2158,13 +2429,14 @@
       completedLots = [createLot(1, 'done')];
       processLots = [];
       nextLotNumber = 2;
+      blockedPulls = 0;
       hideWipAlert();
       closeTray();
       closeNoteInspector(false);
 
       if (feedbackBanner) {
         feedbackBanner.textContent =
-          'Pedido reiniciado: 1 lote terminado (LOT-01, 50 barras), 19 lotes pendientes (950 barras), 0 en proceso (WIP 0/2).';
+          `Pedido reiniciado: 1 lote terminado (LOT-01, 50 barras), 19 lotes pendientes (950 barras), 0 en proceso (WIP 0/${wipLimit}).`;
       }
 
       renderBoardState();
@@ -2269,7 +2541,7 @@
           lot.status === 'done'
             ? 'Terminado y registrado en Archivo'
             : lot.status === 'process'
-              ? `En proceso activo (WIP ${processLots.length}/${WIP_LIMIT})`
+              ? `En proceso activo (WIP ${processLots.length}/${wipLimit})`
               : 'En cola de espera (Pendiente de señal Pull)';
       }
 
@@ -2490,6 +2762,20 @@
           closeTechDiagnosis();
         }
       }
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-kb-limit]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const next = Number(button.getAttribute('data-kb-limit'));
+        if (!Number.isInteger(next) || next < 1 || next > 4) return;
+        wipLimit = next;
+        document.querySelectorAll<HTMLButtonElement>('[data-kb-limit]').forEach((peer) => {
+          const active = Number(peer.getAttribute('data-kb-limit')) === wipLimit;
+          peer.classList.toggle('is-active', active);
+          peer.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        renderBoardState();
+      });
     });
 
     // Render inicial
