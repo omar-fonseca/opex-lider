@@ -637,21 +637,21 @@ describe('9. Ilustraciones estáticas de la página 03 (OPEX-P03-ART-INTEGRATION
 describe('10. Ilustraciones estáticas de la página 04 (OPEX-P04-ART-INTEGRATION-01)', () => {
   const PAGE04_DIR = 'images/page-04';
   const PAGE04_COMMIT = [
-    ['pa-actividades-card.webp', '9c5fd201cce6cc31b5f5ea0a197245445149cc934cd2c74af392ca28cadee0b1', 16574],
-    ['pa-actividades.avif', '68887f37a0f590e5357d73cdeca6cf8067c44920baa633dd45774c08887038ac', 20991],
-    ['pa-actividades.webp', 'ffe66136714d9ec747aa423804f016fb34b0ac4916b8211347bbf04c2540b209', 44168],
-    ['pa-entrada-card.webp', 'e7ba25f5efecbfe8caeaf2540353074255fdcc5932f0105be092947f8987184f', 15994],
-    ['pa-entrada.avif', 'd967a11ffe28e2da4e0d1bef7c13165f2102f92948037eb201ad4ef5f750beb3', 20151],
-    ['pa-entrada.webp', '26dd025cd607933f427e5c78bc627be9b150c682877867e6a868b46379e644ee', 42290],
-    ['pa-retroalimentacion-card.webp', 'b1afbb0372437fca59ea8280710dd64b95be30e0f28580d505101b566934649c', 17328],
-    ['pa-retroalimentacion.avif', 'a4f7deefe0a9a13323c3b18138de63a7da6e6063a47432ef8ca857c8a3d45db0', 22049],
-    ['pa-retroalimentacion.webp', '10a5d36aadd720614d0685158cc99c5f5a63aaa2faa5b77c0f39e15c92787f6a', 47062],
-    ['pa-salida-card.webp', '88716234f0e93fd4ab3af921ed0e5c0eb5bb4723219bb8101e6635a5467bc370', 17610],
-    ['pa-salida.avif', 'f6cca4a18dd4a5af0808df8519e72ad32fd49a312c4c2052deb843b31c0c0802', 23673],
-    ['pa-salida.webp', 'bb8f14d2a82402554316fdc2cb671d998c634af1ce1e14fd6084cbd7c02c76c0', 48320],
-    ['pa-transformacion-card.webp', 'd79908479f2c5e4019f64e56ce9b37965c330fbc668624c4b4f652cadb591b95', 16346],
-    ['pa-transformacion.avif', '3b35ef7f94906d961c1967b848f23f48e301baf1b86840fcedc45208e7f071a2', 19923],
-    ['pa-transformacion.webp', '1b56decda0a7c309c55e36bd2b96e2a815bed4f59c154bc3d3da0a5626ddb597', 41992],
+    ['pa-actividades-card.webp', 'f9044c813e77abccf03cc27ee32d7f533ddb6cc57ae25caebf600f93775a7891', 15158],
+    ['pa-actividades.avif', 'd1648f602fd8de0f8d35a97e501f355427b24f71b49cc49c84620cdc6ec985fb', 94529],
+    ['pa-actividades.webp', '1d8ee9c1b85297998490dc8cd735160a138379388324efaaba44f8cfc200ac62', 60006],
+    ['pa-entrada-card.webp', 'd22ce7eb352ebbdeef98aef76e000744221667c5b5bab68c010107a620d6d85c', 11458],
+    ['pa-entrada.avif', 'f7a3516ba8144111d98e6cea3c1ee3f20acef77c1eeef56a93a93cb14d3c7c58', 81741],
+    ['pa-entrada.webp', '23721c42b5ed86b6e1c00277fe065d9d0549dae426b46703c2a4b6ef94ee467e', 49600],
+    ['pa-retroalimentacion-card.webp', 'd8a2345e14a9a5661a2fa18c877267dc29ba8a76a81be32439391719a5e1f3fb', 12950],
+    ['pa-retroalimentacion.avif', 'a36b7d16955ea9d45ce001dccb6b5d02b6dc2b63dfae90705c6b0d3d6bbde947', 89589],
+    ['pa-retroalimentacion.webp', 'd0a002d56b432dcfb46e8dc0c2aa0cb356a0c7e6557919bcf433b921e86bbb41', 55352],
+    ['pa-salida-card.webp', '6f5022a1d36aa410ffc482d0272894a4337380b66b87535730d41e3f26175513', 13046],
+    ['pa-salida.avif', '57516753e6302f42adf614d49bac611da1d05c9d3046eb107f3374c5fc2be6d2', 92042],
+    ['pa-salida.webp', '018b2fdede66b8433a3cb23b7e98c4ef9381ad7efcafdc82584919cd39b381e8', 56748],
+    ['pa-transformacion-card.webp', '7f849a04ff7b88aa6398201aac351d0372afb7dd735b0ff66e9eb79086be28c0', 12970],
+    ['pa-transformacion.avif', '4abc6a29b011356a9e0f2f09cdc4b33bd0992690dbc1ffb4905ba0a8db4ea8b8', 91908],
+    ['pa-transformacion.webp', 'ff4201992a101fb6a5c750d81abea08c0f12d8a1521cef722b3959ba756d4ad7', 56494],
   ];
 
   function listFiles(dir) {
