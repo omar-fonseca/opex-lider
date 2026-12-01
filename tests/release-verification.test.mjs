@@ -791,7 +791,7 @@ describe('12. Ilustración hero de la página 01', () => {
     assert.match(src, /width="1200"/);
     assert.match(src, /height="900"/);
     assert.match(src, /id="intro-hero-img"/);
-    assert.doesNotMatch(src, /loading="lazy"/);
+    assert.match(src, /loading="lazy"/);
     assert.doesNotMatch(src, /is:inline/);
   });
 });

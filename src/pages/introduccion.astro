@@ -21,10 +21,11 @@ import '../styles/page-01-cards-3d.css';
       </p>
     </div>
 
-    <!-- Experiencia editorial espacial 3D de las cuatro tarjetas, con la ilustración de estudio a la derecha -->
-    <div class="intro-concepts-layout">
-      <IntroOperationalCards3D />
-      <figure class="intro-hero-well" id="intro-hero-well">
+    <!-- Experiencia editorial espacial 3D de las cuatro tarjetas (PAGE-01-UX-3D-01) -->
+    <IntroOperationalCards3D />
+
+    <figure class="intro-hero-stage" id="intro-hero-stage">
+      <div class="intro-hero-tilt" id="intro-hero-tilt">
         <picture>
           <source type="image/avif" srcset="/images/page-01/opex-hero.avif" />
           <img
@@ -34,10 +35,13 @@ import '../styles/page-01-cards-3d.css';
             height="900"
             alt="Dos operarios con casco blanco y overol azul revisan una tableta junto a un engranaje luminoso, un pórtico de inspección y un escudo verde con una flecha ascendente, sobre una plataforma azul noche."
             decoding="async"
+            loading="lazy"
           />
         </picture>
-      </figure>
-    </div>
+        <span class="intro-hero-sheen" aria-hidden="true"></span>
+      </div>
+      <figcaption class="intro-hero-caption">Quien solo mira la pieza pierde de vista el engranaje.</figcaption>
+    </figure>
 
     <!-- Ejemplo práctico contextualizado -->
     <aside class="practical-example" aria-label="Caso práctico de aplicación">

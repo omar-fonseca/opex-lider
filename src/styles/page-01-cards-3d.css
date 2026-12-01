@@ -20,6 +20,7 @@
   column-gap: clamp(22px, 3vw, 44px);
   row-gap: 6px;
   align-items: end;
+  margin-bottom: clamp(16px, 2.2vh, 28px);
 }
 
 .intro-page .editorial-heading .eyebrow {
@@ -1437,85 +1438,106 @@ html[data-presentation-active="true"] .reader-footer {
   }
 }
 
-/* Ilustración de estudio a la derecha de las cuatro tarjetas. El pozo no recorta la foto. */
-.intro-concepts-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  min-width: 0;
+/* Pozo de estudio debajo del carrusel. La foto no se recorta ni se anima sola. */
+.intro-hero-stage {
+  width: min(100%, 900px);
+  max-width: min(100%, var(--pres-hero-max));
+  margin: clamp(28px, 4vh, 48px) auto 8px;
 }
 
-.intro-hero-well {
-  margin: 16px 0 0;
-  border-radius: 12px;
+.intro-hero-tilt {
+  position: relative;
+  border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--accent-border);
   background: #10182b;
-  width: min(100%, var(--pres-hero-max));
-  max-width: min(100%, var(--pres-hero-max));
   aspect-ratio: 1200 / 900;
-  justify-self: stretch;
-  align-self: start;
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 0.6s ease, translate 0.6s ease, transform 0.18s ease-out;
 }
 
-.intro-hero-well picture,
-.intro-hero-well img {
+.intro-hero-tilt.is-shown {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.intro-hero-tilt.is-tilting {
+  will-change: transform;
+}
+
+.intro-hero-tilt picture,
+.intro-hero-tilt img {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.intro-hero-well img {
+.intro-hero-tilt img {
   object-fit: contain;
   object-position: center;
   background: #10182b;
+  transform: none;
 }
 
-html[data-presentation-active="true"] .intro-hero-well {
-  display: none;
+.intro-hero-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--sheen-x, 50%) var(--sheen-y, 40%),
+    var(--accent-glow),
+    transparent 46%
+  );
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
-@media (min-width: 1200px) {
-  .intro-concepts-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 240px);
-    gap: 16px;
-  }
-
-  .intro-hero-well {
-    margin-top: clamp(10px, 1.5vh, 18px);
-    justify-self: end;
-  }
-
-  .intro-concepts-layout .intro-card-main-grid {
-    grid-template-columns: minmax(128px, 0.3fr) minmax(0, 1fr);
-    gap: 12px;
-  }
-
-  .intro-concepts-layout .intro-card-3d[data-card-state="active"] {
-    padding-top: 10px;
-    padding-bottom: 8px;
-  }
-
-  .intro-concepts-layout .intro-edu-svg {
-    max-height: 96px;
-  }
+.intro-hero-tilt.is-tilting .intro-hero-sheen {
+  opacity: 0.45;
 }
 
-@media (max-height: 820px) and (min-width: 1200px) {
-  .intro-concepts-layout .intro-edu-svg {
-    max-height: 72px;
+.intro-hero-caption {
+  margin: 10px 0 0;
+  text-align: center;
+  color: var(--text-secondary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: var(--type-body);
+  line-height: 1.45;
+}
+
+html[data-presentation-active='true'] .intro-hero-tilt,
+html[data-presentation-active='true'] .intro-hero-tilt.is-tilting {
+  transform: none !important;
+  will-change: auto;
+}
+
+@media (pointer: coarse) {
+  .intro-hero-tilt,
+  .intro-hero-tilt.is-tilting {
+    transform: none !important;
+    will-change: auto;
   }
 
-  .intro-concepts-layout .intro-deck-workbench {
-    margin-top: 0;
-    padding-top: 2px;
+  .intro-hero-sheen {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-hero-well,
-  .intro-hero-well img {
-    animation: none !important;
+  .intro-hero-tilt,
+  .intro-hero-tilt.is-tilting,
+  .intro-hero-sheen {
+    opacity: 1;
+    translate: none;
+    transform: none !important;
     transition: none !important;
+    animation: none !important;
+    will-change: auto;
+  }
+
+  .intro-hero-sheen {
+    display: none;
   }
 }

@@ -1005,6 +1005,79 @@ const cards: OperationalCardItem[] = [
     });
   }
 
+  function bindIntroHeroTilt() {
+    const tilt = document.getElementById('intro-hero-tilt');
+    if (!tilt || tilt.dataset.tiltBound === 'true') return;
+    tilt.dataset.tiltBound = 'true';
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const coarse = window.matchMedia('(pointer: coarse)');
+    const allow = () =>
+      !reduce.matches &&
+      !coarse.matches &&
+      document.documentElement.getAttribute('data-presentation-active') !== 'true';
+
+    let frame = 0;
+    let pending: { x: number; y: number } | null = null;
+
+    const paint = () => {
+      frame = 0;
+      if (!pending || !allow()) return;
+      const rotateX = (0.5 - pending.y) * 8;
+      const rotateY = (pending.x - 0.5) * 8;
+      tilt.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+      tilt.style.setProperty('--sheen-x', `${(pending.x * 100).toFixed(1)}%`);
+      tilt.style.setProperty('--sheen-y', `${(pending.y * 100).toFixed(1)}%`);
+      tilt.classList.add('is-tilting');
+      pending = null;
+    };
+
+    const onMove = (event: PointerEvent) => {
+      if (!allow() || event.pointerType !== 'mouse') return;
+      const rect = tilt.getBoundingClientRect();
+      if (rect.width < 1 || rect.height < 1) return;
+      pending = {
+        x: Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)),
+        y: Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height)),
+      };
+      if (!frame) frame = window.requestAnimationFrame(paint);
+    };
+
+    const reset = () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      pending = null;
+      tilt.style.transform = '';
+      tilt.classList.remove('is-tilting');
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      tilt.classList.add('is-shown');
+      observer.disconnect();
+    }, { threshold: 0.2 });
+
+    if (!reduce.matches) observer.observe(tilt);
+    else tilt.classList.add('is-shown');
+
+    tilt.addEventListener('pointermove', onMove);
+    tilt.addEventListener('pointerleave', reset);
+    tilt.addEventListener('pointercancel', reset);
+
+    const release = () => {
+      tilt.removeEventListener('pointermove', onMove);
+      tilt.removeEventListener('pointerleave', reset);
+      tilt.removeEventListener('pointercancel', reset);
+      observer.disconnect();
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+    document.addEventListener('astro:before-swap', release, { once: true });
+  }
+
   initIntroOperationalCards3D();
-  document.addEventListener('astro:page-load', initIntroOperationalCards3D);
+  bindIntroHeroTilt();
+  document.addEventListener('astro:page-load', () => {
+    initIntroOperationalCards3D();
+    bindIntroHeroTilt();
+  });
 </script>

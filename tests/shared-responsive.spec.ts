@@ -94,46 +94,65 @@ test.describe('Base responsive compartida', () => {
     }
   });
 
-  test('P01 conserva el hero dentro del marco', async ({ page }) => {
-    test.setTimeout(90_000);
+  test('P01 separa el título, deja el pozo bajo las cartas y no lo inclina sin puntero fino', async ({ page, browser }) => {
+    test.setTimeout(120_000);
     for (const viewport of VIEWPORTS) {
       await page.setViewportSize(viewport);
-      await page.goto('/introduccion/', { waitUntil: 'networkidle' });
+      await page.goto('/introduccion/', { waitUntil: 'domcontentloaded' });
+      await page.locator('#intro-hero-img').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => (document.getElementById('intro-hero-img') as HTMLImageElement).naturalWidth > 0);
       await expectFrameIntact(page, `P01 ${viewport.width}`);
-      const hero = page.locator('#intro-hero-img');
-      const place = await hero.evaluate((img: HTMLImageElement) => {
-        const well = img.closest('figure')!.getBoundingClientRect();
+      const place = await page.evaluate(() => {
+        const heading = document.querySelector('.editorial-heading')!.getBoundingClientRect();
+        const tabs = document.querySelector('.intro-deck-header-bar')!.getBoundingClientRect();
         const deck = document.getElementById('intro-cards-workbench')!.getBoundingClientRect();
-        const style = getComputedStyle(img);
+        const well = document.getElementById('intro-hero-stage')!.getBoundingClientRect();
+        const caso = document.querySelector('.practical-example')!.getBoundingClientRect();
+        const img = document.getElementById('intro-hero-img') as HTMLImageElement;
         return {
-          complete: img.complete,
+          gap: tabs.top - heading.bottom,
+          wellTop: well.top,
+          deckBottom: deck.bottom,
+          casoTop: caso.top,
+          wellBottom: well.bottom,
+          wellWidth: well.width,
+          deckWidth: deck.width,
           naturalWidth: img.naturalWidth,
           naturalHeight: img.naturalHeight,
-          objectFit: style.objectFit,
-          wellWidth: well.width,
-          wellRight: well.right,
-          wellTop: well.top,
-          wellLeft: well.left,
-          deckRight: deck.right,
-          deckBottom: deck.bottom,
-          deckLeft: deck.left,
+          objectFit: getComputedStyle(img).objectFit,
           viewport: window.innerWidth,
         };
       });
-      expect(place.complete).toBe(true);
-      expect(place.naturalWidth).toBe(1200);
-      expect(place.naturalHeight).toBe(900);
-      expect(place.objectFit).toBe('contain');
+      expect(place.gap).toBeGreaterThanOrEqual(8);
+      expect(place.wellTop).toBeGreaterThanOrEqual(place.deckBottom - 1);
+      expect(place.casoTop).toBeGreaterThanOrEqual(place.wellBottom - 1);
       expect(place.wellWidth).toBeLessThanOrEqual(900.5);
-      expect(place.wellRight).toBeLessThanOrEqual(place.viewport + 1);
-      expect(place.wellLeft).toBeGreaterThanOrEqual(-1);
-      if (viewport.width >= 1200) {
-        expect(place.wellLeft).toBeGreaterThanOrEqual(place.deckRight - 2);
-      }
-      if (viewport.width <= 480) {
-        expect(place.wellTop).toBeGreaterThanOrEqual(place.deckBottom - 2);
-        expect(Math.abs(place.wellLeft - place.deckLeft)).toBeLessThan(24);
+      expect(Math.abs(place.wellWidth - Math.min(place.deckWidth, 900))).toBeLessThan(28);
+      expect(place.objectFit).toBe('contain');
+      if (place.naturalWidth > 0) {
+        expect(place.naturalWidth).toBe(1200);
+        expect(place.naturalHeight).toBe(900);
       }
     }
+
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/introduccion/', { waitUntil: 'domcontentloaded' });
+    const still = await page.locator('#intro-hero-tilt').evaluate((el) => getComputedStyle(el).transform);
+    expect(still === 'none' || still === 'matrix(1, 0, 0, 1, 0, 0)').toBe(true);
+
+    const context = await browser.newContext({
+      hasTouch: true,
+      viewport: { width: 390, height: 844 },
+    });
+    const coarse = await context.newPage();
+    await coarse.goto('http://127.0.0.1:4321/introduccion/', { waitUntil: 'domcontentloaded' });
+    const coarseTilt = await coarse.locator('#intro-hero-tilt').evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { transform: style.transform, coarse: window.matchMedia('(pointer: coarse)').matches };
+    });
+    expect(coarseTilt.coarse).toBe(true);
+    expect(coarseTilt.transform === 'none' || coarseTilt.transform === 'matrix(1, 0, 0, 1, 0, 0)').toBe(true);
+    await context.close();
   });
 });
