@@ -131,6 +131,14 @@ Sobre `ca23f55`. La spec `/workspace/opex/spec/LAUNCH-P04-FINAL.md` no estaba en
 - Inspector en claro: fondo `var(--panel-bg)` = `rgb(234, 239, 246)`, opaco. No se editó ninguna variable `--accent` ni `--accent-glow`. En oscuro el fondo sigue `rgba(12, 24, 46, 0.97)`.
 - Panel de imagen 599×449, relación 1.333, en P04 y en P03 Decisiones, a 1280. Se quitó el `max-height: 260px` que lo dejaba cerca de 2,3:1.
 - Por debajo de 820 px el lienzo compartido se ocultaba al abrir la ficha. Solo en esta página el mapa permanece visible, para que la captura a 390 muestre el flujo y el inspector. El resto de páginas no cambia esa regla.
-- Los 15 binarios de `public/images/page-04/` no se modificaron. `presentationEngine` no entra. No hay referencia a KORE.
+- Los 15 binarios de `public/images/page-04/` no se modificaron. `presentationEngine` no entra. Sin archivos ajenos al repositorio.
 
 Playwright de esta corrección: 24 passed, 1 failed. El fallo sigue siendo la prueba 7 de la página 02, `labelsFramed`, línea 275. `npm test`: 29 passed.
+
+## Pulido
+
+- Holgura mínima medida entre el último texto y el pozo: Entrada y Actividades 8.78; Transformación y Salida 11.39. El pozo superior está en y=176 y la tarjeta acaba en y=246.
+- Retroalimentación: aire sobre el pozo 8.78 (texto acaba en y=355.22, pozo en y=364) y aire bajo el pozo 8 (el pozo acaba en y=428 y la tarjeta en y=436). El bucle horizontal sigue en y=444, sin tocar la tarjeta.
+- `viewBox` `0 0 820 452`. El bucle cabe: su caja acaba en y=444.
+- A 390 px el SVG mide scrollWidth 314 y clientWidth 314. El documento mide 390 y 390. La tarjeta Salida acaba en x de pantalla 334.4, dentro del viewport.
+- Sin archivos ajenos al repositorio.
