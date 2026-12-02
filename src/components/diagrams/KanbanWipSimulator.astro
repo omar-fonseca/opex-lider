@@ -2,6 +2,7 @@
 // Página 07 — Tablero Kanban físico digital en 2.8D (EDU-UX-02)
 // Notas adhesivas físicas digitales (Amarillo, Rosado, Cian), animaciones espaciales FLIP,
 // narrativa operacional rigurosa y trazabilidad real de los 20 lotes (1.000 barras).
+import OpexStudioFrame from '../book/OpexStudioFrame.astro';
 ---
 
 <div class="expandable-workbench" id="kanban-wip-workbench" data-expanded="false">
@@ -388,19 +389,15 @@
 <section class="kb-flow-compare" id="kb-flow-compare" aria-live="polite">
   <p class="kb-flow-status" id="kb-flow-status">Estado del tablero: flujo nivelado. En proceso está por debajo del límite.</p>
   <article class="kb-flow-card is-active" id="kb-card-nivelado" data-flow="nivelado">
-    <figure class="kb-flow-well">
-      <picture>
-        <source type="image/avif" srcset="/images/page-07/kb-flujo-nivelado.avif" />
-        <img
-          id="kb-flow-nivelado-img"
-          src="/images/page-07/kb-flujo-nivelado.webp"
-          width="1200"
-          height="900"
-          alt="Operario junto a una cinta con dos cajas, flechas verdes y los iconos de visto y onda, sobre una plataforma azul noche."
-          decoding="async"
-        />
-      </picture>
-    </figure>
+    <OpexStudioFrame
+      base="/images/page-07/kb-flujo-nivelado"
+      alt="Operario junto a una cinta con dos cajas, flechas verdes y los iconos de visto y onda, sobre una plataforma azul noche."
+      width={1200}
+      height={900}
+      imgId="kb-flow-nivelado-img"
+      figureClass="kb-flow-well"
+      loading="lazy"
+    />
     <div class="kb-flow-copy">
       <span class="kb-flow-badge" id="kb-badge-nivelado">Estado actual</span>
       <h3>Flujo nivelado</h3>
@@ -408,19 +405,15 @@
     </div>
   </article>
   <article class="kb-flow-card" id="kb-card-cuello" data-flow="cuello">
-    <figure class="kb-flow-well">
-      <picture>
-        <source type="image/avif" srcset="/images/page-07/kb-cuello-botella.avif" />
-        <img
-          id="kb-flow-cuello-img"
-          src="/images/page-07/kb-cuello-botella.webp"
-          width="1200"
-          height="900"
-          alt="Una pila de cajas satura la cinta mientras dos operarios levantan los brazos entre triángulos de alerta, sobre una plataforma azul noche."
-          decoding="async"
-        />
-      </picture>
-    </figure>
+    <OpexStudioFrame
+      base="/images/page-07/kb-cuello-botella"
+      alt="Una pila de cajas satura la cinta mientras dos operarios levantan los brazos entre triángulos de alerta, sobre una plataforma azul noche."
+      width={1200}
+      height={900}
+      imgId="kb-flow-cuello-img"
+      figureClass="kb-flow-well"
+      loading="lazy"
+    />
     <div class="kb-flow-copy">
       <span class="kb-flow-badge" id="kb-badge-cuello">En espera</span>
       <h3>Cuello de botella · WIP saturado</h3>
@@ -1721,22 +1714,12 @@
     box-shadow: 0 0 0 1px var(--status-red);
   }
 
-  .kb-flow-well {
+  :global(.kb-flow-well) {
     margin: 0 0 10px;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--accent-border);
-    background: #10182b;
-    aspect-ratio: 1200 / 900;
   }
 
-  .kb-flow-well picture,
-  .kb-flow-well img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #10182b;
+  :global(.kb-flow-well .studio-well) {
+    border-radius: 12px;
   }
 
   .kb-flow-copy h3 {
@@ -1792,8 +1775,8 @@
   }
 
   @media (max-width: 480px) {
-    .kb-flow-well {
-      aspect-ratio: auto;
+    :global(.kb-flow-well .studio-well) {
+      aspect-ratio: auto !important;
       height: 156px;
     }
   }

@@ -1,6 +1,7 @@
 ---
 // Página 05 — Gestión visual (Fase 5E: Tablero operacional realista con profundidad 2.5D y ficha ampliable desplazable)
 // Flujo: Ver tablero completo -> Seleccionar zona -> Ampliar con transición FLIP -> Mover ficha para despejar el tablero -> Explorar otra zona -> Cerrar (X / Esc)
+import OpexStudioFrame from '../book/OpexStudioFrame.astro';
 ---
 
 <div class="vm-expandable-workbench" id="visual-board-workbench" data-expanded="false">
@@ -438,19 +439,15 @@
 </div>
 
 <section class="gv-standup" id="gv-standup" aria-label="Lectura de cinco segundos frente al tablero">
-  <figure class="gv-standup-well">
-    <picture>
-      <source type="image/avif" srcset="/images/page-05/gv-standup-5s.avif" />
-      <img
-        id="gv-standup-img"
-        src="/images/page-05/gv-standup-5s.webp"
-        width="1200"
-        height="900"
-        alt="Dos operarios con casco blanco observan un tablero de semáforos verde, ámbar y rojo; un cronómetro queda a la izquierda y un visto verde a la derecha, sobre una plataforma azul noche."
-        decoding="async"
-      />
-    </picture>
-  </figure>
+  <OpexStudioFrame
+    base="/images/page-05/gv-standup-5s"
+    alt="Dos operarios con casco blanco observan un tablero de semáforos verde, ámbar y rojo; un cronómetro queda a la izquierda y un visto verde a la derecha, sobre una plataforma azul noche."
+    width={1200}
+    height={900}
+    imgId="gv-standup-img"
+    figureClass="gv-standup-well"
+    loading="lazy"
+  />
   <div class="gv-readout">
     <div class="gv-state-switch" role="radiogroup" aria-label="Condición que muestra el tablero">
       <button type="button" class="gv-state-btn is-active" id="gv-state-normal" data-gv-state="normal" aria-pressed="true">Normal</button>
@@ -1455,25 +1452,10 @@
     }
   }
 
-  .gv-standup-well {
+  :global(.gv-standup-well) {
     width: min(100%, 900px);
     max-width: min(100%, var(--pres-hero-max));
     margin: 0;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid var(--accent-border);
-    background: #10182b;
-    aspect-ratio: 1200 / 900;
-  }
-
-  .gv-standup-well picture,
-  .gv-standup-well img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    background: #10182b;
   }
 
   .gv-readout {

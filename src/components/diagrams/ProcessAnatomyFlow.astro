@@ -2,6 +2,7 @@
 // Página 04 — Anatomía de un proceso
 // Fase 5C (Bloque B): Navegación inmersiva dentro de un proceso con aproximación de cámara,
 // sentido de flujo direccional animado, subdiagrama ampliado de cada etapa y transición FLIP.
+import OpexStudioFrame from '../book/OpexStudioFrame.astro';
 ---
 
 <div
@@ -204,19 +205,19 @@
     </div>
 
     <aside class="lp-presentation-teleprompter" id="pa-pres-teleprompter" aria-label="Notas del presentador y síntesis didáctica">
-      <figure class="pa-pres-hero" id="pa-pres-hero" aria-label="Operario con overol azul marino y casco blanco junto a una estación de entrada isométrica, con tarima de cajas, máquina y banda transportadora sobre una plataforma de borde luminoso.">
-        <picture>
-          <source id="pa-pres-source" type="image/avif" srcset="/images/page-04/pa-entrada.avif" />
-          <img
-            id="pa-pres-img"
-            src="/images/page-04/pa-entrada.webp"
-            width="960"
-            height="720"
-            alt="Operario con overol azul marino y casco blanco junto a una estación de entrada isométrica, con tarima de cajas, máquina y banda transportadora sobre una plataforma de borde luminoso."
-            decoding="async"
-          />
-        </picture>
-      </figure>
+      <OpexStudioFrame
+        base="/images/page-04/pa-entrada"
+        alt="Operario con overol azul marino y casco blanco junto a una estación de entrada isométrica, con tarima de cajas, máquina y banda transportadora sobre una plataforma de borde luminoso."
+        width={960}
+        height={720}
+        imgId="pa-pres-img"
+        sourceId="pa-pres-source"
+        figureId="pa-pres-hero"
+        figureClass="pa-pres-hero"
+        ariaLabel="Operario con overol azul marino y casco blanco junto a una estación de entrada isométrica, con tarima de cajas, máquina y banda transportadora sobre una plataforma de borde luminoso."
+        barePicture
+        interactive={false}
+      />
       <div class="lp-pres-prompt-header">
         <span class="lp-pres-tag" id="pa-pres-tag">ETAPA 01 · ENTRADA</span>
         <span class="lp-pres-scene-badge" id="pa-pres-counter">Escena 1 de 5</span>
@@ -272,19 +273,18 @@
             <span class="status-badge is-ok" id="pa-magnified-badge">01 · Input del proceso</span>
           </div>
 
-          <figure class="pa-hero-art-panel" id="pa-hero-art" aria-label="Operario con overol azul marino y casco blanco junto a una estación de entrada isométrica, con tarima de cajas, máquina y banda transportadora sobre una plataforma de borde luminoso.">
-            <picture>
-              <source id="pa-hero-source" type="image/avif" srcset="/images/page-04/pa-entrada.avif" />
-              <img
-                id="pa-hero-img"
-                src="/images/page-04/pa-entrada.webp"
-                width="960"
-                height="720"
-                alt="Operario con overol azul marino y casco blanco junto a una estación de entrada isométrica, con tarima de cajas, máquina y banda transportadora sobre una plataforma de borde luminoso."
-                decoding="async"
-              />
-            </picture>
-          </figure>
+          <OpexStudioFrame
+            base="/images/page-04/pa-entrada"
+            alt="Operario con overol azul marino y casco blanco junto a una estación de entrada isométrica, con tarima de cajas, máquina y banda transportadora sobre una plataforma de borde luminoso."
+            width={960}
+            height={720}
+            imgId="pa-hero-img"
+            sourceId="pa-hero-source"
+            figureId="pa-hero-art"
+            figureClass="pa-hero-art-panel"
+            ariaLabel="Operario con overol azul marino y casco blanco junto a una estación de entrada isométrica, con tarima de cajas, máquina y banda transportadora sobre una plataforma de borde luminoso."
+            useWell={false}
+          />
 
           <div class="lp-micro-diagram-row">
             <svg class="lp-micro-svg" id="pa-micro-svg" viewBox="0 0 600 66" aria-hidden="true">
@@ -1022,24 +1022,6 @@
 </script>
 
 <style is:global>
-  /*
-    .page-stage conserva transform por animation-fill-mode: forwards (pageReveal).
-    Ese transform crea el bloque de contención de position:fixed, así que el
-    overlay de P04 quedaba desplazado bajo el header y el índice. P01 y P02
-    anulan ese transform mientras la presentación está activa.
-  */
-  html[data-presentation-active="true"] .page-stage {
-    animation: none !important;
-    transform: none !important;
-  }
-
-  html[data-presentation-active="true"] .book-nav,
-  html[data-presentation-active="true"] .reader-topbar,
-  html[data-presentation-active="true"] .reader-footer {
-    visibility: hidden !important;
-    pointer-events: none !important;
-  }
-
   #process-anatomy-workbench[data-presentation-mode="true"] {
     z-index: 10000 !important;
     background-color: var(--ink) !important;
@@ -1099,9 +1081,12 @@
     height: auto;
   }
 
-  #process-anatomy-workbench .pa-hero-art-panel picture {
-    display: block;
+  #process-anatomy-workbench .pa-hero-art-panel .studio-frame-tilt {
+    width: 100%;
     height: auto;
+    border: none;
+    background: transparent;
+    border-radius: 0;
   }
 
   #process-anatomy-workbench .pa-hero-art-panel img {

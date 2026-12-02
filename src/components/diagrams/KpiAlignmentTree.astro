@@ -2,6 +2,7 @@
 // Página 08 — KPI: medir lo importante (KPI-UX-01.1 - Consolidación visual)
 // Escenario unificado: Franja superior compacta con telemetría y simulador OTIF en vivo,
 // sobre un árbol SVG amplio de gran legibilidad y proyección, con soporte pleno de modo claro y oscuro.
+import OpexStudioFrame from '../book/OpexStudioFrame.astro';
 ---
 
 <div class="interactive-workbench expandable-workbench" id="kpi-tree-workbench" data-expanded="false">
@@ -136,19 +137,16 @@
           Zona crítica. Menos de 92 % · menos de 184 de 200 pedidos.
         </p>
         <article class="kpi-gemba-card" id="kpi-gemba-card" data-zone="critica">
-          <figure class="kpi-gemba-well">
-            <picture>
-              <source id="kpi-gemba-avif" type="image/avif" srcset="/images/page-08/kpi-zona-critica.avif" />
-              <img
-                id="kpi-gemba-img"
-                src="/images/page-08/kpi-zona-critica.webp"
-                width="1200"
-                height="900"
-                alt="Operario junto a un camión y varias cajas, con iconos rojos de alerta, reloj y una gráfica que cae, sobre una plataforma azul noche."
-                decoding="async"
-              />
-            </picture>
-          </figure>
+          <OpexStudioFrame
+            base="/images/page-08/kpi-zona-critica"
+            alt="Operario junto a un camión y varias cajas, con iconos rojos de alerta, reloj y una gráfica que cae, sobre una plataforma azul noche."
+            width={1200}
+            height={900}
+            imgId="kpi-gemba-img"
+            sourceId="kpi-gemba-avif"
+            figureClass="kpi-gemba-well"
+            loading="lazy"
+          />
           <div class="kpi-gemba-copy">
             <span class="kpi-gemba-badge" id="kpi-gemba-badge">Zona crítica</span>
             <h3>Impacto y acción en el Gemba</h3>
@@ -1101,24 +1099,14 @@
     box-shadow: 0 0 0 1px var(--status-green);
   }
 
-  .kpi-gemba-well {
+  :global(.kpi-gemba-well) {
     margin: 0;
     min-width: 0;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--accent-border);
-    background: #10182b;
-    aspect-ratio: 1200 / 900;
     max-width: var(--pres-hero-max);
   }
 
-  .kpi-gemba-well picture,
-  .kpi-gemba-well img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #10182b;
+  :global(.kpi-gemba-well .studio-well) {
+    border-radius: 12px;
   }
 
   .kpi-gemba-copy {
@@ -1185,8 +1173,8 @@
   }
 
   @media (max-width: 480px) {
-    .kpi-gemba-well {
-      aspect-ratio: auto;
+    :global(.kpi-gemba-well .studio-well) {
+      aspect-ratio: auto !important;
       height: 210px;
     }
   }

@@ -45,6 +45,14 @@ import { SystemAppStateController } from '../src/lib/system3d/SystemAppState.ts'
 import { resolveGearVisualPalette } from '../src/lib/gears3d/GearThemeBridge.ts';
 
 const ROOT_DIR = process.cwd();
+const OPEX_STUDIO_FRAME = path.join(ROOT_DIR, 'src/components/book/OpexStudioFrame.astro');
+
+function assertOpexStudioFrameContract() {
+  const frame = fs.readFileSync(OPEX_STUDIO_FRAME, 'utf8');
+  assert.match(frame, /<picture>/);
+  assert.match(frame, /type="image\/avif"/);
+  assert.match(frame, /studio-frame-tilt/);
+}
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
 const EXPECTED_ROUTES = [
@@ -621,12 +629,13 @@ describe('9. Ilustraciones estáticas de la página 03 (OPEX-P03-ART-INTEGRATION
       assert.match(src, new RegExp(`lp-\\$\\{key\\}\\.avif`));
       assert.match(src, new RegExp(`lp-\\$\\{key\\}\\.webp`));
     }
-    assert.match(src, /<picture>/);
-    assert.match(src, /type="image\/avif"/);
-    assert.match(src, /width="960"/);
-    assert.match(src, /height="720"/);
-    assert.match(src, /id="lp-hero-source"/);
-    assert.match(src, /id="lp-hero-img"/);
+    assert.match(src, /OpexStudioFrame/);
+    assertOpexStudioFrameContract();
+    assert.match(src, /base="\/images\/page-03\/lp-lider"/);
+    assert.match(src, /width=\{960\}/);
+    assert.match(src, /height=\{720\}/);
+    assert.match(src, /sourceId="lp-hero-source"/);
+    assert.match(src, /imgId="lp-hero-img"/);
     assert.doesNotMatch(src, /-card\.avif/);
     assert.doesNotMatch(src, /loading="lazy"/);
     assert.doesNotMatch(src, /is:inline/);
@@ -694,12 +703,13 @@ describe('10. Ilustraciones estáticas de la página 04 (OPEX-P04-ART-INTEGRATIO
       assert.match(src, new RegExp(`pa-\\$\\{key\\}\\.avif`));
       assert.match(src, new RegExp(`pa-\\$\\{key\\}\\.webp`));
     }
-    assert.match(src, /<picture>/);
-    assert.match(src, /type="image\/avif"/);
-    assert.match(src, /width="960"/);
-    assert.match(src, /height="720"/);
-    assert.match(src, /id="pa-hero-source"/);
-    assert.match(src, /id="pa-hero-img"/);
+    assert.match(src, /OpexStudioFrame/);
+    assertOpexStudioFrameContract();
+    assert.match(src, /base="\/images\/page-04\/pa-entrada"/);
+    assert.match(src, /width=\{960\}/);
+    assert.match(src, /height=\{720\}/);
+    assert.match(src, /sourceId="pa-hero-source"/);
+    assert.match(src, /imgId="pa-hero-img"/);
     assert.match(src, /id="paArtHalo"/);
     assert.doesNotMatch(src, /-card\.avif/);
     assert.doesNotMatch(src, /loading="lazy"/);
@@ -720,7 +730,7 @@ describe('11. Modo presentación de la página 04', () => {
     assert.match(src, /id="pa-present-btn"/);
     assert.match(src, /id="pa-pres-teleprompter"/);
     assert.match(src, /id="pa-pres-hud"/);
-    assert.match(src, /id="pa-pres-hero"/);
+    assert.match(src, /figureId="pa-pres-hero"/);
     assert.match(src, /viewBox="0 0 820 452"/);
     assert.match(src, /data-initialized/);
     assert.match(src, /id: key/);
@@ -784,13 +794,12 @@ describe('12. Ilustración hero de la página 01', () => {
 
   test('La página declara picture AVIF + WebP 1200×900 sin alfa ni animación', () => {
     const src = fs.readFileSync(path.join(ROOT_DIR, 'src/pages/introduccion.astro'), 'utf8');
-    assert.match(src, /<picture>/);
-    assert.match(src, /type="image\/avif"/);
-    assert.match(src, /srcset="\/images\/page-01\/opex-hero\.avif"/);
-    assert.match(src, /src="\/images\/page-01\/opex-hero\.webp"/);
-    assert.match(src, /width="1200"/);
-    assert.match(src, /height="900"/);
-    assert.match(src, /id="intro-hero-img"/);
+    assert.match(src, /OpexStudioFrame/);
+    assertOpexStudioFrameContract();
+    assert.match(src, /base="\/images\/page-01\/opex-hero"/);
+    assert.match(src, /width=\{1200\}/);
+    assert.match(src, /height=\{900\}/);
+    assert.match(src, /imgId="intro-hero-img"/);
     assert.match(src, /loading="lazy"/);
     assert.doesNotMatch(src, /is:inline/);
   });
@@ -855,13 +864,18 @@ describe('13. Ilustraciones estáticas de la página 06 (OL-14)', () => {
 
   test('El circuito declara picture AVIF + WebP y las tarjetas 416×272', () => {
     const src = fs.readFileSync(path.join(ROOT_DIR, 'src/components/diagrams/KanbanPullSystem.astro'), 'utf8');
+    assert.match(src, /base="\/images\/page-06\/kb-necesidad-real"/);
     for (const name of ['kb-necesidad-real', 'kb-senal-kanban', 'kb-reposicion', 'kb-fisico-vs-flujo']) {
       assert.match(src, new RegExp(`/images/page-06/${name}\\.avif`));
       assert.match(src, new RegExp(`/images/page-06/${name}\\.webp`));
       assert.match(src, new RegExp(`/images/page-06/${name}-card\\.webp`));
     }
-    assert.match(src, /width="1200"/);
-    assert.match(src, /height="900"/);
+    assert.match(src, /OpexStudioFrame/);
+    assertOpexStudioFrameContract();
+    assert.match(src, /width=\{1200\}/);
+    assert.match(src, /height=\{900\}/);
+    assert.match(src, /loading="lazy"/);
+    assert.match(src, /decoding="async"/);
     assert.match(src, /width="416"/);
     assert.match(src, /height="272"/);
     assert.match(src, /id="kb-pull-on"/);
@@ -920,10 +934,11 @@ describe('14. Ilustración de la página 05 (OL-15)', () => {
       path.join(ROOT_DIR, 'src/components/diagrams/VisualManagementBoard.astro'),
       'utf8'
     );
-    assert.match(src, /\/images\/page-05\/gv-standup-5s\.avif/);
-    assert.match(src, /\/images\/page-05\/gv-standup-5s\.webp/);
-    assert.match(src, /width="1200"/);
-    assert.match(src, /height="900"/);
+    assert.match(src, /base="\/images\/page-05\/gv-standup-5s"/);
+    assert.match(src, /OpexStudioFrame/);
+    assert.match(src, /width=\{1200\}/);
+    assert.match(src, /height=\{900\}/);
+    assert.match(src, /loading="lazy"/);
     assert.match(src, /id="gv-state-normal"/);
     assert.match(src, /id="gv-state-desvio"/);
     assert.match(src, /id="gv-state-anomalia"/);
@@ -986,10 +1001,9 @@ describe('15. Ilustraciones de la página 07 (OL-16)', () => {
       'utf8'
     );
     assert.match(src, /const WIP_LIMIT = 2;/);
-    assert.match(src, /\/images\/page-07\/kb-flujo-nivelado\.webp/);
-    assert.match(src, /\/images\/page-07\/kb-flujo-nivelado\.avif/);
-    assert.match(src, /\/images\/page-07\/kb-cuello-botella\.webp/);
-    assert.match(src, /\/images\/page-07\/kb-cuello-botella\.avif/);
+    assert.match(src, /base="\/images\/page-07\/kb-flujo-nivelado"/);
+    assert.match(src, /base="\/images\/page-07\/kb-cuello-botella"/);
+    assert.match(src, /OpexStudioFrame/);
     assert.match(src, /data-kb-limit="4"/);
     assert.doesNotMatch(src, /is:inline/);
   });
@@ -1056,8 +1070,8 @@ describe('16. Ilustraciones de la página 08 (OL-17)', () => {
     assert.match(src, /id="preset-target"/);
     assert.match(src, /id="preset-optimum"/);
     assert.match(src, /viewBox="0 0 920 410"/);
-    assert.match(src, /\/images\/page-08\/kpi-zona-critica\.webp/);
-    assert.match(src, /\/images\/page-08\/kpi-zona-critica\.avif/);
+    assert.match(src, /base="\/images\/page-08\/kpi-zona-critica"/);
+    assert.match(src, /OpexStudioFrame/);
     assert.match(src, /getKpiZone/);
     assert.doesNotMatch(src, /is:inline/);
     const zones = fs.readFileSync(path.join(ROOT_DIR, 'src/lib/kpiZones.ts'), 'utf8');
@@ -1126,10 +1140,9 @@ describe('17. Ilustraciones de la página 09', () => {
     assert.match(src, /data-dk-stage="seguimiento"/);
     assert.match(src, /makeCardDraggable/);
     assert.match(src, /KPI_ZONES/);
-    assert.match(src, /\/images\/page-09\/kpi-plano-tablero\.webp/);
-    assert.match(src, /\/images\/page-09\/kpi-plano-tablero\.avif/);
-    assert.match(src, /\/images\/page-09\/kpi-plano-gemba\.webp/);
-    assert.match(src, /\/images\/page-09\/kpi-plano-gemba\.avif/);
+    assert.match(src, /base="\/images\/page-09\/kpi-plano-tablero"/);
+    assert.match(src, /base="\/images\/page-09\/kpi-plano-gemba"/);
+    assert.match(src, /OpexStudioFrame/);
     assert.match(src, /data-dk-zone="critica"/);
     assert.doesNotMatch(src, /is:inline/);
   });

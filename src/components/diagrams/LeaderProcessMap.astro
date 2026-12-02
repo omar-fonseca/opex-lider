@@ -1,6 +1,7 @@
 ---
 // Página 03 — El líder dentro del proceso
 // Fase 5C (Bloque B): Recorrido visual secuencial + Enfoque contextual 2.5D con aproximación de cámara y FLIP
+import OpexStudioFrame from '../book/OpexStudioFrame.astro';
 ---
 
 <div class="interactive-workbench expandable-workbench" id="leader-process-workbench" data-expanded="false" data-focus-mode="false">
@@ -502,19 +503,18 @@
           <span>MECANISMO DE ARTICULACIÓN EN EL GEMBA</span>
           <span id="lp-micro-caption">Conexión directa: Líder ↔ Personas · Actividades · Decisiones · Resultados</span>
         </div>
-        <figure class="lp-hero-art-panel" id="lp-hero-art" aria-label="Operario con overol azul marino, casco blanco y tableta, de pie sobre una plataforma isométrica de dos niveles con borde LED.">
-          <picture>
-            <source id="lp-hero-source" type="image/avif" srcset="/images/page-03/lp-lider.avif" />
-            <img
-              id="lp-hero-img"
-              src="/images/page-03/lp-lider.webp"
-              width="960"
-              height="720"
-              alt="Operario con overol azul marino, casco blanco y tableta, de pie sobre una plataforma isométrica de dos niveles con borde LED."
-              decoding="async"
-            />
-          </picture>
-        </figure>
+        <OpexStudioFrame
+          base="/images/page-03/lp-lider"
+          alt="Operario con overol azul marino, casco blanco y tableta, de pie sobre una plataforma isométrica de dos niveles con borde LED."
+          width={960}
+          height={720}
+          imgId="lp-hero-img"
+          sourceId="lp-hero-source"
+          figureId="lp-hero-art"
+          figureClass="lp-hero-art-panel"
+          ariaLabel="Operario con overol azul marino, casco blanco y tableta, de pie sobre una plataforma isométrica de dos niveles con borde LED."
+          useWell={false}
+        />
         <div class="lp-micro-diagram-row">
           <svg class="lp-micro-svg" id="lp-micro-svg" viewBox="0 0 560 78" aria-hidden="true">
             <!-- Escenas pedagógicas del inspector (sincronizadas con data-viz-node) -->

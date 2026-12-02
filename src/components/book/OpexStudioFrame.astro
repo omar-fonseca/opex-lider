@@ -1,0 +1,105 @@
+---
+/** Pozos de estudio: AVIF/WebP, superficie `--studio-well-bg` e inclinación opcional. */
+interface Props {
+  base: string;
+  alt: string;
+  width: number;
+  height: number;
+  imgId?: string;
+  sourceId?: string;
+  loading?: 'lazy' | 'eager';
+  decoding?: 'async' | 'auto' | 'sync';
+  interactive?: boolean;
+  caption?: string;
+  figureId?: string;
+  figureClass?: string;
+  tiltId?: string;
+  innerClass?: string;
+  ariaLabel?: string;
+  /** Sin contenedor interactivo: solo `<picture>` dentro del `<figure>`. */
+  barePicture?: boolean;
+  /** Superficie oscura `#10182b` del pozo (inspector usa panel propio si es false). */
+  useWell?: boolean;
+  /** Altura máxima del pozo (px) para layouts compactos (p. ej. P09). */
+  clampMaxHeight?: number;
+  /** Ancho máximo del pozo (px) para tarjetas hero (p. ej. P06). */
+  clampMaxWidth?: number;
+}
+
+const {
+  base,
+  alt,
+  width,
+  height,
+  imgId,
+  sourceId,
+  loading,
+  decoding = 'async',
+  interactive = true,
+  caption,
+  figureId,
+  figureClass = '',
+  tiltId,
+  innerClass = '',
+  ariaLabel,
+  barePicture = false,
+  useWell = true,
+  clampMaxHeight,
+  clampMaxWidth,
+} = Astro.props;
+
+const tiltStyle = clampMaxHeight
+  ? `max-height: ${clampMaxHeight}px; width: min(100%, ${Math.round((clampMaxHeight * width) / height)}px); aspect-ratio: auto;`
+  : clampMaxWidth
+    ? `max-width: min(100%, ${clampMaxWidth}px); width: min(100%, ${clampMaxWidth}px); --studio-aspect: ${width} / ${height}; aspect-ratio: var(--studio-aspect); box-sizing: border-box;`
+    : `--studio-aspect: ${width} / ${height}; aspect-ratio: var(--studio-aspect);`;
+
+const avif = `${base}.avif`;
+const webp = `${base}.webp`;
+const tiltInteractive = interactive && !barePicture;
+---
+
+<figure class={figureClass} id={figureId} aria-label={ariaLabel}>
+  {
+    barePicture ? (
+      <picture>
+        {sourceId ? <source id={sourceId} type="image/avif" srcset={avif} /> : <source type="image/avif" srcset={avif} />}
+        <img
+          id={imgId}
+          src={webp}
+          width={width}
+          height={height}
+          alt={alt}
+          decoding={decoding}
+          loading={loading}
+        />
+      </picture>
+    ) : (
+      <div
+        class:list={['studio-frame-tilt', useWell && 'studio-well', innerClass, tiltInteractive && 'studio-frame--interactive']}
+        id={tiltId}
+        data-studio-frame={tiltInteractive ? '' : undefined}
+        data-enlarge={tiltInteractive ? '' : undefined}
+        tabindex={tiltInteractive ? 0 : undefined}
+        role={tiltInteractive ? 'button' : undefined}
+        aria-label={tiltInteractive ? `Ampliar ilustración: ${alt}` : undefined}
+        style={tiltStyle}
+      >
+        <picture>
+          {sourceId ? <source id={sourceId} type="image/avif" srcset={avif} /> : <source type="image/avif" srcset={avif} />}
+          <img
+            id={imgId}
+            src={webp}
+            width={width}
+            height={height}
+            alt={alt}
+            decoding={decoding}
+            loading={loading}
+          />
+        </picture>
+        {tiltInteractive && <span class="studio-frame-sheen" aria-hidden="true" />}
+      </div>
+    )
+  }
+  {caption ? <figcaption class="intro-hero-caption">{caption}</figcaption> : null}
+</figure>

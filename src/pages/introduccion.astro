@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import IntroOperationalCards3D from '../components/diagrams/IntroOperationalCards3D.astro';
+import OpexStudioFrame from '../components/book/OpexStudioFrame.astro';
 import '../styles/page-01-cards-3d.css';
 ---
 
@@ -24,24 +25,19 @@ import '../styles/page-01-cards-3d.css';
     <!-- Experiencia editorial espacial 3D de las cuatro tarjetas (PAGE-01-UX-3D-01) -->
     <IntroOperationalCards3D />
 
-    <figure class="intro-hero-stage" id="intro-hero-stage">
-      <div class="intro-hero-tilt" id="intro-hero-tilt">
-        <picture>
-          <source type="image/avif" srcset="/images/page-01/opex-hero.avif" />
-          <img
-            id="intro-hero-img"
-            src="/images/page-01/opex-hero.webp"
-            width="1200"
-            height="900"
-            alt="Dos operarios con casco blanco y overol azul revisan una tableta junto a un engranaje luminoso, un pórtico de inspección y un escudo verde con una flecha ascendente, sobre una plataforma azul noche."
-            decoding="async"
-            loading="lazy"
-          />
-        </picture>
-        <span class="intro-hero-sheen" aria-hidden="true"></span>
-      </div>
-      <figcaption class="intro-hero-caption">Quien solo mira la pieza pierde de vista el engranaje.</figcaption>
-    </figure>
+    <OpexStudioFrame
+      base="/images/page-01/opex-hero"
+      alt="Dos operarios con casco blanco y overol azul revisan una tableta junto a un engranaje luminoso, un pórtico de inspección y un escudo verde con una flecha ascendente, sobre una plataforma azul noche."
+      width={1200}
+      height={900}
+      imgId="intro-hero-img"
+      figureId="intro-hero-stage"
+      figureClass="intro-hero-stage"
+      tiltId="intro-hero-tilt"
+      innerClass="intro-hero-tilt"
+      loading="lazy"
+      caption="Quien solo mira la pieza pierde de vista el engranaje."
+    />
 
     <!-- Ejemplo práctico contextualizado -->
     <aside class="practical-example" aria-label="Caso práctico de aplicación">

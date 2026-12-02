@@ -1,6 +1,7 @@
 ---
 // Página 09 — KPI aplicado a la gestión diaria
 // Fase 5B: Flujo de gestión operacional explorable con ampliación FLIP de etapas
+import OpexStudioFrame from '../book/OpexStudioFrame.astro';
 ---
 
 <div class="interactive-workbench expandable-workbench" id="daily-kpi-workbench" data-expanded="false" data-dk-zone="critica">
@@ -187,19 +188,16 @@
 
   <section class="dk-planes" id="dk-planes" aria-label="Lectura en tablero y verificación en el Gemba">
     <article class="dk-plane-card" id="dk-card-tablero">
-      <figure class="dk-plane-well">
-        <picture>
-          <source type="image/avif" srcset="/images/page-09/kpi-plano-tablero.avif" />
-          <img
-            id="dk-tablero-img"
-            src="/images/page-09/kpi-plano-tablero.webp"
-            width="1200"
-            height="900"
-            alt="Operario señalando un semáforo verde, ámbar y rojo, con iconos de tarjeta y gráfica, sobre una plataforma azul noche."
-            decoding="async"
-          />
-        </picture>
-      </figure>
+      <OpexStudioFrame
+        base="/images/page-09/kpi-plano-tablero"
+        alt="Operario señalando un semáforo verde, ámbar y rojo, con iconos de tarjeta y gráfica, sobre una plataforma azul noche."
+        width={1200}
+        height={900}
+        imgId="dk-tablero-img"
+        figureClass="dk-plane-well"
+        clampMaxHeight={390}
+        loading="lazy"
+      />
       <div class="dk-plane-copy">
         <span class="dk-plane-badge" data-dk-badge>Zona crítica</span>
         <h3>Plano 1 · Lectura en Tablero</h3>
@@ -207,19 +205,16 @@
       </div>
     </article>
     <article class="dk-plane-card" id="dk-card-gemba">
-      <figure class="dk-plane-well">
-        <picture>
-          <source type="image/avif" srcset="/images/page-09/kpi-plano-gemba.avif" />
-          <img
-            id="dk-gemba-img"
-            src="/images/page-09/kpi-plano-gemba.webp"
-            width="1200"
-            height="900"
-            alt="Dos operarios revisan una máquina, con una lupa y un visto verde, sobre una plataforma azul noche."
-            decoding="async"
-          />
-        </picture>
-      </figure>
+      <OpexStudioFrame
+        base="/images/page-09/kpi-plano-gemba"
+        alt="Dos operarios revisan una máquina, con una lupa y un visto verde, sobre una plataforma azul noche."
+        width={1200}
+        height={900}
+        imgId="dk-gemba-img"
+        figureClass="dk-plane-well"
+        clampMaxHeight={390}
+        loading="lazy"
+      />
       <div class="dk-plane-copy">
         <span class="dk-plane-badge" data-dk-badge>Zona crítica</span>
         <h3>Plano 2 · Verificación en Gemba</h3>
@@ -333,24 +328,25 @@
     box-shadow: 0 0 0 1px var(--dk-zone), 0 12px 28px rgba(0, 0, 0, 0.18);
   }
 
-  .dk-plane-well {
+  :global(.dk-plane-well) {
     margin: 0 0 10px;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--accent-border);
-    background: #10182b;
-    aspect-ratio: 1200 / 900;
     max-height: 390px;
+    overflow: hidden;
+    display: block;
   }
 
-  .dk-plane-well picture,
-  .dk-plane-well img {
-    display: block;
-    width: 100%;
-    height: 100%;
+  :global(.dk-plane-well .studio-frame-tilt) {
+    border-radius: 12px;
     max-height: 390px;
-    object-fit: contain;
-    background: #10182b;
+    height: 100%;
+    width: 100%;
+    max-width: min(100%, calc(390px * 1200 / 900));
+    margin-inline: auto;
+    aspect-ratio: auto;
+  }
+
+  :global(.dk-plane-well .studio-frame-tilt img) {
+    max-height: 390px;
   }
 
   .dk-plane-copy h3 {

@@ -1,6 +1,7 @@
 ---
 // Página 06 — Kanban: concepto y propósito
 // Fase 5B: Representación gráfica de señal de jalón (Pull) con ampliación FLIP de nodos del circuito
+import OpexStudioFrame from '../book/OpexStudioFrame.astro';
 ---
 
 <div class="interactive-workbench expandable-workbench" id="kanban-pull-workbench" data-expanded="false">
@@ -119,24 +120,22 @@
         <p id="kb-pull-note">Con Pull solo se repone lo que el proceso cliente ya consumió. Sin tarjeta o cupo libre, no sale un lote nuevo.</p>
       </div>
 
-      <figure class="kb-hero-well" id="kb-hero-well">
-        <picture>
-          <source id="kb-hero-source" type="image/avif" srcset="/images/page-06/kb-necesidad-real.avif" />
-          <img
-            id="kb-hero-img"
-            src="/images/page-06/kb-necesidad-real.webp"
-            width="1200"
-            height="900"
-            alt="Operario con casco blanco retira una caja de un estante con baliza ámbar y un aviso de atención, sobre una plataforma azul noche."
-            decoding="async"
-          />
-        </picture>
-      </figure>
+      <OpexStudioFrame
+        base="/images/page-06/kb-necesidad-real"
+        alt="Operario con casco blanco retira una caja de un estante con baliza ámbar y un aviso de atención, sobre una plataforma azul noche."
+        width={1200}
+        height={900}
+        imgId="kb-hero-img"
+        sourceId="kb-hero-source"
+        figureId="kb-hero-well"
+        figureClass="kb-hero-well"
+        clampMaxWidth={900}
+      />
 
       <div class="kb-trigger-list">
         <div class="kb-trigger" data-kb-trigger="consumo">
           <button type="button" class="kb-trigger-btn" aria-expanded="false" aria-controls="kb-trigger-panel-consumo">
-            <img src="/images/page-06/kb-necesidad-real-card.webp" width="416" height="272" alt="" />
+            <img src="/images/page-06/kb-necesidad-real-card.webp" width="416" height="272" alt="" decoding="async" loading="lazy" />
             <span>01 · ¿Qué dispara esta etapa?</span>
           </button>
           <div id="kb-trigger-panel-consumo" class="kb-trigger-panel" hidden>
@@ -147,7 +146,7 @@
         </div>
         <div class="kb-trigger" data-kb-trigger="senal">
           <button type="button" class="kb-trigger-btn" aria-expanded="false" aria-controls="kb-trigger-panel-senal">
-            <img src="/images/page-06/kb-senal-kanban-card.webp" width="416" height="272" alt="" />
+            <img src="/images/page-06/kb-senal-kanban-card.webp" width="416" height="272" alt="" decoding="async" loading="lazy" />
             <span>02 · ¿Qué dispara esta etapa?</span>
           </button>
           <div id="kb-trigger-panel-senal" class="kb-trigger-panel" hidden>
@@ -158,7 +157,7 @@
         </div>
         <div class="kb-trigger" data-kb-trigger="produccion">
           <button type="button" class="kb-trigger-btn" aria-expanded="false" aria-controls="kb-trigger-panel-produccion">
-            <img src="/images/page-06/kb-reposicion-card.webp" width="416" height="272" alt="" />
+            <img src="/images/page-06/kb-reposicion-card.webp" width="416" height="272" alt="" decoding="async" loading="lazy" />
             <span>03 · ¿Qué dispara esta etapa?</span>
           </button>
           <div id="kb-trigger-panel-produccion" class="kb-trigger-panel" hidden>
@@ -169,7 +168,7 @@
         </div>
         <div class="kb-trigger" data-kb-trigger="aplicacion">
           <button type="button" class="kb-trigger-btn" aria-expanded="false" aria-controls="kb-trigger-panel-aplicacion">
-            <img src="/images/page-06/kb-fisico-vs-flujo-card.webp" width="416" height="272" alt="" />
+            <img src="/images/page-06/kb-fisico-vs-flujo-card.webp" width="416" height="272" alt="" decoding="async" loading="lazy" />
             <span>04 · ¿Qué dispara esta etapa?</span>
           </button>
           <div id="kb-trigger-panel-aplicacion" class="kb-trigger-panel" hidden>
@@ -203,19 +202,15 @@
         </button>
       </div>
 
-      <figure class="kb-inspector-art">
-        <picture>
-          <source id="kb-inspector-source" type="image/avif" srcset="/images/page-06/kb-necesidad-real.avif" />
-          <img
-            id="kb-inspector-img"
-            src="/images/page-06/kb-necesidad-real.webp"
-            width="1200"
-            height="900"
-            alt=""
-            decoding="async"
-          />
-        </picture>
-      </figure>
+      <OpexStudioFrame
+        base="/images/page-06/kb-necesidad-real"
+        alt=""
+        width={1200}
+        height={900}
+        imgId="kb-inspector-img"
+        sourceId="kb-inspector-source"
+        figureClass="kb-inspector-art"
+      />
 
       <div>
         <h3 class="inspector-title" id="kb-title">Todo comienza con una necesidad real</h3>
@@ -618,28 +613,18 @@
     color: var(--text-primary);
   }
 
-  #kanban-pull-workbench .kb-hero-well,
-  #kanban-pull-workbench .kb-inspector-art {
+  :global(#kanban-pull-workbench .kb-hero-well),
+  :global(#kanban-pull-workbench .kb-inspector-art) {
     width: min(100%, 900px);
-    max-width: min(100%, var(--pres-hero-max));
+    max-width: min(900px, var(--pres-hero-max));
     margin: 16px auto 0;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid var(--accent-border);
-    background: #10182b;
-    aspect-ratio: 1200 / 900;
+    box-sizing: border-box;
   }
 
-  #kanban-pull-workbench .kb-hero-well picture,
-  #kanban-pull-workbench .kb-hero-well img,
-  #kanban-pull-workbench .kb-inspector-art picture,
-  #kanban-pull-workbench .kb-inspector-art img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    background: #10182b;
+  :global(#kanban-pull-workbench .kb-hero-well .studio-frame-tilt),
+  :global(#kanban-pull-workbench .kb-inspector-art .studio-frame-tilt) {
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   #kanban-pull-workbench .kb-trigger-list {

@@ -557,5 +557,12 @@ const {
       initReaderGlobalLogic();
       document.addEventListener('astro:page-load', initReaderGlobalLogic);
     </script>
+    <script type="module">
+      import { initStudioFrames } from '../lib/studioFrame.ts';
+
+      const bootStudioFrames = () => initStudioFrames();
+      bootStudioFrames();
+      document.addEventListener('astro:page-load', bootStudioFrames);
+    </script>
   </body>
 </html>
