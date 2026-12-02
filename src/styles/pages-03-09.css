@@ -145,7 +145,7 @@ html[data-theme="light"] .workbench-canvas {
 }
 
 html[data-theme="light"] .stage-pill-btn {
-  background: rgba(255, 255, 255, 0.65);
+  background: var(--card-bg);
 }
 
 .stage-pill-btn:hover {
@@ -1133,7 +1133,7 @@ html[data-theme="light"] .cover-expanded-insight {
 }
 
 html[data-theme="light"] .system-immersive-shell {
-  background: linear-gradient(155deg, rgba(242, 247, 253, 0.94), rgba(228, 237, 248, 0.96));
+  background: var(--panel-bg);
 }
 
 .system-stage-topbar {

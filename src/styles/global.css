@@ -121,30 +121,30 @@
 /* --- Modo Claro: Superficies y Tipografías Neutras (data-theme="light") --- */
 [data-theme="light"] {
   color-scheme: light;
-  --ink: #e3ebf3;
-  --ink-raised: #ebf1f7;
-  --ink-soft: #d9e3ee;
-  --ink-subtle: #c8d5e3;
+  --ink: #d5dbe3;
+  --ink-raised: #e4e9ef;
+  --ink-soft: #cfd6df;
+  --ink-subtle: #c3cbd6;
   --paper: #0b1324;
-  --muted: #2d3e52;
-  --muted-dark: #415368;
-  --text-primary: #0b1324;
-  --text-secondary: #1e2d40;
-  --text-tertiary: #3b4d63;
-  --text-muted: #415368;
-  --line: rgba(15, 23, 42, 0.14);
-  --line-soft: rgba(15, 23, 42, 0.08);
-  --line-strong: rgba(15, 23, 42, 0.25);
-  --card-bg: rgba(236, 242, 249, 0.9);
-  --card-surface: rgba(226, 234, 244, 0.78);
-  --card-shadow: 0 18px 42px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-  --bg-linear: linear-gradient(140deg, #e3ebf3, #dae4ef 54%, #e1e9f2);
-  --nav-bg: rgba(229, 236, 245, 0.94);
-  --topbar-bg: rgba(227, 235, 243, 0.88);
-  --panel-bg: #eaeff6;
-  --surface-panel: #eaeff6;
-  --surface-card: rgba(226, 234, 244, 0.78);
-  --button-hover-bg: rgba(15, 23, 42, 0.05);
+  --muted: #3d4b5e;
+  --muted-dark: #4a596c;
+  --text-primary: #121820;
+  --text-secondary: #2a3544;
+  --text-tertiary: #4a596c;
+  --text-muted: #4a596c;
+  --line: rgba(18, 24, 32, 0.16);
+  --line-soft: rgba(18, 24, 32, 0.09);
+  --line-strong: rgba(18, 24, 32, 0.30);
+  --card-bg: #f7f8fa;
+  --card-surface: #eef1f5;
+  --card-shadow: 0 14px 32px rgba(18, 24, 32, 0.08);
+  --bg-linear: linear-gradient(140deg, #d5dbe3, #cfd6df 54%, #d8dee6);
+  --nav-bg: rgba(220, 226, 233, 0.94);
+  --topbar-bg: rgba(214, 220, 228, 0.92);
+  --panel-bg: #f3f5f8;
+  --surface-panel: #f3f5f8;
+  --surface-card: #eef1f5;
+  --button-hover-bg: rgba(18, 24, 32, 0.05);
 
   /* Colores de estado en modo claro */
   --status-green: #047857;
