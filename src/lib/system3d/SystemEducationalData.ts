@@ -224,7 +224,3 @@ export function getForceById(id: ForceId): SystemForceConcept {
   }
   return found;
 }
-
-export function getForceIndex(id: ForceId): number {
-  return SYSTEM_FORCE_CONCEPTS.findIndex((c) => c.id === id);
-}

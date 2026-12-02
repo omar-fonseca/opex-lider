@@ -304,7 +304,7 @@ export class SystemScene3DController {
   public getDiagnosticSnapshot(): SystemSceneDiagnosticSnapshot {
     const margin = 1;
     const relevant = this.activeForce
-      ? this.lastLabels.filter((label) => label.id === this.activeForce || label.id === 'sistema')
+      ? this.lastLabels.filter((label) => label.id === this.activeForce)
       : this.lastLabels;
     const labelsFramed =
       relevant.length > 0 &&

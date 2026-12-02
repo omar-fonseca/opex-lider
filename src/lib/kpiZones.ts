@@ -96,10 +96,3 @@ export function getSliderZoneStops(min: number, max: number): { redEnd: number; 
     amberEnd: stop(KPI_META_MIN_ORDERS),
   };
 }
-
-export const KPI_ZONE_REFERENCE = {
-  totalOrders: TOTAL_WEEKLY_ORDERS,
-  initialOrders: INITIAL_COMPLIANT_ORDERS,
-  alertMinOrders: KPI_ALERT_MIN_ORDERS,
-  metaMinOrders: KPI_META_MIN_ORDERS,
-};

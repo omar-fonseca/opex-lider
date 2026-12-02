@@ -540,13 +540,6 @@ button.system3d-label:focus-visible {
   position: relative;
 }
 
-/* Anula el layout flex genérico de pages-03-09 (.expandable-workbench[data-presentation-mode]). */
-html[data-presentation-active='true'] .page-stage {
-  transform: none !important;
-  animation: none !important;
-  opacity: 1 !important;
-}
-
 #interactive-system.system-immersive-shell.expandable-workbench[data-presentation-mode='true'] {
   position: fixed !important;
   inset: 0 !important;

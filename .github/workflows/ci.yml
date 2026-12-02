@@ -3,12 +3,11 @@ name: OPEX LÍDER — CI Quality & Security Gate
 on:
   push:
     branches:
-      - integration/v1-interactive-book
       - main
       - 'feature/**'
+      - 'chore/**'
   pull_request:
     branches:
-      - integration/v1-interactive-book
       - main
 
 permissions:

@@ -13,7 +13,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.2",
+    "astro": "^7.4.14",
     "gsap": "3.15.1",
     "three": "0.187.0"
   },

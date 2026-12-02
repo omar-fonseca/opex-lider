@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La ruta solicitada no existe en esta edición del libro OPEX LÍDER."
+  currentPath="/404"
+>
+  <article class="page" style="max-width: 42rem; margin: 4rem auto; text-align: center;">
+    <p class="eyebrow">ERROR 404</p>
+    <h1 style="font-family: 'Playfair Display', serif; color: var(--text-primary); margin-bottom: 0.75rem;">
+      Esta página no está en el libro
+    </h1>
+    <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.5rem;">
+      La ruta que buscaste no forma parte de la edición actual. Vuelve a la cubierta o usa el índice lateral.
+    </p>
+    <a href="/" class="primary-action" style="display: inline-flex;">
+      <span>Ir a la cubierta</span>
+    </a>
+  </article>
+</BaseLayout>
