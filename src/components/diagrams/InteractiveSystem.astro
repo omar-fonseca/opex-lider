@@ -35,15 +35,21 @@ const sharedCase = SHARED_OPERATIONAL_CASE;
         Explora cómo Personas, Procesos, Liderazgo y Mejora intervienen ante una solicitud con riesgo de retraso
       </span>
     </div>
-    <button
-      type="button"
-      class="focus-mode-toggle-btn"
-      id="system-focus-mode-btn"
-      aria-pressed="false"
-      title="Ampliar escala visual para reuniones o proyección"
-    >
-      <span aria-hidden="true">⤢</span> Modo Enfoque
-    </button>
+    <div class="system-stage-actions">
+      <div class="system-force-nav" role="group" aria-label="Recorrer las 4 fuerzas">
+        <button type="button" class="system-force-nav-btn" id="system-force-prev" aria-label="Fuerza anterior">←</button>
+        <button type="button" class="system-force-nav-btn" id="system-force-next" aria-label="Fuerza siguiente">→</button>
+      </div>
+      <button
+        type="button"
+        class="focus-mode-toggle-btn"
+        id="system-focus-mode-btn"
+        aria-pressed="false"
+        title="Ampliar escala visual para reuniones o proyección"
+      >
+        <span aria-hidden="true">⤢</span> Modo Enfoque
+      </button>
+    </div>
   </div>
 
   <div class="stage-selector-bar system-selector-bar" role="tablist" aria-label="Acceso rápido a las 4 fuerzas">
@@ -809,6 +815,30 @@ const sharedCase = SHARED_OPERATIONAL_CASE;
       const nextIdx = (currentIndex() + 1) % concepts.length;
       selectForce(concepts[nextIdx].id, false, true);
     });
+
+    const stepForce = (direction: 1 | -1) => {
+      const snap = appState.getSnapshot();
+      const ids = concepts.map((concept) => concept.id);
+      if (!ids.length) return;
+      const nextId = !snap.activeForce
+        ? (direction === 1 ? ids[0] : ids[ids.length - 1])
+        : ids[(ids.indexOf(snap.activeForce) + direction + ids.length) % ids.length];
+      if (nextId) selectForce(nextId, false, snap.cardOpen);
+    };
+
+    document.getElementById('system-force-prev')?.addEventListener('click', () => stepForce(-1));
+    document.getElementById('system-force-next')?.addEventListener('click', () => stepForce(1));
+
+    shell.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (shell.getAttribute('data-presentation-mode') === 'true') return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) return;
+      if (e.defaultPrevented) return;
+      e.preventDefault();
+      stepForce(e.key === 'ArrowRight' ? 1 : -1);
+    }, { signal: lifecycle.signal });
 
     document.getElementById('system-open-card-btn')?.addEventListener('click', () => {
       if (appState.getSnapshot().activeForce) openCardPanel(true);

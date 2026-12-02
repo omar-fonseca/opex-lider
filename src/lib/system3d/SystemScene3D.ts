@@ -190,9 +190,9 @@ export class SystemScene3DController {
     this.storyDirector = new SystemForceStoryDirector(built.world);
     this.applyRepresentationMode(null);
 
-    this.ambientLight = new THREE.AmbientLight(palette.ambientLightHex, 1.35);
+    this.ambientLight = new THREE.AmbientLight(palette.ambientLightHex, 0.7);
     scene.add(this.ambientLight);
-    this.keyLight = new THREE.DirectionalLight(palette.keyLightHex, 2.15);
+    this.keyLight = new THREE.DirectionalLight(palette.keyLightHex, 1.5);
     this.keyLight.position.set(5.2, 9.5, 4.2);
     this.keyLight.castShadow = true;
     this.keyLight.shadow.mapSize.set(1024, 1024);

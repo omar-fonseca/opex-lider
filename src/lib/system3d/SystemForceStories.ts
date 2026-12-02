@@ -62,10 +62,14 @@ function resetActor(actor: THREE.Object3D | undefined, rotY: number): void {
   const torso = actor.userData.torso as THREE.Object3D | undefined;
   const armR = actor.userData.armR as THREE.Object3D | undefined;
   const armL = actor.userData.armL as THREE.Object3D | undefined;
+  const elbowR = actor.userData.elbowR as THREE.Object3D | undefined;
+  const elbowL = actor.userData.elbowL as THREE.Object3D | undefined;
   const rest = actor.userData.restPose as
     | {
         armL: { x: number; y: number; z: number };
         armR: { x: number; y: number; z: number };
+        elbowL?: { x: number; y: number; z: number };
+        elbowR?: { x: number; y: number; z: number };
         head: { x: number; y: number; z: number };
         torso: { x: number; y: number; z: number };
       }
@@ -75,6 +79,8 @@ function resetActor(actor: THREE.Object3D | undefined, rotY: number): void {
     if (torso) torso.rotation.set(rest.torso.x, rest.torso.y, rest.torso.z);
     if (armR) armR.rotation.set(rest.armR.x, rest.armR.y, rest.armR.z);
     if (armL) armL.rotation.set(rest.armL.x, rest.armL.y, rest.armL.z);
+    if (elbowR && rest.elbowR) elbowR.rotation.set(rest.elbowR.x, rest.elbowR.y, rest.elbowR.z);
+    if (elbowL && rest.elbowL) elbowL.rotation.set(rest.elbowL.x, rest.elbowL.y, rest.elbowL.z);
   } else {
     if (head) head.rotation.set(0, 0, 0);
     if (torso) torso.rotation.set(0, 0, 0);
@@ -187,7 +193,7 @@ export class SystemForceStoryDirector {
       paused: true,
       repeat: -1,
       repeatDelay: 0.7,
-      defaults: { ease: 'power2.inOut' },
+      defaults: { ease: 'sine.inOut' },
       onRepeat: () => callbacks.onComplete?.(forceId),
     });
     this.timeline = tl;
@@ -241,6 +247,8 @@ export class SystemForceStoryDirector {
       const leaderArmR = leader?.userData.armR as THREE.Object3D | undefined;
       if (leader) leader.rotation.y = Math.PI / 2;
       if (leaderArmR) leaderArmR.rotation.set(-0.25, 0.12, -1.35);
+      const leaderElbowR = leader?.userData.elbowR as THREE.Object3D | undefined;
+      if (leaderElbowR) leaderElbowR.rotation.x = 0.45;
       reveal(bundle.storyNodes.boardPointer, 0.01);
       reveal(bundle.storyNodes.checkA, 0.01);
       emit(callbacks, {
@@ -275,6 +283,18 @@ export class SystemForceStoryDirector {
     callbacks.onComplete?.(forceId);
   }
 
+  private bendElbow(
+    tl: gsap.core.Timeline,
+    actor: THREE.Object3D | undefined,
+    side: 'L' | 'R',
+    bend: number,
+    at: number | string
+  ): void {
+    const elbow = actor?.userData[side === 'R' ? 'elbowR' : 'elbowL'] as THREE.Object3D | undefined;
+    if (!elbow) return;
+    tl.to(elbow.rotation, { x: bend, duration: 0.5 }, at);
+  }
+
   private buildPersonasStory(
     tl: gsap.core.Timeline,
     bundle: ForcePlatformBundle,
@@ -307,8 +327,11 @@ export class SystemForceStoryDirector {
       })
     );
     if (oTorso) tl.to(oTorso.rotation, { x: 0.28, duration: 0.7 }, 0);
-    if (oHead) tl.to(oHead.rotation, { x: -0.3, y: 0.1, duration: 0.7 }, 0);
-    if (oArmR) tl.to(oArmR.rotation, { x: -0.95, duration: 0.7 }, 0);
+    if (oHead) tl.to(oHead.rotation, { x: -0.3, y: 0.1, duration: 0.7 }, 0.12);
+    if (oArmR) {
+      tl.to(oArmR.rotation, { x: -0.95, duration: 0.7 }, 0);
+      tl.addLabel('p-e1', 0);
+    }
     if (request) tl.to(request.rotation, { x: -1.05, duration: 0.55 }, 0);
     tl.to({}, { duration: 0.35 });
 
@@ -330,8 +353,11 @@ export class SystemForceStoryDirector {
       );
     }
     if (observer) tl.to(observer.rotation, { y: 0.15, duration: 0.55 }, '<');
-    if (oArmR) tl.to(oArmR.rotation, { x: -1.35, y: 0.25, z: -0.2, duration: 0.55 }, '<');
-    if (oHead) tl.to(oHead.rotation, { x: 0, y: 0.35, duration: 0.5 }, '<');
+    if (oArmR) {
+      tl.to(oArmR.rotation, { x: -1.35, y: 0.25, z: -0.2, duration: 0.55 }, '<');
+      tl.addLabel('p-e2', '<');
+    }
+    if (oHead) tl.to(oHead.rotation, { x: 0, y: 0.35, duration: 0.5 }, '<+=0.12');
     if (commBeam) {
       tl.set(commBeam, { visible: true });
       tl.fromTo(commBeam.scale, { y: 0.001 }, { y: 1, duration: 0.5 }, '<');
@@ -348,9 +374,12 @@ export class SystemForceStoryDirector {
       })
     );
     if (partner) tl.to(partner.rotation, { y: -1.15, duration: 0.7 });
-    if (pHead) tl.to(pHead.rotation, { y: -0.35, x: -0.08, duration: 0.55 }, '<+=0.15');
+    if (pHead) tl.to(pHead.rotation, { y: -0.35, x: -0.08, duration: 0.55 }, '<+=0.22');
     if (pTorso) tl.to(pTorso.rotation, { x: 0.1, duration: 0.5 }, '<');
-    if (pArm) tl.to(pArm.rotation, { x: -0.65, duration: 0.55 }, '<+=0.1');
+    if (pArm) {
+      tl.to(pArm.rotation, { x: -0.65, duration: 0.55 }, '<+=0.1');
+      tl.addLabel('p-e3', '<');
+    }
     tl.to({}, { duration: 0.4 });
 
     // 4. Tercero señala acción posible
@@ -363,10 +392,16 @@ export class SystemForceStoryDirector {
       })
     );
     if (standby) tl.to(standby.rotation, { y: -0.25, duration: 0.6 });
-    if (sHead) tl.to(sHead.rotation, { y: 0.2, x: -0.05, duration: 0.5 }, '<+=0.12');
-    if (sArm) tl.to(sArm.rotation, { x: -1.45, y: 0.3, z: -0.25, duration: 0.65 }, '<+=0.08');
+    if (sHead) tl.to(sHead.rotation, { y: 0.2, x: -0.05, duration: 0.5 }, '<+=0.2');
+    if (sArm) {
+      tl.to(sArm.rotation, { x: -1.45, y: 0.3, z: -0.25, duration: 0.65 }, '<+=0.08');
+      tl.addLabel('p-e4', '<');
+    }
     if (sTorso) tl.to(sTorso.rotation, { y: -0.12, duration: 0.5 }, '<');
-    if (oArmL) tl.to(oArmL.rotation, { x: -0.25, z: 0.2, duration: 0.4 }, '<');
+    if (oArmL) {
+      tl.to(oArmL.rotation, { x: -0.25, z: 0.2, duration: 0.4 }, '<');
+      tl.addLabel('p-e5', '<');
+    }
     tl.to({}, { duration: 0.45 });
 
     // 5. Acuerdo de coordinación
@@ -378,13 +413,30 @@ export class SystemForceStoryDirector {
         bubbles: { a: 'De acuerdo', b: 'De acuerdo', c: 'De acuerdo' },
       })
     );
-    if (oHead) tl.to(oHead.rotation, { x: 0.05, y: 0.1, duration: 0.5 });
+    if (oHead) tl.to(oHead.rotation, { x: 0.05, y: 0.1, duration: 0.5 }, '+=0.08');
     if (pHead) tl.to(pHead.rotation, { x: 0.05, y: -0.1, duration: 0.5 }, '<+=0.12');
     if (sHead) tl.to(sHead.rotation, { x: 0.05, y: 0, duration: 0.5 }, '<+=0.1');
-    if (oArmR) tl.to(oArmR.rotation, { x: -0.75, y: 0.1, duration: 0.5 }, '<');
-    if (pArm) tl.to(pArm.rotation, { x: -0.8, duration: 0.5 }, '<+=0.08');
-    if (sArm) tl.to(sArm.rotation, { x: -0.85, y: 0.1, z: -0.1, duration: 0.5 }, '<+=0.1');
+    if (oArmR) {
+      tl.to(oArmR.rotation, { x: -0.75, y: 0.1, duration: 0.5 }, '<');
+      tl.addLabel('p-e6', '<');
+    }
+    if (pArm) {
+      tl.to(pArm.rotation, { x: -0.8, duration: 0.5 }, '<+=0.08');
+      tl.addLabel('p-e7', '<');
+    }
+    if (sArm) {
+      tl.to(sArm.rotation, { x: -0.85, y: 0.1, z: -0.1, duration: 0.5 }, '<+=0.1');
+      tl.addLabel('p-e8', '<');
+    }
     tl.to({}, { duration: 1.5 });
+    this.bendElbow(tl, observer, 'R', 0.4, 'p-e1+=0.08');
+    this.bendElbow(tl, observer, 'R', 0.55, 'p-e2+=0.08');
+    this.bendElbow(tl, partner, 'R', 0.4, 'p-e3+=0.08');
+    this.bendElbow(tl, standby, 'R', 0.6, 'p-e4+=0.08');
+    this.bendElbow(tl, observer, 'L', 0.25, 'p-e5+=0.08');
+    this.bendElbow(tl, observer, 'R', 0.32, 'p-e6+=0.08');
+    this.bendElbow(tl, partner, 'R', 0.34, 'p-e7+=0.08');
+    this.bendElbow(tl, standby, 'R', 0.36, 'p-e8+=0.08');
   }
 
   private buildProcesosStory(
@@ -444,7 +496,7 @@ export class SystemForceStoryDirector {
     );
     if (token) tl.to(token.position, { x: xs[1], duration: 1.0, ease: 'power1.inOut' });
     pulse(station1, 1.2, '<');
-    if (head) tl.to(head.rotation, { y: -0.2, duration: 0.5 }, '<');
+    if (head) tl.to(head.rotation, { y: -0.2, duration: 0.5 }, '<+=0.12');
     tl.to({}, { duration: 0.3 });
 
     // 3. Bloqueo en B + alerta
@@ -477,7 +529,10 @@ export class SystemForceStoryDirector {
       tl.to(reviewFlag.rotation, { y: `+=${Math.PI}`, duration: 0.9 }, '<');
     }
     pulse(station2, 1.4, '<');
-    if (armR) tl.to(armR.rotation, { x: -1.35, y: 0.25, duration: 0.5 }, '<');
+    if (armR) {
+      tl.to(armR.rotation, { x: -1.35, y: 0.25, duration: 0.5 }, '<');
+      tl.addLabel('pr-e1', '<');
+    }
     if (token) tl.to(token.position, { y: 0.7, duration: 0.25, yoyo: true, repeat: 2 });
     tl.to({}, { duration: 0.45 });
 
@@ -491,7 +546,7 @@ export class SystemForceStoryDirector {
       })
     );
     if (blockage) tl.to(blockage.rotation, { z: 0.15, duration: 0.35, yoyo: true, repeat: 1 });
-    if (head) tl.to(head.rotation, { y: 0.25, x: -0.1, duration: 0.5 }, '<');
+    if (head) tl.to(head.rotation, { y: 0.25, x: -0.1, duration: 0.5 }, '<+=0.12');
     tl.to({}, { duration: 0.55 });
 
     // 5. Corrección del flujo → Salida
@@ -514,8 +569,13 @@ export class SystemForceStoryDirector {
     if (token) tl.to(token.position, { x: xs[2], y: 0.55, duration: 0.45 });
     if (token) tl.to(token.position, { x: xs[3], duration: 0.9, ease: 'power1.inOut' });
     pulse(station3, 1.3, '<');
-    if (armR) tl.to(armR.rotation, { x: -0.6, duration: 0.45 }, '<');
+    if (armR) {
+      tl.to(armR.rotation, { x: -0.6, duration: 0.45 }, '<');
+      tl.addLabel('pr-e2', '<');
+    }
     tl.to({}, { duration: 1.4 });
+    this.bendElbow(tl, operator, 'R', 0.5, 'pr-e1+=0.08');
+    this.bendElbow(tl, operator, 'R', 0.28, 'pr-e2+=0.08');
   }
 
   private buildLiderazgoStory(
@@ -551,7 +611,7 @@ export class SystemForceStoryDirector {
       })
     );
     if (leader) tl.to(leader.rotation, { y: Math.PI / 2 - 0.12, duration: 0.7 }, 0);
-    if (leaderHead) tl.to(leaderHead.rotation, { x: -0.15, y: -0.22, duration: 0.6 }, 0);
+    if (leaderHead) tl.to(leaderHead.rotation, { x: -0.15, y: -0.22, duration: 0.6 }, 0.12);
     if (leaderTorso) tl.to(leaderTorso.rotation, { x: 0.1, y: -0.08, duration: 0.6 }, 0);
     if (board) tl.to(board.position, { y: 0.4, duration: 0.55 }, 0);
     if (priorities) tl.to(priorities.rotation, { x: -1.05, duration: 0.5 }, 0);
@@ -567,10 +627,14 @@ export class SystemForceStoryDirector {
       })
     );
     if (leaderArmR) {
-      tl.to(leaderArmR.rotation, { x: -0.2, y: 0.2, z: -1.45, duration: 0.75, ease: 'power2.out' });
+      tl.to(leaderArmR.rotation, { x: -0.2, y: 0.2, z: -1.45, duration: 0.75, ease: 'sine.out' });
+      tl.addLabel('l-e1', '<');
     }
-    if (leaderArmL) tl.to(leaderArmL.rotation, { x: -0.18, z: 0.2, duration: 0.55 }, '<');
-    if (leaderHead) tl.to(leaderHead.rotation, { x: -0.05, y: -0.28, duration: 0.5 }, '<');
+    if (leaderArmL) {
+      tl.to(leaderArmL.rotation, { x: -0.18, z: 0.2, duration: 0.55 }, '<');
+      tl.addLabel('l-e2', '<');
+    }
+    if (leaderHead) tl.to(leaderHead.rotation, { x: -0.05, y: -0.28, duration: 0.5 }, '<+=0.12');
     if (boardPointer) {
       const tw = reveal(boardPointer, 0.35);
       if (tw) tl.add(tw, '<');
@@ -590,7 +654,7 @@ export class SystemForceStoryDirector {
       })
     );
     if (leaderTorso) tl.to(leaderTorso.rotation, { x: 0.08, y: -0.05, duration: 0.5 });
-    if (leaderHead) tl.to(leaderHead.rotation, { y: -0.15, duration: 0.45 }, '<');
+    if (leaderHead) tl.to(leaderHead.rotation, { y: -0.15, duration: 0.45 }, '<+=0.12');
     const ca = reveal(checkA);
     if (ca) tl.add(ca, '<');
     tl.to({}, { duration: 0.5 });
@@ -605,8 +669,11 @@ export class SystemForceStoryDirector {
       })
     );
     if (leader) tl.to(leader.rotation, { y: Math.PI / 2 + 0.28, duration: 0.7 });
-    if (leaderHead) tl.to(leaderHead.rotation, { y: 0.28, x: 0.02, duration: 0.55 }, '<');
-    if (leaderArmR) tl.to(leaderArmR.rotation, { x: -0.35, y: 0.1, z: -0.55, duration: 0.55 }, '<');
+    if (leaderHead) tl.to(leaderHead.rotation, { y: 0.28, x: 0.02, duration: 0.55 }, '<+=0.12');
+    if (leaderArmR) {
+      tl.to(leaderArmR.rotation, { x: -0.35, y: 0.1, z: -0.55, duration: 0.55 }, '<');
+      tl.addLabel('l-e3', '<');
+    }
     if (tHead) tl.to(tHead.rotation, { y: 0.2, duration: 0.5 }, '<+=0.15');
     if (tBHead) tl.to(tBHead.rotation, { y: 0.25, duration: 0.5 }, '<+=0.1');
     tl.to({}, { duration: 0.4 });
@@ -621,8 +688,11 @@ export class SystemForceStoryDirector {
       })
     );
     if (teammate) tl.to(teammate.rotation, { y: 0.95, duration: 0.55 });
-    if (tArm) tl.to(tArm.rotation, { x: -0.9, duration: 0.55 }, '<+=0.1');
-    if (tHead) tl.to(tHead.rotation, { x: -0.08, duration: 0.45 }, '<');
+    if (tArm) {
+      tl.to(tArm.rotation, { x: -0.9, duration: 0.55 }, '<+=0.1');
+      tl.addLabel('l-e4', '<');
+    }
+    if (tHead) tl.to(tHead.rotation, { x: -0.08, duration: 0.45 }, '<+=0.1');
     tl.to({}, { duration: 0.4 });
 
     // 6. Asigna acción y seguimiento
@@ -635,12 +705,24 @@ export class SystemForceStoryDirector {
       })
     );
     if (leader) tl.to(leader.rotation, { y: Math.PI / 2 + 0.1, duration: 0.55 });
-    if (leaderArmR) tl.to(leaderArmR.rotation, { x: -0.55, y: 0.15, z: -0.35, duration: 0.55 }, '<');
-    if (tBArm) tl.to(tBArm.rotation, { x: -0.75, duration: 0.5 }, '<+=0.12');
+    if (leaderArmR) {
+      tl.to(leaderArmR.rotation, { x: -0.55, y: 0.15, z: -0.35, duration: 0.55 }, '<');
+      tl.addLabel('l-e5', '<');
+    }
+    if (tBArm) {
+      tl.to(tBArm.rotation, { x: -0.75, duration: 0.5 }, '<+=0.12');
+      tl.addLabel('l-e6', '<');
+    }
     const cb = reveal(checkB);
     if (cb) tl.add(cb, '<');
     if (teammate) tl.to(teammate.rotation, { y: 0.55, duration: 0.5 }, '<');
     tl.to({}, { duration: 1.5 });
+    this.bendElbow(tl, leader, 'R', 0.45, 'l-e1+=0.08');
+    this.bendElbow(tl, leader, 'L', 0.22, 'l-e2+=0.08');
+    this.bendElbow(tl, leader, 'R', 0.3, 'l-e3+=0.08');
+    this.bendElbow(tl, teammate, 'R', 0.42, 'l-e4+=0.08');
+    this.bendElbow(tl, leader, 'R', 0.28, 'l-e5+=0.08');
+    this.bendElbow(tl, teammateB, 'R', 0.38, 'l-e6+=0.08');
   }
 
   private buildMejoraStory(
@@ -682,7 +764,7 @@ export class SystemForceStoryDirector {
       })
     );
     growBar(before, 0);
-    if (collabHead) tl.to(collabHead.rotation, { x: -0.15, duration: 0.5 }, 0.2);
+    if (collabHead) tl.to(collabHead.rotation, { x: -0.15, duration: 0.5 }, 0.32);
     tl.to({}, { duration: 0.55 });
 
     // 2. Identifica causa
@@ -697,8 +779,11 @@ export class SystemForceStoryDirector {
     const dTw = reveal(deviation);
     if (dTw) tl.add(dTw);
     if (deviation) tl.to(deviation.position, { y: '+=0.1', yoyo: true, repeat: 2, duration: 0.28 });
-    if (analystHead) tl.to(analystHead.rotation, { x: -0.22, duration: 0.5 }, '<');
-    if (analystArm) tl.to(analystArm.rotation, { x: -0.9, duration: 0.5 }, '<');
+    if (analystHead) tl.to(analystHead.rotation, { x: -0.22, duration: 0.5 }, '<+=0.12');
+    if (analystArm) {
+      tl.to(analystArm.rotation, { x: -0.9, duration: 0.5 }, '<');
+      tl.addLabel('m-e1', '<');
+    }
     tl.to({}, { duration: 0.4 });
 
     // 3. Acción de mejora
@@ -713,7 +798,10 @@ export class SystemForceStoryDirector {
     const hTw = reveal(hypothesis);
     if (hTw) tl.add(hTw);
     if (hypothesis) tl.to(hypothesis.rotation, { z: `+=${Math.PI}`, duration: 0.8 });
-    if (collabArm) tl.to(collabArm.rotation, { x: -1.35, y: 0.2, duration: 0.55 }, '<');
+    if (collabArm) {
+      tl.to(collabArm.rotation, { x: -1.35, y: 0.2, duration: 0.55 }, '<');
+      tl.addLabel('m-e2', '<');
+    }
     const pTw = reveal(proposal);
     if (pTw) tl.add(pTw, '-=0.2');
     tl.to({}, { duration: 0.4 });
@@ -728,7 +816,7 @@ export class SystemForceStoryDirector {
       })
     );
     growBar(during);
-    if (collabHead) tl.to(collabHead.rotation, { y: -0.15, duration: 0.45 }, '<');
+    if (collabHead) tl.to(collabHead.rotation, { y: -0.15, duration: 0.45 }, '<+=0.12');
     tl.to({}, { duration: 0.55 });
 
     // 5. Después: 2 retrasos
@@ -741,8 +829,11 @@ export class SystemForceStoryDirector {
       })
     );
     growBar(after);
-    if (collabArm) tl.to(collabArm.rotation, { x: -1.55, y: 0.35, duration: 0.55 }, '<');
-    if (analystHead) tl.to(analystHead.rotation, { x: -0.1, y: 0.15, duration: 0.45 }, '<');
+    if (collabArm) {
+      tl.to(collabArm.rotation, { x: -1.55, y: 0.35, duration: 0.55 }, '<');
+      tl.addLabel('m-e3', '<');
+    }
+    if (analystHead) tl.to(analystHead.rotation, { x: -0.1, y: 0.15, duration: 0.45 }, '<+=0.12');
     tl.to({}, { duration: 0.5 });
 
     // 6. Comparación final
@@ -758,5 +849,8 @@ export class SystemForceStoryDirector {
     if (during) tl.to(during.scale, { y: 1.06, duration: 0.35, yoyo: true, repeat: 1 }, '<+=0.08');
     if (after) tl.to(after.scale, { y: 1.08, duration: 0.35, yoyo: true, repeat: 1 }, '<+=0.08');
     tl.to({}, { duration: 1.55 });
+    this.bendElbow(tl, analyst, 'R', 0.42, 'm-e1+=0.08');
+    this.bendElbow(tl, collaborator, 'R', 0.55, 'm-e2+=0.08');
+    this.bendElbow(tl, collaborator, 'R', 0.62, 'm-e3+=0.08');
   }
 }

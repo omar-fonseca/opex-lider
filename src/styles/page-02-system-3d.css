@@ -16,6 +16,43 @@
   display: none;
 }
 
+.system-stage-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.system-force-nav {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.system-force-nav-btn {
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--accent) 35%, var(--line));
+  background: color-mix(in oklab, var(--card-bg) 90%, transparent);
+  color: var(--text-primary);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.system-force-nav-btn:hover,
+.system-force-nav-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 18%, var(--card-bg));
+}
+
 .system-composition {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -568,6 +605,7 @@ button.system3d-label:focus-visible {
 }
 
 #interactive-system[data-presentation-mode='true'] .system-stage-topbar,
+#interactive-system[data-presentation-mode='true'] .system-force-nav,
 #interactive-system[data-presentation-mode='true'] .system3d-controls,
 #interactive-system[data-presentation-mode='true'] .system3d-tour-bar,
 #interactive-system[data-presentation-mode='true'] .focus-mode-toggle-btn {

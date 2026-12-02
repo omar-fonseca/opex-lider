@@ -109,12 +109,12 @@ function createStylizedHuman(options: {
   const hairMat = new THREE.MeshStandardMaterial({
     color: options.hairColor ?? 0x2a1f18,
     roughness: 0.78,
-    metalness: 0.03,
+    metalness: 0,
   });
 
   // Cadena articula: pelvis → torso → cuello → cabeza; brazos en hombros.
   const pelvis = new THREE.Group();
-  pelvis.position.y = 0.48;
+  pelvis.position.y = 0.54;
   human.add(pelvis);
 
   const hips = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.14, 5, 12), materials.propDark);
@@ -153,54 +153,53 @@ function createStylizedHuman(options: {
     torsoPivot.add(stripe);
   }
 
-  const shoulderL = new THREE.Group();
-  shoulderL.position.set(-0.28, 0.48, 0);
-  torsoPivot.add(shoulderL);
-  const shoulderR = new THREE.Group();
-  shoulderR.position.set(0.28, 0.48, 0);
-  torsoPivot.add(shoulderR);
+  const buildArm = (side: -1 | 1) => {
+    const shoulder = new THREE.Group();
+    shoulder.position.set(0.23 * side, 0.46, 0);
+    torsoPivot.add(shoulder);
 
-  const deltoidL = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), clothing);
-  deltoidL.castShadow = true;
-  shoulderL.add(deltoidL);
-  const deltoidR = deltoidL.clone();
-  shoulderR.add(deltoidR);
+    const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 8), clothing);
+    deltoid.castShadow = true;
+    shoulder.add(deltoid);
 
-  const armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.28, 5, 10), clothing);
-  armL.position.set(0, -0.2, 0);
-  armL.rotation.z = 0.18;
-  armL.castShadow = true;
-  shoulderL.add(armL);
-  const forearmL = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.22, 5, 10), materials.skin);
-  forearmL.position.set(0.02, -0.42, 0);
-  forearmL.castShadow = true;
-  shoulderL.add(forearmL);
-  const handL = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), materials.skin);
-  handL.position.set(0.02, -0.58, 0);
-  shoulderL.add(handL);
+    const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.22, 4, 8), clothing);
+    upper.position.set(0, -0.15, 0);
+    upper.rotation.z = side === -1 ? 0.14 : -0.14;
+    upper.castShadow = true;
+    shoulder.add(upper);
 
-  const armR = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.28, 5, 10), clothing);
-  armR.position.set(0, -0.2, 0);
-  armR.rotation.z = -0.18;
-  armR.castShadow = true;
-  shoulderR.add(armR);
-  const forearmR = new THREE.Mesh(new THREE.CapsuleGeometry(0.045, 0.22, 5, 10), materials.skin);
-  forearmR.position.set(-0.02, -0.42, 0);
-  forearmR.castShadow = true;
-  shoulderR.add(forearmR);
-  const handR = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 10), materials.skin);
-  handR.position.set(-0.02, -0.58, 0);
-  shoulderR.add(handR);
+    const elbow = new THREE.Group();
+    elbow.position.set(0.015 * side, -0.3, 0);
+    elbow.rotation.x = 0.22;
+    shoulder.add(elbow);
+
+    const forearm = new THREE.Mesh(new THREE.CapsuleGeometry(0.04, 0.18, 4, 8), materials.skin);
+    forearm.position.set(0, -0.13, 0.015);
+    forearm.castShadow = true;
+    elbow.add(forearm);
+
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 8), materials.skin);
+    hand.position.set(0, -0.26, 0.02);
+    elbow.add(hand);
+
+    return { shoulder, elbow };
+  };
+
+  const armLeft = buildArm(-1);
+  const armRight = buildArm(1);
+  const shoulderL = armLeft.shoulder;
+  const shoulderR = armRight.shoulder;
+  const elbowL = armLeft.elbow;
+  const elbowR = armRight.elbow;
 
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.065, 0.13, 12), materials.skin);
   neck.position.y = 0.58;
   torsoPivot.add(neck);
 
   const head = new THREE.Group();
-  head.position.y = 0.78;
+  head.position.y = 0.7;
   torsoPivot.add(head);
-  // Cabeza ligeramente mayor (silueta estilizada legible a distancia).
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.175, 24, 20), materials.skin);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.152, 20, 16), materials.skin);
   skull.castShadow = true;
   head.add(skull);
 
@@ -210,7 +209,7 @@ function createStylizedHuman(options: {
   head.add(jaw);
 
   const hair = new THREE.Mesh(
-    new THREE.SphereGeometry(0.182, 20, 16, 0, Math.PI * 2, 0, Math.PI / 1.5),
+    new THREE.SphereGeometry(0.16, 16, 12, 0, Math.PI * 2, 0, Math.PI / 1.55),
     hairMat
   );
   hair.position.y = 0.045;
@@ -262,28 +261,28 @@ function createStylizedHuman(options: {
   }
 
   // Piernas jerárquicas: cadera → muslo → rodilla → pantorrilla → tobillo → pie.
-  // Cadena neutra: cadera(0.48) → rodilla(-0.26) → tobillo(-0.22) ⇒ suela local y≈0.
+  // Cadena neutra: cadera(0.54) → rodilla(-0.30) → tobillo(-0.24) ⇒ suela local y≈0.
   const buildLeg = (side: -1 | 1) => {
     const hip = new THREE.Group();
-    hip.position.set(0.095 * side, 0.48, 0);
+    hip.position.set(0.09 * side, 0.54, 0);
     human.add(hip);
 
-    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.2, 5, 10), materials.propDark);
-    thigh.position.set(0, -0.13, 0);
+    const thigh = new THREE.Mesh(new THREE.CapsuleGeometry(0.065, 0.24, 4, 8), materials.propDark);
+    thigh.position.set(0, -0.15, 0);
     thigh.castShadow = true;
     hip.add(thigh);
 
     const knee = new THREE.Group();
-    knee.position.set(0, -0.26, 0);
+    knee.position.set(0, -0.3, 0);
     hip.add(knee);
 
-    const calf = new THREE.Mesh(new THREE.CapsuleGeometry(0.052, 0.16, 5, 10), materials.propDark);
-    calf.position.set(0, -0.11, 0);
+    const calf = new THREE.Mesh(new THREE.CapsuleGeometry(0.048, 0.18, 4, 8), materials.propDark);
+    calf.position.set(0, -0.12, 0);
     calf.castShadow = true;
     knee.add(calf);
 
     const ankle = new THREE.Group();
-    ankle.position.set(0, -0.22, 0);
+    ankle.position.set(0, -0.24, 0);
     knee.add(ankle);
 
     // Pie: suela plana, punta +Z; centro a 0.025 ⇒ borde inferior en y≈0.
@@ -323,10 +322,14 @@ function createStylizedHuman(options: {
     legR.ankle.rotation.x = 0.2;
     shoulderL.rotation.x = -0.55;
     shoulderR.rotation.x = -0.45;
+    elbowL.rotation.x = 0.55;
+    elbowR.rotation.x = 0.5;
   } else if (pose === 'leaning') {
     torsoPivot.rotation.x = 0.22;
     head.rotation.x = -0.12;
     shoulderR.rotation.x = -0.95;
+    elbowR.rotation.x = 0.7;
+    elbowL.rotation.x = 0.28;
     legL.hip.rotation.x = 0.06;
     legR.hip.rotation.x = 0.0;
     legL.knee.rotation.x = 0.1;
@@ -337,6 +340,8 @@ function createStylizedHuman(options: {
     // Brazo derecho en abducción lateral (señala al costado / tablero, no a la cara).
     shoulderR.rotation.set(-0.25, 0.12, -1.35);
     shoulderL.rotation.set(-0.15, 0, 0.2);
+    elbowR.rotation.x = 0.4;
+    elbowL.rotation.x = 0.2;
     // Peso sutil; rotaciones mínimas para no levantar la suela.
     legR.hip.rotation.x = 0.01;
     legL.hip.rotation.x = 0.04;
@@ -346,6 +351,8 @@ function createStylizedHuman(options: {
 
   human.userData.armL = shoulderL;
   human.userData.armR = shoulderR;
+  human.userData.elbowL = elbowL;
+  human.userData.elbowR = elbowR;
   human.userData.head = head;
   human.userData.torso = torsoPivot;
   human.userData.pelvis = pelvis;
@@ -355,6 +362,8 @@ function createStylizedHuman(options: {
   human.userData.restPose = {
     armL: { x: shoulderL.rotation.x, y: shoulderL.rotation.y, z: shoulderL.rotation.z },
     armR: { x: shoulderR.rotation.x, y: shoulderR.rotation.y, z: shoulderR.rotation.z },
+    elbowL: { x: elbowL.rotation.x, y: elbowL.rotation.y, z: elbowL.rotation.z },
+    elbowR: { x: elbowR.rotation.x, y: elbowR.rotation.y, z: elbowR.rotation.z },
     head: { x: head.rotation.x, y: head.rotation.y, z: head.rotation.z },
     torso: { x: torsoPivot.rotation.x, y: torsoPivot.rotation.y, z: torsoPivot.rotation.z },
   };
@@ -602,23 +611,23 @@ export function createSystemSharedMaterials(accentHex: number): SystemSharedMate
     // Jerarquía: personajes más vivos que anillos; acentos de tema en applyPalette.
     skin: new THREE.MeshStandardMaterial({
       color: 0xf0c09a,
-      roughness: 0.48,
-      metalness: 0.02,
+      roughness: 0.62,
+      metalness: 0,
     }),
     clothingA: new THREE.MeshStandardMaterial({
       color: 0x5b9cff,
-      roughness: 0.36,
-      metalness: 0.06,
+      roughness: 0.72,
+      metalness: 0,
     }),
     clothingB: new THREE.MeshStandardMaterial({
       color: 0xffd24a,
-      roughness: 0.4,
-      metalness: 0.05,
+      roughness: 0.74,
+      metalness: 0,
     }),
     clothingLeader: new THREE.MeshStandardMaterial({
       color: 0x2f6fd6,
-      roughness: 0.34,
-      metalness: 0.1,
+      roughness: 0.7,
+      metalness: 0,
     }),
     propDark: new THREE.MeshStandardMaterial({
       color: 0x0f172a,
